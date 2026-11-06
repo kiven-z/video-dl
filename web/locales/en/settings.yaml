@@ -1,0 +1,45 @@
+settings:
+  title: Download settings
+  description: Download folder, concurrency, sign-in, and default format. The download page uses these defaults after you save.
+  storage:
+    title: Storage
+    description: Where files are saved and how they are named
+    saveDir: Save folder
+    tempDir: Temporary folder
+    archiveFile: Archive file
+    archiveHint: Links already recorded are marked as downloaded when parsed again.
+    filenameTemplate: Filename template
+  download:
+    title: Download
+    description: Task concurrency, fragments, rate limit, and the default format and subtitles for new downloads
+    concurrentTasks: Concurrent tasks
+    concurrentFragments: Fragment concurrency
+    concurrentFragmentsHint: Number of fragments fetched at once for m3u8 / mpd.
+    rateLimit: Rate limit
+    rateLimitHint: KiB/s. 0 means unlimited.
+    defaultFormat: Default format
+    format:
+      best: Best quality
+      1080p: Up to 1080p
+      m4a: Audio only (m4a)
+      mp3: Audio only (mp3)
+    ffmpegPath: ffmpeg path
+    ffmpegDetect: Check
+    ffmpegFound: Found {{version}}
+    ffmpegMissing: ffmpeg was not found
+    defaultSubtitle: Default subtitles
+    subtitle:
+      none: None
+      zh: Chinese
+      en: English
+      all: All
+  network:
+    title: Network and sign-in
+    description: Used by sites that need a login or a proxy
+    cookieFile: Cookie file
+    cookieEmpty: Not selected
+    cookieHint: Netscape cookies.txt. Used for high-quality Bilibili and age-restricted YouTube.
+    browser: Read from browser
+    browserNone: Do not use
+    proxy: Proxy
+    proxyPlaceholder: 'For example: http://127.0.0.1:7890'

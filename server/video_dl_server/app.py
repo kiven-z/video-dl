@@ -1,0 +1,34 @@
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from pydantic import BaseModel
+from yt_dlp.version import __version__ as yt_dlp_version
+
+from video_dl_server.config import load_config
+from video_dl_server.db import init_db
+
+
+class HealthResponse(BaseModel):
+    status: str
+    yt_dlp_version: str
+
+
+@asynccontextmanager
+async def _lifespan(app: FastAPI):
+    config = app.state.config
+    config.data_dir.mkdir(parents=True, exist_ok=True)
+    config.download_dir.mkdir(parents=True, exist_ok=True)
+    init_db(config.database_path)
+    yield
+
+
+def create_app() -> FastAPI:
+    config = load_config()
+    app = FastAPI(title="视频下载", lifespan=_lifespan)
+    app.state.config = config
+
+    @app.get("/health")
+    def health() -> HealthResponse:
+        return HealthResponse(status="ok", yt_dlp_version=yt_dlp_version)
+
+    return app

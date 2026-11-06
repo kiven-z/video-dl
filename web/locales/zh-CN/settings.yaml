@@ -1,0 +1,45 @@
+settings:
+  title: 下载设置
+  description: 下载目录、并发、登录和默认格式。保存后，下载页使用这里的默认值
+  storage:
+    title: 存储
+    description: 下载文件的保存位置和文件名
+    saveDir: 保存目录
+    tempDir: 临时目录
+    archiveFile: 归档文件
+    archiveHint: 已记录的链接再次解析时标为已下载。
+    filenameTemplate: 文件名模板
+  download:
+    title: 下载
+    description: 任务并发、分片、限速，以及新建下载时的默认格式和字幕
+    concurrentTasks: 同时任务数
+    concurrentFragments: 分片并发
+    concurrentFragmentsHint: m3u8 / mpd 同时拉取的分片数。
+    rateLimit: 限速
+    rateLimitHint: 单位 KiB/s，0 为不限速。
+    defaultFormat: 默认格式
+    format:
+      best: 最佳画质
+      1080p: 1080p 以内
+      m4a: 仅音频 m4a
+      mp3: 仅音频 mp3
+    ffmpegPath: ffmpeg 路径
+    ffmpegDetect: 检测
+    ffmpegFound: 已找到 {{version}}
+    ffmpegMissing: 未找到 ffmpeg
+    defaultSubtitle: 默认字幕
+    subtitle:
+      none: 无
+      zh: 中文
+      en: 英文
+      all: 全部
+  network:
+    title: 网络与登录
+    description: 需要登录或走代理的站点用这些项
+    cookieFile: Cookie 文件
+    cookieEmpty: 未选择
+    cookieHint: Netscape cookies.txt。B 站高画质、YouTube 年龄限制用这个。
+    browser: 从浏览器读取
+    browserNone: 不使用
+    proxy: 代理
+    proxyPlaceholder: 例如：http://127.0.0.1:7890

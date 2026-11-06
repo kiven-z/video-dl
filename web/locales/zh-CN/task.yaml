@@ -1,0 +1,3 @@
+task:
+  title: 任务
+  description: 队列里的下载，看进度、暂停和重试。

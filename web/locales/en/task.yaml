@@ -1,0 +1,3 @@
+task:
+  title: Tasks
+  description: Downloads in the queue, with progress, pause, and retry.
