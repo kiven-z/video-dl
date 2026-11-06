@@ -1,3 +1,5 @@
+import type { ApiResponse } from '@/api/type';
+
 import { create } from 'zustand';
 
 import { DEFAULT_SETTINGS, type SettingsDraft } from './types';
@@ -21,9 +23,9 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
     set({ status: true });
 
     try {
-      const { data } = await api.get<SettingsDraft>('/settings');
+      const { data } = await api.get<ApiResponse<SettingsDraft>>('/settings');
 
-      set({ draft: data });
+      set({ draft: data.data });
     } finally {
       set({ status: false });
     }

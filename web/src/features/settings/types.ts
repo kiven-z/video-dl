@@ -14,10 +14,6 @@ interface SettingsDraft {
   proxy: string;
 }
 
-interface PickedPath {
-  path: string | null;
-}
-
 const DEFAULT_SETTINGS: SettingsDraft = {
   saveDir: '',
   tempDir: '',
@@ -35,4 +31,4 @@ const DEFAULT_SETTINGS: SettingsDraft = {
 };
 
 export { DEFAULT_SETTINGS };
-export type { PickedPath, SettingsDraft };
+export type { SettingsDraft };

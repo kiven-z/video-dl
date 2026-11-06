@@ -1,3 +1,4 @@
+import type { ApiResponse } from '@/api/type';
 import type { SettingsDraft } from '../types';
 
 import { useState } from 'react';
@@ -35,11 +36,11 @@ function DownloadSection() {
 
   const handleDetectFfmpeg = async () => {
     try {
-      const { data } = await api.post<{ version: string }>('/settings/ffmpeg/detect', {
+      const { data } = await api.post<ApiResponse<{ version: string }>>('/settings/ffmpeg/detect', {
         path: draft.ffmpegPath,
       });
 
-      setFfmpegVersion(data.version);
+      setFfmpegVersion(data.data.version);
     } catch (error) {
       setFfmpegVersion('');
       toast.error(error instanceof Error ? error.message : t('settings.download.ffmpegMissing'));

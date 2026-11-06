@@ -1,4 +1,5 @@
-import type { PickedPath, SettingsDraft } from '../types';
+import type { ApiResponse } from '@/api/type';
+import type { SettingsDraft } from '../types';
 
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -19,8 +20,10 @@ function NetworkSection() {
 
   const handleChooseCookieFile = async () => {
     try {
-      const { data } = await api.post<PickedPath>('/settings/pick-file', null, { timeout: 0 });
-      const path = data.path;
+      const { data } = await api.post<ApiResponse<{ path: string | null }>>('/settings/pick-file', null, {
+        timeout: 0,
+      });
+      const path = data.data.path;
 
       if (!path) {
         toast.info(t('action.selectCancelled'));

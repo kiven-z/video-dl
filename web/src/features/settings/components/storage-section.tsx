@@ -1,4 +1,4 @@
-import type { PickedPath } from '../types';
+import type { ApiResponse } from '@/api/type';
 
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -18,8 +18,10 @@ function StorageSection() {
 
   const handleChooseDir = async (field: 'saveDir' | 'tempDir') => {
     try {
-      const { data } = await api.post<PickedPath>('/settings/pick-directory', null, { timeout: 0 });
-      const path = data.path;
+      const { data } = await api.post<ApiResponse<{ path: string | null }>>('/settings/pick-directory', null, {
+        timeout: 0,
+      });
+      const path = data.data.path;
 
       if (!path) {
         toast.info(t('action.selectCancelled'));
@@ -35,8 +37,10 @@ function StorageSection() {
 
   const handleChooseArchive = async () => {
     try {
-      const { data } = await api.post<PickedPath>('/settings/pick-file', null, { timeout: 0 });
-      const path = data.path;
+      const { data } = await api.post<ApiResponse<{ path: string | null }>>('/settings/pick-file', null, {
+        timeout: 0,
+      });
+      const path = data.data.path;
 
       if (!path) {
         toast.info(t('action.selectCancelled'));
