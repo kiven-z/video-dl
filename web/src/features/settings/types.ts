@@ -1,34 +1,33 @@
-interface SettingsDraft {
-  saveDir: string;
-  tempDir: string;
-  archiveFile: string;
-  filenameTemplate: string;
-  concurrentTasks: number;
-  concurrentFragments: number;
-  rateLimitKbps: number;
-  defaultFormat: 'best' | '1080p' | 'm4a' | 'mp3';
-  defaultSubtitle: 'none' | 'zh' | 'en' | 'all';
-  ffmpegPath: string;
-  cookieFile: string;
-  browser: 'none' | 'chrome' | 'firefox' | 'edge';
-  proxy: string;
+interface DownloadOptions {
+  /** yt-dlp format selector, for example `bv*+ba/b`. */
+  format: string;
+  mergeOutputFormat: 'mp4' | 'mkv' | 'webm';
+  audioCodec: 'none' | 'm4a' | 'mp3' | 'opus' | 'flac';
+  /** Comma-separated language patterns, for example `zh.*,en.*`. Empty means no subtitles. */
+  subtitleLangs: string;
+  includeAutoSubtitles: boolean;
+  embedSubtitles: boolean;
+  embedThumbnail: boolean;
+  embedMetadata: boolean;
+  embedChapters: boolean;
 }
 
-const DEFAULT_SETTINGS: SettingsDraft = {
-  saveDir: '',
-  tempDir: '',
-  archiveFile: '',
-  filenameTemplate: '{uploader} - {title}',
-  concurrentTasks: 2,
-  concurrentFragments: 4,
-  rateLimitKbps: 0,
-  defaultFormat: 'best',
-  defaultSubtitle: 'none',
-  ffmpegPath: '',
-  cookieFile: '',
-  browser: 'none',
-  proxy: '',
-};
+interface Settings {
+  saveDir: string;
+  tempDir: string;
+  /** yt-dlp output template, for example `%(title)s.%(ext)s`. */
+  outputTemplate: string;
+  archiveFile: string;
+  options: DownloadOptions;
+  concurrentTasks: number;
+  concurrentFragments: number;
+  /** KiB/s. 0 means unlimited. */
+  rateLimitKbps: number;
+  retries: number;
+  ffmpegPath: string;
+  proxy: string;
+  cookieFile: string;
+  cookiesFromBrowser: 'none' | 'chrome' | 'firefox' | 'edge';
+}
 
-export { DEFAULT_SETTINGS };
-export type { SettingsDraft };
+export type { DownloadOptions, Settings };

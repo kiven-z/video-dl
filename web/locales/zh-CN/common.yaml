@@ -39,6 +39,7 @@ action:
   saveFailed: 保存失败
   saveSucceeded: 已保存
   loadFailed: 加载失败
+  restoreDefaultsPending: 已恢复默认，保存后生效
   selectFailed: 选择失败
   selectCancelled: 用户取消选择
 dialog:

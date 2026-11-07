@@ -1,6 +1,6 @@
 settings:
   title: 下载设置
-  description: 下载目录、并发、登录和默认格式。保存后，下载页使用这里的默认值
+  description: 这些默认值对所有站点生效。保存后，新建下载使用这里的值
   storage:
     title: 存储
     description: 下载文件的保存位置和文件名
@@ -8,38 +8,47 @@ settings:
     tempDir: 临时目录
     archiveFile: 归档文件
     archiveHint: 已记录的链接再次解析时标为已下载。
-    filenameTemplate: 文件名模板
-  download:
-    title: 下载
-    description: 任务并发、分片、限速，以及新建下载时的默认格式和字幕
+    outputTemplate: 文件名模板
+    outputTemplateHint: 可用 %(title)s、%(id)s、%(uploader)s、%(upload_date)s、%(playlist_index)s、%(ext)s。站点没有的字段会输出 NA。
+  options:
+    title: 默认下载
+    description: 所有站点共用这一套画质、音频、字幕和元数据规则
+    preset: 格式预设
+    presetBest: 最佳画质
+    preset1080p: 1080p 以内
+    preset720p: 720p 以内
+    presetAudio: 仅音频
+    presetCustom: 自定义
+    format: 格式
+    mergeOutputFormat: 容器
+    audioCodec: 音频转换
+    audioHint: 选择后只保留音轨。
+    subtitleLangs: 字幕语言
+    subtitlePlaceholder: zh.*,en.*
+    includeAutoSubtitles: 包含自动字幕
+    embedSubtitles: 嵌入字幕
+    more: 更多
+    embedThumbnail: 嵌入封面
+    embedMetadata: 嵌入元数据
+    embedChapters: 嵌入章节
+  engine:
+    title: 下载引擎
+    description: 任务并发、分片、限速，以及 ffmpeg
     concurrentTasks: 同时任务数
     concurrentFragments: 分片并发
     concurrentFragmentsHint: m3u8 / mpd 同时拉取的分片数。
     rateLimit: 限速
     rateLimitHint: 单位 KiB/s，0 为不限速。
-    defaultFormat: 默认格式
-    format:
-      best: 最佳画质
-      1080p: 1080p 以内
-      m4a: 仅音频 m4a
-      mp3: 仅音频 mp3
+    retries: 重试次数
     ffmpegPath: ffmpeg 路径
     ffmpegDetect: 检测
     ffmpegFound: 已找到 {{version}}
     ffmpegMissing: 未找到 ffmpeg
-    defaultSubtitle: 默认字幕
-    subtitle:
-      none: 无
-      zh: 中文
-      en: 英文
-      all: 全部
   network:
     title: 网络与登录
     description: 需要登录或走代理的站点用这些项
     cookieFile: Cookie 文件
-    cookieEmpty: 未选择
     cookieHint: Netscape cookies.txt。B 站高画质、YouTube 年龄限制用这个。
-    browser: 从浏览器读取
-    browserNone: 不使用
+    cookiesFromBrowser: 从浏览器读取 Cookie
     proxy: 代理
     proxyPlaceholder: 例如：http://127.0.0.1:7890

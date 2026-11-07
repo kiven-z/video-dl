@@ -1,5 +1,5 @@
 import type { ApiResponse } from '@/api/type';
-import type { SettingsDraft } from '../types';
+import type { Settings } from '../types';
 
 import { api } from '@/api/client';
 
@@ -12,25 +12,36 @@ interface FfmpegDetection {
 }
 
 /**
- * Load settings from the server
- * @returns SettingsDraft
+ * Load settings from the server.
  */
-async function getSettings(): Promise<SettingsDraft> {
-  const { data } = await api.get<ApiResponse<SettingsDraft>>('/settings');
+async function getSettings(): Promise<Settings> {
+  const { data } = await api.get<ApiResponse<Settings>>('/settings');
 
   return data.data;
 }
 
 /**
- * Save settings to the server
- * @param body Settings to save
+ * Load the server default settings without saving them.
  */
-async function saveSettings(body: SettingsDraft): Promise<void> {
-  await api.post('/settings', body);
+async function getDefaultSettings(): Promise<Settings> {
+  const { data } = await api.get<ApiResponse<Settings>>('/settings/defaults');
+
+  return data.data;
 }
 
 /**
- * Pick a directory
+ * Save settings to the server.
+ * @param body Settings to save
+ * @returns Settings stored by the server
+ */
+async function saveSettings(body: Settings): Promise<Settings> {
+  const { data } = await api.put<ApiResponse<Settings>>('/settings', body);
+
+  return data.data;
+}
+
+/**
+ * Pick a directory.
  * @returns Path of the selected directory
  */
 async function pickDirectory(): Promise<string | null> {
@@ -42,7 +53,7 @@ async function pickDirectory(): Promise<string | null> {
 }
 
 /**
- * Pick a file
+ * Pick a file.
  * @returns Path of the selected file
  */
 async function pickFile(): Promise<string | null> {
@@ -54,7 +65,7 @@ async function pickFile(): Promise<string | null> {
 }
 
 /**
- * Probe the ffmpeg version
+ * Probe the ffmpeg version.
  * @param path Path of the ffmpeg executable
  * @returns Version of the ffmpeg executable
  */
@@ -64,4 +75,4 @@ async function detectFfmpeg(path: string): Promise<string> {
   return data.data.version;
 }
 
-export { detectFfmpeg, getSettings, pickDirectory, pickFile, saveSettings };
+export { detectFfmpeg, getDefaultSettings, getSettings, pickDirectory, pickFile, saveSettings };

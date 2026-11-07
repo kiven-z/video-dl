@@ -1,6 +1,6 @@
 settings:
   title: Download settings
-  description: Download folder, concurrency, sign-in, and default format. The download page uses these defaults after you save.
+  description: These defaults apply to every site. New downloads use them after you save.
   storage:
     title: Storage
     description: Where files are saved and how they are named
@@ -8,38 +8,47 @@ settings:
     tempDir: Temporary folder
     archiveFile: Archive file
     archiveHint: Links already recorded are marked as downloaded when parsed again.
-    filenameTemplate: Filename template
-  download:
-    title: Download
-    description: Task concurrency, fragments, rate limit, and the default format and subtitles for new downloads
+    outputTemplate: Filename template
+    outputTemplateHint: Available %(title)s, %(id)s, %(uploader)s, %(upload_date)s, %(playlist_index)s, %(ext)s. A field the site does not provide becomes NA.
+  options:
+    title: Download defaults
+    description: One set of quality, audio, subtitle, and metadata rules for every site
+    preset: Format preset
+    presetBest: Best quality
+    preset1080p: Up to 1080p
+    preset720p: Up to 720p
+    presetAudio: Audio only
+    presetCustom: Custom
+    format: Format
+    mergeOutputFormat: Container
+    audioCodec: Audio conversion
+    audioHint: Keeps the audio track only.
+    subtitleLangs: Subtitle languages
+    subtitlePlaceholder: zh.*,en.*
+    includeAutoSubtitles: Include automatic captions
+    embedSubtitles: Embed subtitles
+    more: More
+    embedThumbnail: Embed thumbnail
+    embedMetadata: Embed metadata
+    embedChapters: Embed chapters
+  engine:
+    title: Download engine
+    description: Task concurrency, fragments, rate limit, and ffmpeg
     concurrentTasks: Concurrent tasks
     concurrentFragments: Fragment concurrency
     concurrentFragmentsHint: Number of fragments fetched at once for m3u8 / mpd.
     rateLimit: Rate limit
     rateLimitHint: KiB/s. 0 means unlimited.
-    defaultFormat: Default format
-    format:
-      best: Best quality
-      1080p: Up to 1080p
-      m4a: Audio only (m4a)
-      mp3: Audio only (mp3)
+    retries: Retries
     ffmpegPath: ffmpeg path
     ffmpegDetect: Check
     ffmpegFound: Found {{version}}
     ffmpegMissing: ffmpeg was not found
-    defaultSubtitle: Default subtitles
-    subtitle:
-      none: None
-      zh: Chinese
-      en: English
-      all: All
   network:
     title: Network and sign-in
     description: Used by sites that need a login or a proxy
     cookieFile: Cookie file
-    cookieEmpty: Not selected
     cookieHint: Netscape cookies.txt. Used for high-quality Bilibili and age-restricted YouTube.
-    browser: Read from browser
-    browserNone: Do not use
+    cookiesFromBrowser: Read cookies from browser
     proxy: Proxy
     proxyPlaceholder: 'For example: http://127.0.0.1:7890'

@@ -4,9 +4,10 @@ import react from '@vitejs/plugin-react';
 import Icons from 'unplugin-icons/vite';
 import { defineConfig } from 'vite';
 import { compression } from 'vite-plugin-compression2';
+import { viteMockServe } from 'vite-plugin-mock';
 import svgr from 'vite-plugin-svgr';
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   resolve: {
     tsconfigPaths: true,
   },
@@ -22,6 +23,10 @@ export default defineConfig({
     compression({
       algorithms: ['gzip', 'brotliCompress'],
       threshold: 10240,
+    }),
+    viteMockServe({
+      mockPath: 'src/mock',
+      enable: command === 'serve',
     }),
   ],
   server: {
@@ -55,4 +60,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

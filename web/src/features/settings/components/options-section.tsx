@@ -1,0 +1,190 @@
+import type { DownloadOptions } from '../types';
+
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { AUDIO_CODECS, FORMAT_PRESETS, MERGE_OUTPUT_FORMATS } from '../constants';
+import { useSettingsStore } from '../stores';
+
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Switch } from '@/components/ui/switch';
+
+type FormatChoice = (typeof FORMAT_PRESETS)[number]['id'] | 'custom';
+
+function OptionsSection() {
+  const { t } = useTranslation();
+  const draft = useSettingsStore((state) => state.draft);
+  const patchOptions = useSettingsStore((state) => state.patchOptions);
+  const [forcedCustom, setForcedCustom] = useState(false);
+  const { options } = draft;
+
+  useEffect(() => {
+    setForcedCustom(false);
+  }, [options.format]);
+
+  const matched = FORMAT_PRESETS.find((item) => item.format === options.format);
+  const presetValue: FormatChoice = forcedCustom || !matched ? 'custom' : matched.id;
+  const subtitlesDisabled = options.subtitleLangs.trim() === '';
+
+  const handlePresetChange = (value: string) => {
+    if (value === 'custom') {
+      setForcedCustom(true);
+
+      return;
+    }
+
+    const preset = FORMAT_PRESETS.find((item) => item.id === value);
+
+    if (!preset) {
+      return;
+    }
+
+    setForcedCustom(false);
+    patchOptions({ format: preset.format });
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-xl font-bold">{t('settings.options.title')}</CardTitle>
+        <CardDescription>{t('settings.options.description')}</CardDescription>
+      </CardHeader>
+
+      <CardContent>
+        <FieldGroup>
+          <Field>
+            <FieldLabel htmlFor="format-preset">{t('settings.options.preset')}</FieldLabel>
+            <Select value={presetValue} onValueChange={handlePresetChange}>
+              <SelectTrigger className="w-full" id="format-preset">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="best">{t('settings.options.presetBest')}</SelectItem>
+                <SelectItem value="1080p">{t('settings.options.preset1080p')}</SelectItem>
+                <SelectItem value="720p">{t('settings.options.preset720p')}</SelectItem>
+                <SelectItem value="audio">{t('settings.options.presetAudio')}</SelectItem>
+                <SelectItem value="custom">{t('settings.options.presetCustom')}</SelectItem>
+              </SelectContent>
+            </Select>
+          </Field>
+
+          {presetValue === 'custom' ? (
+            <Field>
+              <FieldLabel htmlFor="format">{t('settings.options.format')}</FieldLabel>
+              <Input
+                id="format"
+                value={options.format}
+                onChange={(event) => patchOptions({ format: event.target.value })}
+              />
+            </Field>
+          ) : null}
+
+          <Field>
+            <FieldLabel htmlFor="merge-output-format">{t('settings.options.mergeOutputFormat')}</FieldLabel>
+            <Select
+              value={options.mergeOutputFormat}
+              onValueChange={(mergeOutputFormat) =>
+                patchOptions({ mergeOutputFormat: mergeOutputFormat as DownloadOptions['mergeOutputFormat'] })
+              }
+            >
+              <SelectTrigger className="w-full" id="merge-output-format">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {MERGE_OUTPUT_FORMATS.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Field>
+
+          <Field>
+            <FieldLabel htmlFor="audio-codec">{t('settings.options.audioCodec')}</FieldLabel>
+            <Select
+              value={options.audioCodec}
+              onValueChange={(audioCodec) => patchOptions({ audioCodec: audioCodec as DownloadOptions['audioCodec'] })}
+            >
+              <SelectTrigger className="w-full" id="audio-codec">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {AUDIO_CODECS.map((codec) => (
+                  <SelectItem key={codec} value={codec}>
+                    {codec}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <FieldDescription>{t('settings.options.audioHint')}</FieldDescription>
+          </Field>
+
+          <Field>
+            <FieldLabel htmlFor="subtitle-langs">{t('settings.options.subtitleLangs')}</FieldLabel>
+            <Input
+              id="subtitle-langs"
+              placeholder={t('settings.options.subtitlePlaceholder')}
+              value={options.subtitleLangs}
+              onChange={(event) => patchOptions({ subtitleLangs: event.target.value })}
+            />
+          </Field>
+
+          <div className="grid grid-cols-3 gap-2">
+            <Field orientation="horizontal">
+              <Switch
+                checked={options.includeAutoSubtitles}
+                disabled={subtitlesDisabled}
+                id="include-auto-subtitles"
+                onCheckedChange={(includeAutoSubtitles) => patchOptions({ includeAutoSubtitles })}
+              />
+              <FieldLabel htmlFor="include-auto-subtitles">{t('settings.options.includeAutoSubtitles')}</FieldLabel>
+            </Field>
+
+            <Field orientation="horizontal">
+              <Switch
+                checked={options.embedSubtitles}
+                disabled={subtitlesDisabled}
+                id="embed-subtitles"
+                onCheckedChange={(embedSubtitles) => patchOptions({ embedSubtitles })}
+              />
+              <FieldLabel htmlFor="embed-subtitles">{t('settings.options.embedSubtitles')}</FieldLabel>
+            </Field>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2">
+            <Field orientation="horizontal">
+              <Switch
+                checked={options.embedThumbnail}
+                id="embed-thumbnail"
+                onCheckedChange={(embedThumbnail) => patchOptions({ embedThumbnail })}
+              />
+              <FieldLabel htmlFor="embed-thumbnail">{t('settings.options.embedThumbnail')}</FieldLabel>
+            </Field>
+            <Field orientation="horizontal">
+              <Switch
+                checked={options.embedMetadata}
+                id="embed-metadata"
+                onCheckedChange={(embedMetadata) => patchOptions({ embedMetadata })}
+              />
+              <FieldLabel htmlFor="embed-metadata">{t('settings.options.embedMetadata')}</FieldLabel>
+            </Field>
+            <Field orientation="horizontal">
+              <Switch
+                checked={options.embedChapters}
+                id="embed-chapters"
+                onCheckedChange={(embedChapters) => patchOptions({ embedChapters })}
+              />
+              <FieldLabel htmlFor="embed-chapters">{t('settings.options.embedChapters')}</FieldLabel>
+            </Field>
+          </div>
+        </FieldGroup>
+      </CardContent>
+    </Card>
+  );
+}
+
+export default OptionsSection;

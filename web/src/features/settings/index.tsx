@@ -2,30 +2,33 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import DownloadSection from './components/download-section';
+import EngineSection from './components/engine-section';
 import NetworkSection from './components/network-section';
+import OptionsSection from './components/options-section';
 import StorageSection from './components/storage-section';
 import { useSettingsStore } from './stores';
 
 import { Button } from '@/components/ui/button';
 
+function loadErrorMessage(error: unknown, fallback: string): string {
+  if (error instanceof Error) {
+    return error.message;
+  }
+
+  return fallback;
+}
+
 export default function SettingsPage() {
   const { t } = useTranslation();
-  const status = useSettingsStore((state) => state.status);
+  const saving = useSettingsStore((state) => state.saving);
   const load = useSettingsStore((state) => state.load);
   const save = useSettingsStore((state) => state.save);
-  const reset = useSettingsStore((state) => state.reset);
+  const restoreDefaults = useSettingsStore((state) => state.restoreDefaults);
 
   useEffect(() => {
-    const run = async () => {
-      try {
-        await load();
-      } catch (error) {
-        toast.error(error instanceof Error ? error.message : t('action.loadFailed'));
-      }
-    };
-
-    void run();
+    void load().catch((error: unknown) => {
+      toast.error(loadErrorMessage(error, t('action.loadFailed')));
+    });
   }, [load, t]);
 
   const handleSave = async () => {
@@ -33,7 +36,16 @@ export default function SettingsPage() {
       await save();
       toast.success(t('action.saveSucceeded'));
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : t('action.saveFailed'));
+      toast.error(loadErrorMessage(error, t('action.saveFailed')));
+    }
+  };
+
+  const handleRestore = async () => {
+    try {
+      await restoreDefaults();
+      toast.success(t('action.restoreDefaultsPending'));
+    } catch (error) {
+      toast.error(loadErrorMessage(error, t('action.loadFailed')));
     }
   };
 
@@ -45,14 +57,15 @@ export default function SettingsPage() {
       </div>
 
       <StorageSection />
-      <DownloadSection />
+      <OptionsSection />
+      <EngineSection />
       <NetworkSection />
 
-      <div className="flex justify-end gap-2">
-        <Button disabled={status} type="button" variant="outline" onClick={reset}>
+      <div className="sticky bottom-0 flex justify-end gap-2 bg-background p-2">
+        <Button disabled={saving} type="button" variant="outline" onClick={handleRestore}>
           {t('action.restoreDefaults')}
         </Button>
-        <Button disabled={status} type="button" onClick={handleSave}>
+        <Button disabled={saving} type="button" onClick={handleSave}>
           {t('action.save')}
         </Button>
       </div>

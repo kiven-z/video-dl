@@ -39,6 +39,7 @@ action:
   saveFailed: Failed to save
   saveSucceeded: Saved
   loadFailed: Failed to load
+  restoreDefaultsPending: Defaults restored. Save to apply them.
   selectFailed: Failed to select
   selectCancelled: Selection cancelled
 dialog:

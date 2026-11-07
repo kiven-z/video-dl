@@ -1,14 +1,14 @@
-import type { SettingsDraft } from '../types';
+import type { Settings } from '../types';
 
 import { useTranslation } from 'react-i18next';
-import { toast } from 'sonner';
 
-import { pickFile } from '../api';
+import { COOKIES_FROM_BROWSER_OPTIONS } from '../constants';
 import { useSettingsStore } from '../stores';
 
-import { Button } from '@/components/ui/button';
+import PathField from './path-field';
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';
+import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
@@ -16,22 +16,6 @@ function NetworkSection() {
   const { t } = useTranslation();
   const draft = useSettingsStore((state) => state.draft);
   const patch = useSettingsStore((state) => state.patch);
-
-  const handleChooseCookieFile = async () => {
-    try {
-      const path = await pickFile();
-
-      if (!path) {
-        toast.info(t('action.selectCancelled'));
-
-        return;
-      }
-
-      patch({ cookieFile: path });
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : t('action.selectFailed'));
-    }
-  };
 
   return (
     <Card>
@@ -43,40 +27,6 @@ function NetworkSection() {
       <CardContent>
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="cookie-file">{t('settings.network.cookieFile')}</FieldLabel>
-            <div className="flex gap-2">
-              <Input
-                id="cookie-file"
-                placeholder={t('settings.network.cookieEmpty')}
-                value={draft.cookieFile}
-                onChange={(event) => patch({ cookieFile: event.target.value })}
-              />
-              <Button type="button" variant="outline" onClick={handleChooseCookieFile}>
-                {t('action.select')}
-              </Button>
-            </div>
-            <FieldDescription>{t('settings.network.cookieHint')}</FieldDescription>
-          </Field>
-
-          <Field>
-            <FieldLabel htmlFor="browser">{t('settings.network.browser')}</FieldLabel>
-            <Select
-              value={draft.browser}
-              onValueChange={(browser) => patch({ browser: browser as SettingsDraft['browser'] })}
-            >
-              <SelectTrigger className="w-full" id="browser">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="none">{t('settings.network.browserNone')}</SelectItem>
-                <SelectItem value="chrome">Chrome</SelectItem>
-                <SelectItem value="firefox">Firefox</SelectItem>
-                <SelectItem value="edge">Edge</SelectItem>
-              </SelectContent>
-            </Select>
-          </Field>
-
-          <Field>
             <FieldLabel htmlFor="proxy">{t('settings.network.proxy')}</FieldLabel>
             <Input
               id="proxy"
@@ -84,6 +34,36 @@ function NetworkSection() {
               value={draft.proxy}
               onChange={(event) => patch({ proxy: event.target.value })}
             />
+          </Field>
+
+          <PathField
+            description={t('settings.network.cookieHint')}
+            id="cookie-file"
+            kind="file"
+            label={t('settings.network.cookieFile')}
+            value={draft.cookieFile}
+            onChange={(cookieFile) => patch({ cookieFile })}
+          />
+
+          <Field>
+            <FieldLabel htmlFor="cookies-from-browser">{t('settings.network.cookiesFromBrowser')}</FieldLabel>
+            <Select
+              value={draft.cookiesFromBrowser}
+              onValueChange={(cookiesFromBrowser) =>
+                patch({ cookiesFromBrowser: cookiesFromBrowser as Settings['cookiesFromBrowser'] })
+              }
+            >
+              <SelectTrigger className="w-full" id="cookies-from-browser">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {COOKIES_FROM_BROWSER_OPTIONS.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </Field>
         </FieldGroup>
       </CardContent>
