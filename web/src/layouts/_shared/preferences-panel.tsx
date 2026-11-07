@@ -20,31 +20,31 @@ import { useLayoutPreferencesStore } from '@/store/preferences/layout-preference
 import { useLocalePreferencesStore } from '@/store/preferences/locale-preferences.ts';
 import { useThemePreferencesStore } from '@/store/preferences/theme-preferences';
 
-/** 偏好抽屉正文 */
+/** Preferences drawer body */
 export function PreferencesPanel() {
   const { t } = useTranslation();
 
-  /** 语言 */
+  /** Locale */
   const locale = useLocalePreferencesStore((state) => state.locale);
   const setLocale = useLocalePreferencesStore((state) => state.setLocale);
 
-  /** 文档方向 */
+  /** Document direction */
   const direction = useDirectionPreferencesStore((state) => state.direction);
   const setDirection = useDirectionPreferencesStore((state) => state.setDirection);
 
-  /** 布局 */
+  /** Layout */
   const layout = useLayoutPreferencesStore((state) => state.layout);
   const setLayout = useLayoutPreferencesStore((state) => state.setLayout);
 
-  /** 主题 */
+  /** Theme */
   const colorScheme = useThemePreferencesStore((state) => state.colorScheme);
   const setColorScheme = useThemePreferencesStore((state) => state.setColorScheme);
 
-  /** 灰色与色弱 */
+  /** Grayscale and color-weak modes */
   const grey = useDisplayPreferencesStore((state) => state.grey);
   const setGrey = useDisplayPreferencesStore((state) => state.setGrey);
 
-  /** 色弱 */
+  /** Color-weak mode */
   const weak = useDisplayPreferencesStore((state) => state.weak);
   const setWeak = useDisplayPreferencesStore((state) => state.setWeak);
 

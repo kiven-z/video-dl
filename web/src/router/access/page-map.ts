@@ -7,9 +7,9 @@ interface FeaturePageModule {
 const pageModules = import.meta.glob<FeaturePageModule>('/src/features/**/index.tsx');
 
 /**
- * 懒加载组件
- * @param component 组件路径
- * @returns 组件
+ * Lazily load a component
+ * @param component Component path
+ * @returns The component
  */
 export function lazyPage(component: string) {
   const loader = pageModules[`/src/features${component}.tsx`];

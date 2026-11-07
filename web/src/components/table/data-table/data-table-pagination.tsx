@@ -24,7 +24,7 @@ interface DataTablePaginationProps {
 type PageItem = number | 'ellipsis';
 
 /**
- * 生成带省略号的页码序列。
+ * Build a page-number sequence that includes ellipses.
  */
 function buildPageItems(currentPage: number, totalPages: number): PageItem[] {
   if (totalPages <= 7) {
@@ -54,7 +54,7 @@ function buildPageItems(currentPage: number, totalPages: number): PageItem[] {
 }
 
 /**
- * 把 total / pageSize / currentPage 编成分页控件，含每页条数。
+ * Turn total, pageSize, and currentPage into pagination controls, including the page size.
  */
 export function DataTablePagination({ pagination, onPageCurrentChange, onPageSizeChange }: DataTablePaginationProps) {
   const { t } = useTranslation();

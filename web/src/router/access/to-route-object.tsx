@@ -9,7 +9,7 @@ export function toRouteObjects(routes: AppRoute[]): RouteObject[] {
   return routes.flatMap((route): RouteObject[] => {
     const children = route.children ? toRouteObjects(route.children) : [];
 
-    // 目录没有地址，只作为父级给面包屑留下 title
+    // A directory has no path; it only supplies a title for the parent breadcrumb
     if (!route.component) {
       if (children.length === 0) {
         return [];
@@ -27,7 +27,7 @@ export function toRouteObjects(routes: AppRoute[]): RouteObject[] {
     const handle: RouteHandle = { title: route.meta.title, path: route.path };
     const lazy = lazyPage(route.component);
 
-    // `/` 是根布局的 index；其余去掉前导 /，成为相对 path
+    // `/` is the root layout index; other paths drop the leading `/` and become relative
     if (route.path === '/') {
       return [{ index: true, handle, lazy }, ...children];
     }

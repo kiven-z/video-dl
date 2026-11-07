@@ -6,15 +6,15 @@ import { APP_CONFIG } from '@/config/app-config';
 const DIRECTION_SET = new Set<string>(APP_CONFIG.directionItems.map((item) => item.id));
 
 interface DirectionPreferencesState {
-  /** 文档方向 */
+  /** Document direction */
   direction: string;
-  /** 设置文档方向 */
+  /** Set the document direction */
   setDirection: (value: string) => void;
-  /** 应用方向到 DOM */
+  /** Apply the direction to the DOM */
   applyToDom: () => void;
 }
 
-/** 文档方向偏好（ui.direction） */
+/** Document direction preference (ui.direction) */
 export const useDirectionPreferencesStore = create<DirectionPreferencesState>()(
   persist(
     (set, get) => ({

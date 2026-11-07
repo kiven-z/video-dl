@@ -9,10 +9,10 @@ import { Button } from '@/components/ui/button';
 import { Dialog as DialogRoot, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
 
-/** Dialog 尺寸 */
+/** Dialog size */
 type DialogSize = 'xs' | 'sm' | 'md' | 'lg' | 'cover' | 'full';
 
-/** 受控 Dialog 打开参数，对应 antd Modal 的 `open` 模型 */
+/** Controlled Dialog open options, matching antd Modal's `open` model */
 interface DialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -20,22 +20,22 @@ interface DialogProps {
   children: ReactNode;
   size?: DialogSize;
   className?: string;
-  /** 隐藏底部操作区；默认 `false` */
+  /** Hide the footer actions; default `false` */
   hideFooter?: boolean;
-  /** 点击遮罩关闭；默认 `true` */
+  /** Close when the mask is clicked; default `true` */
   isDismissable?: boolean;
-  /** 禁用 ESC 关闭；默认 `false` */
+  /** Disable closing on Escape; default `false` */
   isKeyboardDismissDisabled?: boolean;
-  /** 显示右上角关闭钮；默认 `true` */
+  /** Show the close button in the top-right corner; default `true` */
   showClose?: boolean;
-  /** 显示取消按钮；默认 `true` */
+  /** Show the cancel button; default `true` */
   showCancel?: boolean;
   okText?: string;
   cancelText?: string;
   confirmLoading?: boolean;
   onConfirm?: () => void;
   onCancel?: () => void;
-  /** 关闭动画结束后回调 */
+  /** Called after the close animation finishes */
   onAfterClose?: () => void;
 }
 
@@ -49,7 +49,7 @@ const DIALOG_SIZE_CLASS: Record<DialogSize, string> = {
 };
 
 /**
- * 受控弹窗：调用方持有 `open`，正文作为 children 进入同一棵树。
+ * Controlled dialog: the caller owns `open`, and the body is passed as children in the same tree.
  */
 export function Dialog({
   open,

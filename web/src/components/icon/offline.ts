@@ -12,7 +12,7 @@ import TextDirectionR from '~icons/ri/text-direction-r';
 
 type SvgIcon = ComponentType<SVGProps<SVGSVGElement>>;
 
-/** 配置字符串 → unplugin 编译产物。壳层常用图标只改这里。 */
+/** Config string → unplugin build output. Register frequently used shell icons here. */
 export const OFFLINE_ICONS: Record<string, SvgIcon> = {
   'ri:computer-line': ComputerLine,
   'ri:download-line': DownloadLine,

@@ -3,7 +3,7 @@ import { Icon as Iconify } from '@iconify/react';
 import { OFFLINE_ICONS } from './offline';
 
 interface IconProps {
-  /** Iconify 名，如 `ri:sun-line` */
+  /** Iconify name, for example `ri:sun-line` */
   name: string;
   className?: string;
   width?: string | number;
@@ -11,8 +11,8 @@ interface IconProps {
 }
 
 /**
- * 配置 / 接口中的图标名：离线表命中用编译产物，否则走 Iconify CDN。
- * 组件内写死的图标请直接 `import … from '~icons/…'`，不要走本组件。
+ * Icon name from config or an API: use the compiled icon when it is in the offline map, otherwise load it from the Iconify CDN.
+ * For an icon hardcoded in a component, `import … from '~icons/…'` directly instead of using this component.
  */
 export function Icon({ name, className, width, height }: IconProps) {
   const OfflineIcon = OFFLINE_ICONS[name];

@@ -40,7 +40,7 @@ function rowStateToSelection(state: RowSelectionState): DataTableSelection {
 }
 
 /**
- * L0 表格：表体 + 受控分页（TanStack Table + shadcn Table）。
+ * L0 table: body + controlled pagination (TanStack Table + shadcn Table).
  */
 export function DataTable<T extends RowData>({
   'aria-label': ariaLabel,

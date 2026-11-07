@@ -2,39 +2,39 @@
 
 /** @type {import('prettier').Config & import('prettier-plugin-tailwindcss').PluginOptions} */
 export default {
-  // 箭头函数单个参数也需要括号
+  // Parenthesize a single arrow-function parameter
   arrowParens: 'always',
-  // 开始标签的右尖括号是否跟随在最后一行属性末尾
+  // Whether the closing `>` of a start tag stays on the last attribute line
   bracketSameLine: false,
-  // 对象字面量的括号之间打印空格
+  // Print spaces between the brackets of object literals
   bracketSpacing: true,
-  // 是否格式化文件中被嵌入的代码片段
+  // Format code embedded in a file
   embeddedLanguageFormatting: 'auto',
-  // HTML 文件的空格敏感度
+  // Whitespace sensitivity for HTML files
   htmlWhitespaceSensitivity: 'ignore',
-  // 是否在文件顶部插入 @format 标记
+  // Insert an @format marker at the top of the file
   insertPragma: false,
-  // JSX 中使用单引号
+  // Use single quotes in JSX
   jsxSingleQuote: false,
-  // 每行最多字符数量
+  // Maximum characters per line
   printWidth: 120,
-  // 超出打印宽度
+  // How to wrap text that exceeds the print width
   proseWrap: 'preserve',
-  // 对象属性是否使用引号
+  // Whether to quote object properties
   quoteProps: 'as-needed',
-  // 是否只格式化包含特定注释的文件
+  // Format only files that contain a specific comment
   requirePragma: false,
-  // 阿里规范：必须使用分号
+  // Alibaba style: semicolons are required
   semi: true,
-  // 阿里规范：使用单引号
+  // Alibaba style: use single quotes
   singleQuote: true,
-  // 缩进空格数
+  // Number of spaces per indent
   tabWidth: 2,
-  // 阿里规范：在 ES5 有效的尾随逗号（对象、数组等）
+  // Alibaba style: trailing commas where valid in ES5 (objects, arrays, and so on)
   trailingComma: 'es5',
-  // 指定缩进方式
+  // Indent with spaces or tabs
   useTabs: false,
-  // Tailwind class 按官方顺序排；须放 plugins 最后
+  // Order Tailwind classes by the official order; this plugin must be last
   plugins: ['prettier-plugin-tailwindcss'],
   tailwindStylesheet: './src/styles/globals.css',
   tailwindFunctions: ['clsx', 'cn'],

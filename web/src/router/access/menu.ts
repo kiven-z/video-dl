@@ -18,14 +18,14 @@ export function toMenu(routes: AppRoute[]): MenuItem[] {
   return [...routes]
     .sort((a, b) => (a.meta.order ?? 0) - (b.meta.order ?? 0))
     .flatMap((route): MenuItem[] => {
-      // 隐藏项不进菜单
+      // Hidden items are excluded from the menu
       if (route.meta.hideInMenu) {
         return [];
       }
 
       const children = route.children ? toMenu(route.children) : [];
 
-      // 页面：绝对 path，且不能再挂子菜单
+      // Page: absolute path, and it cannot have child menu items
       if (route.component) {
         if (!route.path || !route.path.startsWith('/')) {
           throw new Error(`Page route ${route.name} path must start with /`);
@@ -38,7 +38,7 @@ export function toMenu(routes: AppRoute[]): MenuItem[] {
         return [{ title: route.meta.title, icon: route.meta.icon, path: route.path }];
       }
 
-      // 目录：只收叶子链接；没有可见子项则整组不出现
+      // Directory: only leaf links are kept; the group is omitted when it has no visible children
       const links: MenuLink[] = [];
 
       for (const child of children) {

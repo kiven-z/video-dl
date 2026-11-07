@@ -10,7 +10,7 @@ interface PaginationSnapshot {
   currentPage: number;
 }
 
-/** {@link usePaginationState} 配置 */
+/** Options for {@link usePaginationState} */
 interface UsePaginationStateOptions<T, TQuery extends Record<string, unknown>> {
   fetchApi: (params: TQuery & { pageIndex: number; pageSize: number }) => Promise<PageResult<T>>;
   searchForm: TQuery;
@@ -48,7 +48,7 @@ function applyPageResult<T>(prev: PaginationSnapshot, page: PageResult<T>): Pagi
 }
 
 /**
- * 分页列表状态：loading / 数据 / 分页 / 选择，以及拉取与翻页。
+ * Paginated list state: loading, data, pagination, and selection, plus fetch and page changes.
  */
 export function usePaginationState<T extends object, TQuery extends Record<string, unknown> = Record<string, unknown>>(
   options: UsePaginationStateOptions<T, TQuery>

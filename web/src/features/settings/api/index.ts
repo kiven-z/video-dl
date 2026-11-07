@@ -12,7 +12,7 @@ interface FfmpegDetection {
 }
 
 /**
- * 从服务端读取设置
+ * Load settings from the server
  * @returns SettingsDraft
  */
 async function getSettings(): Promise<SettingsDraft> {
@@ -22,16 +22,16 @@ async function getSettings(): Promise<SettingsDraft> {
 }
 
 /**
- * 把设置保存到服务端
- * @param body 要保存的设置
+ * Save settings to the server
+ * @param body Settings to save
  */
 async function saveSettings(body: SettingsDraft): Promise<void> {
   await api.post('/settings', body);
 }
 
 /**
- * 选择目录
- * @returns 所选目录的路径
+ * Pick a directory
+ * @returns Path of the selected directory
  */
 async function pickDirectory(): Promise<string | null> {
   const { data } = await api.post<ApiResponse<PickedPath>>('/settings/pick-directory', null, {
@@ -42,8 +42,8 @@ async function pickDirectory(): Promise<string | null> {
 }
 
 /**
- * 选择文件
- * @returns 所选文件的路径
+ * Pick a file
+ * @returns Path of the selected file
  */
 async function pickFile(): Promise<string | null> {
   const { data } = await api.post<ApiResponse<PickedPath>>('/settings/pick-file', null, {
@@ -54,9 +54,9 @@ async function pickFile(): Promise<string | null> {
 }
 
 /**
- * 探测 ffmpeg 版本
- * @param path ffmpeg 可执行文件的路径
- * @returns ffmpeg 可执行文件的版本
+ * Probe the ffmpeg version
+ * @param path Path of the ffmpeg executable
+ * @returns Version of the ffmpeg executable
  */
 async function detectFfmpeg(path: string): Promise<string> {
   const { data } = await api.post<ApiResponse<FfmpegDetection>>('/settings/ffmpeg/detect', { path });

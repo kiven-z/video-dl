@@ -6,7 +6,7 @@ import { APP_CONFIG } from '@/config/app-config';
 type MessageTree = Record<string, unknown>;
 
 /**
- * 扫描 locales 下各语言目录的 yaml，按 locale 合并文案树
+ * Scan the yaml files in each locale directory under locales and merge them into a message tree per locale
  */
 function loadMessages(): Record<string, MessageTree> {
   const modules = import.meta.glob('../../../locales/**/*.yaml', {

@@ -1,5 +1,5 @@
 /**
- * 等待 overlay 子树退出动画结束；返回 cancel，供 useEffect cleanup。
+ * Wait until the overlay subtree's exit animation finishes; returns a cancel function for useEffect cleanup.
  */
 export function waitOverlayExitAnimations(node: Element | null, onDone: () => void): () => void {
   let cancelled = false;
