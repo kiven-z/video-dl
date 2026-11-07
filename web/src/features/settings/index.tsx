@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
+import AdvancedSection from './components/advanced-section';
 import EngineSection from './components/engine-section';
 import NetworkSection from './components/network-section';
 import OptionsSection from './components/options-section';
@@ -60,8 +61,12 @@ export default function SettingsPage() {
       <OptionsSection />
       <EngineSection />
       <NetworkSection />
+      <AdvancedSection />
 
       <div className="sticky bottom-0 flex justify-end gap-2 bg-background p-2">
+        <Button type="button" variant="ghost" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+          {t('action.backToTop')}
+        </Button>
         <Button disabled={saving} type="button" variant="outline" onClick={handleRestore}>
           {t('action.restoreDefaults')}
         </Button>

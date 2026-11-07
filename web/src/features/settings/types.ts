@@ -28,6 +28,8 @@ interface Settings {
   proxy: string;
   cookieFile: string;
   cookiesFromBrowser: 'none' | 'chrome' | 'firefox' | 'edge';
+  /** Raw yt-dlp CLI args appended after structured options. */
+  extraArgs: string;
 }
 
 export type { DownloadOptions, Settings };

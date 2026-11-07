@@ -52,3 +52,8 @@ settings:
     cookiesFromBrowser: 从浏览器读取 Cookie
     proxy: 代理
     proxyPlaceholder: 例如：http://127.0.0.1:7890
+  advanced:
+    title: 扩展选项
+    description: 原样追加到 yt-dlp，可能与上方选项冲突
+    extraArgs: 额外参数
+    extraArgsPlaceholder: 例如：--sponsorblock-remove sponsor --impersonate chrome

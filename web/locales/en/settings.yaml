@@ -52,3 +52,8 @@ settings:
     cookiesFromBrowser: Read cookies from browser
     proxy: Proxy
     proxyPlaceholder: 'For example: http://127.0.0.1:7890'
+  advanced:
+    title: Advanced
+    description: Appended to yt-dlp as-is. May conflict with options above.
+    extraArgs: Extra arguments
+    extraArgsPlaceholder: 'For example: --sponsorblock-remove sponsor --impersonate chrome'

@@ -31,7 +31,7 @@ tests/**/coverage/
 *.ntvs*
 *.njsproj
 *.sln
-tsconfig.tsbuildinfo
+*.tsbuildinfo
 docker/.env
 
 *.code-workspace

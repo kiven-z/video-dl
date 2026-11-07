@@ -46,6 +46,7 @@ const EMPTY_SETTINGS: Settings = {
   proxy: '',
   cookieFile: '',
   cookiesFromBrowser: 'none',
+  extraArgs: '',
 };
 
 export { AUDIO_CODECS, COOKIES_FROM_BROWSER_OPTIONS, EMPTY_SETTINGS, FORMAT_PRESETS, MERGE_OUTPUT_FORMATS };

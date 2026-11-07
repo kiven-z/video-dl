@@ -35,6 +35,7 @@ error:
 action:
   save: Save
   restoreDefaults: Restore defaults
+  backToTop: Back to top
   select: Select
   saveFailed: Failed to save
   saveSucceeded: Saved

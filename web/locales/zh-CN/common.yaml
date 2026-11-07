@@ -35,6 +35,7 @@ error:
 action:
   save: 保存
   restoreDefaults: 恢复默认
+  backToTop: 返回顶部
   select: 选择
   saveFailed: 保存失败
   saveSucceeded: 已保存

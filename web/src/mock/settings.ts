@@ -27,6 +27,7 @@ const MOCK_DEFAULTS: Settings = {
   proxy: '',
   cookieFile: '',
   cookiesFromBrowser: 'none',
+  extraArgs: '',
 };
 
 let current = structuredClone(MOCK_DEFAULTS);
