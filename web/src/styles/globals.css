@@ -4,6 +4,7 @@
 @import '@fontsource-variable/geist';
 @import './themes/downloader.css';
 
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -26,10 +27,6 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
-  --color-success: var(--success);
-  --color-warning: var(--warning);
-  --color-info: var(--info);
-  --color-queued: var(--queued);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -56,8 +53,6 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    scrollbar-width: thin;
-    scrollbar-color: var(--border) transparent;
   }
 
   body {
@@ -66,30 +61,6 @@
 
   html {
     @apply font-sans;
-  }
-}
-
-@utility progress-stripes {
-  background-image: linear-gradient(
-    45deg,
-    oklch(1 0 0 / 18%) 25%,
-    transparent 25%,
-    transparent 50%,
-    oklch(1 0 0 / 18%) 50%,
-    oklch(1 0 0 / 18%) 75%,
-    transparent 75%
-  );
-  background-size: 1rem 1rem;
-  animation: progress-stripes 1s linear infinite;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-}
-
-@keyframes progress-stripes {
-  to {
-    background-position: 1rem 0;
   }
 }
 
