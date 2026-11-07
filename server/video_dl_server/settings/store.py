@@ -13,5 +13,7 @@ def load_settings(path: Path) -> Settings:
 def save_settings(path: Path, settings: Settings) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(".json.tmp")
-    temporary.write_text(settings.model_dump_json(by_alias=True, indent=2) + "\n", encoding="utf-8")
+    temporary.write_text(
+        settings.model_dump_json(by_alias=True, indent=2) + "\n", encoding="utf-8"
+    )
     temporary.replace(path)

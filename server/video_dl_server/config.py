@@ -16,8 +16,16 @@ class Config:
 
 
 def load_config() -> Config:
-    data_dir = Path(os.environ.get("VIDEO_DL_DATA_DIR", SERVER_ROOT / "data")).expanduser().resolve()
-    download_dir = Path(os.environ.get("VIDEO_DL_DOWNLOAD_DIR", data_dir / "downloads")).expanduser().resolve()
+    data_dir = (
+        Path(os.environ.get("VIDEO_DL_DATA_DIR", SERVER_ROOT / "data"))
+        .expanduser()
+        .resolve()
+    )
+    download_dir = (
+        Path(os.environ.get("VIDEO_DL_DOWNLOAD_DIR", data_dir / "downloads"))
+        .expanduser()
+        .resolve()
+    )
     port_env = os.environ.get("VIDEO_DL_PORT")
     return Config(
         data_dir=data_dir,
