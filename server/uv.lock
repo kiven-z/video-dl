@@ -748,6 +748,7 @@ version = "0.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "fastapi" },
+    { name = "pydantic" },
     { name = "uvicorn" },
     { name = "yt-dlp", extra = ["default"] },
 ]
@@ -755,6 +756,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.115" },
+    { name = "pydantic", specifier = ">=2.14.3" },
     { name = "uvicorn", specifier = ">=0.32" },
     { name = "yt-dlp", extras = ["default"], specifier = ">=2026.10.26" },
 ]
