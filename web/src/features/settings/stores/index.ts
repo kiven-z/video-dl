@@ -1,10 +1,9 @@
-import type { ApiResponse } from '@/api/type';
+import type { SettingsDraft } from '../types';
 
 import { create } from 'zustand';
 
-import { DEFAULT_SETTINGS, type SettingsDraft } from './types';
-
-import { api } from '@/api/client';
+import { DEFAULT_SETTINGS } from '../types';
+import { getSettings, saveSettings } from '../api';
 
 interface SettingsState {
   draft: SettingsDraft;
@@ -23,9 +22,7 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
     set({ status: true });
 
     try {
-      const { data } = await api.get<ApiResponse<SettingsDraft>>('/settings');
-
-      set({ draft: data.data });
+      set({ draft: await getSettings() });
     } finally {
       set({ status: false });
     }
@@ -39,7 +36,7 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
     set({ status: true });
 
     try {
-      await api.post('/settings', get().draft);
+      await saveSettings(get().draft);
     } finally {
       set({ status: false });
     }

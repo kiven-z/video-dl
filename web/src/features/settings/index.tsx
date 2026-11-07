@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 import DownloadSection from './components/download-section';
 import NetworkSection from './components/network-section';
 import StorageSection from './components/storage-section';
-import { useSettingsStore } from './settings-store';
+import { useSettingsStore } from './stores';
 
 import { Button } from '@/components/ui/button';
 

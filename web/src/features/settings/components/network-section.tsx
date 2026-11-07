@@ -1,12 +1,11 @@
-import type { ApiResponse } from '@/api/type';
 import type { SettingsDraft } from '../types';
 
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import { useSettingsStore } from '../settings-store';
+import { pickFile } from '../api';
+import { useSettingsStore } from '../stores';
 
-import { api } from '@/api/client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';
@@ -20,10 +19,7 @@ function NetworkSection() {
 
   const handleChooseCookieFile = async () => {
     try {
-      const { data } = await api.post<ApiResponse<{ path: string | null }>>('/settings/pick-file', null, {
-        timeout: 0,
-      });
-      const path = data.data.path;
+      const path = await pickFile();
 
       if (!path) {
         toast.info(t('action.selectCancelled'));

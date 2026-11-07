@@ -1,13 +1,12 @@
-import type { ApiResponse } from '@/api/type';
 import type { SettingsDraft } from '../types';
 
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import { useSettingsStore } from '../settings-store';
+import { detectFfmpeg } from '../api';
+import { useSettingsStore } from '../stores';
 
-import { api } from '@/api/client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';
@@ -36,11 +35,7 @@ function DownloadSection() {
 
   const handleDetectFfmpeg = async () => {
     try {
-      const { data } = await api.post<ApiResponse<{ version: string }>>('/settings/ffmpeg/detect', {
-        path: draft.ffmpegPath,
-      });
-
-      setFfmpegVersion(data.data.version);
+      setFfmpegVersion(await detectFfmpeg(draft.ffmpegPath));
     } catch (error) {
       setFfmpegVersion('');
       toast.error(error instanceof Error ? error.message : t('settings.download.ffmpegMissing'));
