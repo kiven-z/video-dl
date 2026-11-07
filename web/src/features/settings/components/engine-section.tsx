@@ -32,7 +32,11 @@ function EngineSection() {
 
   const handleDetectFfmpeg = async () => {
     try {
-      setFfmpegVersion(await detectFfmpeg(draft.ffmpegPath));
+      const found = await detectFfmpeg(draft.ffmpegPath);
+
+      patch({ ffmpegPath: found.path });
+      setFfmpegVersion(found.version);
+      toast.success(t('settings.engine.ffmpegFound', { version: found.version }));
     } catch (error) {
       setFfmpegVersion('');
       toast.error(error instanceof Error ? error.message : t('settings.engine.ffmpegMissing'));
@@ -100,6 +104,7 @@ function EngineSection() {
             <FieldLabel htmlFor="ffmpeg-path">{t('settings.engine.ffmpegPath')}</FieldLabel>
             <div className="flex gap-2">
               <Input
+                disabled
                 id="ffmpeg-path"
                 value={draft.ffmpegPath}
                 onChange={(event) => patch({ ffmpegPath: event.target.value })}
@@ -108,9 +113,12 @@ function EngineSection() {
                 {t('settings.engine.ffmpegDetect')}
               </Button>
             </div>
-            {ffmpegVersion ? (
-              <FieldDescription>{t('settings.engine.ffmpegFound', { version: ffmpegVersion })}</FieldDescription>
-            ) : null}
+
+            <FieldDescription>
+              {ffmpegVersion
+                ? t('settings.engine.ffmpegFound', { version: ffmpegVersion })
+                : t('settings.engine.ffmpegMissing')}
+            </FieldDescription>
           </Field>
         </FieldGroup>
       </CardContent>

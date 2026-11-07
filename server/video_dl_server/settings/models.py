@@ -32,6 +32,19 @@ class Settings(ApiModel):
     extra_args: str
 
 
+class PickedPath(ApiModel):
+    path: str | None
+
+
+class FfmpegProbe(ApiModel):
+    path: str
+
+
+class FfmpegDetection(ApiModel):
+    path: str
+    version: str
+
+
 DEFAULT_SETTINGS = Settings(
     save_dir="/home/user/Videos/video-dl",
     temp_dir="",

@@ -42,7 +42,7 @@ settings:
     retries: 重试次数
     ffmpegPath: ffmpeg 路径
     ffmpegDetect: 检测
-    ffmpegFound: 已找到 {{version}}
+    ffmpegFound: 检测到版本：{{version}}
     ffmpegMissing: 未找到 ffmpeg
   network:
     title: 网络与登录

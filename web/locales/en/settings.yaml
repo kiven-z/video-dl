@@ -42,7 +42,7 @@ settings:
     retries: Retries
     ffmpegPath: ffmpeg path
     ffmpegDetect: Check
-    ffmpegFound: Found {{version}}
+    ffmpegFound: 'Detected version: {{version}}'
     ffmpegMissing: ffmpeg was not found
   network:
     title: Network and sign-in

@@ -8,6 +8,7 @@ interface PickedPath {
 }
 
 interface FfmpegDetection {
+  path: string;
   version: string;
 }
 
@@ -65,14 +66,14 @@ async function pickFile(): Promise<string | null> {
 }
 
 /**
- * Probe the ffmpeg version.
- * @param path Path of the ffmpeg executable
- * @returns Version of the ffmpeg executable
+ * Probe the ffmpeg executable.
+ * @param path Path of the ffmpeg executable. Empty searches PATH.
+ * @returns Resolved path and version
  */
-async function detectFfmpeg(path: string): Promise<string> {
+async function detectFfmpeg(path: string): Promise<FfmpegDetection> {
   const { data } = await api.post<ApiResponse<FfmpegDetection>>('/settings/ffmpeg/detect', { path });
 
-  return data.data.version;
+  return data.data;
 }
 
 export { detectFfmpeg, getDefaultSettings, getSettings, pickDirectory, pickFile, saveSettings };
