@@ -1,0 +1,40 @@
+download:
+  title: 下载
+  description: 贴上视频或播放列表链接，先解析再加入队列
+  url:
+    title: 链接
+    description: 一个地址
+    probe: 解析
+  result:
+    defaultFormat: 默认格式
+    formats:
+      overview: 概览
+      av: 音视频
+      delivery: 投递
+      kind: 类型
+      muxed: 合并
+      video: 视频
+      audio: 音频
+      id: 格式 ID
+      quality: 画质
+      resolution: 分辨率
+      fps: 帧率
+      container: 容器
+      protocol: 协议
+      videoCodec: 视频编码
+      audioCodec: 音频编码
+      bitrate: 总码率
+      videoBitrate: 视频码率
+      audioBitrate: 音频码率
+      size: 大小
+      language: 语言
+      url: 地址
+    subtitles:
+      title: 字幕
+      language: 语言代码
+      name: 名称
+      ext: 格式
+  options:
+    title: 本次选项
+    description: 初值来自设置。这里的修改只作用于这一次提交
+    enqueue: 加入队列

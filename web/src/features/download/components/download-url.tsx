@@ -1,0 +1,52 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
+
+import { useProbeResultStore } from '../stores/probe-result';
+
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+
+function DownloadUrl() {
+  const { t } = useTranslation();
+  const [url, setUrl] = useState('');
+
+  const probe = useProbeResultStore((state) => state.probe);
+
+  const handleProbe = async () => {
+    try {
+      await probe(url);
+      toast.success('解析成功');
+    } catch (error: unknown) {
+      toast.error(error instanceof Error ? error.message : '解析失败');
+    }
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="font-bold">{t('download.url.title')}</CardTitle>
+        <CardDescription>{t('download.url.description')}</CardDescription>
+      </CardHeader>
+
+      <CardContent>
+        <Input
+          id="download-url"
+          placeholder="https://www.example.com/video"
+          type="url"
+          value={url}
+          onChange={(event) => setUrl(event.target.value)}
+        />
+      </CardContent>
+
+      <CardFooter className="flex gap-2">
+        <Button type="button" onClick={handleProbe}>
+          {t('download.url.probe')}
+        </Button>
+      </CardFooter>
+    </Card>
+  );
+}
+
+export default DownloadUrl;

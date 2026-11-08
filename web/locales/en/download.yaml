@@ -1,0 +1,40 @@
+download:
+  title: Download
+  description: Paste a video or playlist link, parse it, then add it to the queue
+  url:
+    title: Link
+    description: One address
+    probe: Parse
+  result:
+    defaultFormat: Default format
+    formats:
+      overview: Overview
+      av: Audio & video
+      delivery: Delivery
+      kind: Kind
+      muxed: Muxed
+      video: Video
+      audio: Audio
+      id: Format ID
+      quality: Quality
+      resolution: Resolution
+      fps: FPS
+      container: Container
+      protocol: Protocol
+      videoCodec: Video codec
+      audioCodec: Audio codec
+      bitrate: Bitrate
+      videoBitrate: Video bitrate
+      audioBitrate: Audio bitrate
+      size: Size
+      language: Language
+      url: URL
+    subtitles:
+      title: Subtitles
+      language: Language code
+      name: Name
+      ext: Format
+  options:
+    title: Options for this download
+    description: Starts from your settings. Changes here apply only to this submission
+    enqueue: Add to queue

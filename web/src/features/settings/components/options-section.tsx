@@ -27,7 +27,6 @@ function OptionsSection() {
 
   const matched = FORMAT_PRESETS.find((item) => item.format === options.format);
   const presetValue: FormatChoice = forcedCustom || !matched ? 'custom' : matched.id;
-  const subtitlesDisabled = options.subtitleLangs.trim() === '';
 
   const handlePresetChange = (value: string) => {
     if (value === 'custom') {
@@ -133,11 +132,11 @@ function OptionsSection() {
             />
           </Field>
 
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
             <Field orientation="horizontal">
               <Switch
                 checked={options.includeAutoSubtitles}
-                disabled={subtitlesDisabled}
+                disabled={!options.subtitleLangs}
                 id="include-auto-subtitles"
                 onCheckedChange={(includeAutoSubtitles) => patchOptions({ includeAutoSubtitles })}
               />
@@ -147,7 +146,7 @@ function OptionsSection() {
             <Field orientation="horizontal">
               <Switch
                 checked={options.embedSubtitles}
-                disabled={subtitlesDisabled}
+                disabled={!options.subtitleLangs}
                 id="embed-subtitles"
                 onCheckedChange={(embedSubtitles) => patchOptions({ embedSubtitles })}
               />
@@ -155,7 +154,7 @@ function OptionsSection() {
             </Field>
           </div>
 
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
             <Field orientation="horizontal">
               <Switch
                 checked={options.embedThumbnail}
