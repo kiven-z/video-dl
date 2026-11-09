@@ -10,6 +10,8 @@ settings:
     archiveHint: Links already recorded are marked as downloaded when parsed again.
     outputTemplate: Filename template
     outputTemplateHint: Available %(title)s, %(id)s, %(uploader)s, %(upload_date)s, %(playlist_index)s, %(ext)s. A field the site does not provide becomes NA.
+    windowsFilenames: Windows-safe filenames
+    filenameHint: Windows-safe names replace characters the system rejects.
   options:
     title: Download defaults
     description: One set of quality, audio, subtitle, and metadata rules for every site
@@ -27,10 +29,25 @@ settings:
     subtitlePlaceholder: zh.*,en.*
     includeAutoSubtitles: Include automatic captions
     embedSubtitles: Embed subtitles
-    more: More
     embedThumbnail: Embed thumbnail
     embedMetadata: Embed metadata
     embedChapters: Embed chapters
+    extractAudio: Extract audio only
+    extractAudioHint: Downloads the audio track only, ahead of the format preset.
+    audioQuality: Audio quality
+    audioQualityPlaceholder: 0 or 192K
+    audioQualityHint: 0–9 (0 is best) or a bitrate such as 192K. Empty keeps the source quality.
+    subtitlesFormat: Subtitle format
+    writeDescription: Save description
+    writeAllThumbnails: All thumbnails
+    playlistTitle: Playlist
+    noPlaylist: Ignore playlists
+    noPlaylistHint: Download only the current item, not the whole list.
+    playlistStart: Start item
+    playlistEnd: End item
+    playlistItems: Item indexes
+    playlistItemsPlaceholder: 1,3,5-10
+    playlistItemsHint: For example 1,3,5-10. Empty means every item in range.
   engine:
     title: Download engine
     description: Task concurrency, fragments, rate limit, and ffmpeg
@@ -52,8 +69,21 @@ settings:
     cookiesFromBrowser: Read cookies from browser
     proxy: Proxy
     proxyPlaceholder: 'For example: http://127.0.0.1:7890'
+    socketTimeout: Socket timeout
+    socketTimeoutHint: Seconds. Empty uses the default.
+    fragmentRetries: Fragment retries
+    skipUnavailableFragments: Skip unavailable fragments
+    authHint: Passwords are stored in local settings. Fill these in only for sites that require a login.
+    username: Username
+    password: Password
+    videoPassword: Video password
+    useNetrc: Use .netrc
   advanced:
     title: Advanced
     description: Appended to yt-dlp as-is. May conflict with options above.
     extraArgs: Extra arguments
     extraArgsPlaceholder: 'For example: --sponsorblock-remove sponsor --impersonate chrome'
+    formatSort: Format sort
+    formatSortPlaceholder: res,ext,acodec
+    formatSortHint: Comma-separated, for example res,ext,acodec. Empty uses the default order.
+    checkFormats: Check that formats can be downloaded

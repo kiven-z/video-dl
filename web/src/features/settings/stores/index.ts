@@ -3,10 +3,9 @@ import type { DownloadOptions, Settings } from '../types';
 import { create } from 'zustand';
 
 import { getDefaultSettings, getSettings, saveSettings } from '../api';
-import { EMPTY_SETTINGS } from '../constants';
 
 interface SettingsState {
-  draft: Settings;
+  draft: Settings | null;
   saving: boolean;
   load: () => Promise<void>;
   save: () => Promise<void>;
@@ -16,7 +15,7 @@ interface SettingsState {
 }
 
 export const useSettingsStore = create<SettingsState>()((set, get) => ({
-  draft: EMPTY_SETTINGS,
+  draft: null,
   saving: false,
 
   load: async () => {
@@ -24,14 +23,16 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
   },
 
   save: async () => {
-    if (get().saving) {
+    const draft = get().draft;
+
+    if (!draft || get().saving) {
       return;
     }
 
     set({ saving: true });
 
     try {
-      set({ draft: await saveSettings(get().draft) });
+      set({ draft: await saveSettings(draft) });
     } finally {
       set({ saving: false });
     }
@@ -42,15 +43,27 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
   },
 
   patch: (patch) => {
-    set((state) => ({ draft: { ...state.draft, ...patch } }));
+    const draft = get().draft;
+
+    if (!draft) {
+      return;
+    }
+
+    set({ draft: { ...draft, ...patch } });
   },
 
   patchOptions: (patch) => {
-    set((state) => ({
+    const draft = get().draft;
+
+    if (!draft) {
+      return;
+    }
+
+    set({
       draft: {
-        ...state.draft,
-        options: { ...state.draft.options, ...patch },
+        ...draft,
+        options: { ...draft.options, ...patch },
       },
-    }));
+    });
   },
 }));

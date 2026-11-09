@@ -10,6 +10,20 @@ interface DownloadOptions {
   embedThumbnail: boolean;
   embedMetadata: boolean;
   embedChapters: boolean;
+  noPlaylist: boolean;
+  playlistStart: number | null;
+  playlistEnd: number | null;
+  /** Item indexes such as `1,3,5-10`. Empty means the whole range. */
+  playlistItems: string;
+  writeDescription: boolean;
+  writeAllThumbnails: boolean;
+  extractAudio: boolean;
+  /** `0`–`9` or a bitrate such as `192K`. Empty keeps the source quality. */
+  audioQuality: string;
+  subtitlesFormat: 'srt' | 'vtt' | 'ass';
+  /** Comma-separated sort keys, for example `res,ext`. */
+  formatSort: string;
+  checkFormats: boolean;
 }
 
 interface Settings {
@@ -30,6 +44,15 @@ interface Settings {
   cookiesFromBrowser: 'none' | 'chrome' | 'firefox' | 'edge';
   /** Raw yt-dlp CLI args appended after structured options. */
   extraArgs: string;
+  windowsFilenames: boolean;
+  /** Seconds. Null means the yt-dlp default. */
+  socketTimeout: number | null;
+  fragmentRetries: number | null;
+  skipUnavailableFragments: boolean;
+  username: string;
+  password: string;
+  videoPassword: string;
+  useNetrc: boolean;
 }
 
 export type { DownloadOptions, Settings };

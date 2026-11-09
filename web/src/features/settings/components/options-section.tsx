@@ -3,9 +3,10 @@ import type { DownloadOptions } from '../types';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AUDIO_CODECS, FORMAT_PRESETS, MERGE_OUTPUT_FORMATS } from '../constants';
+import { AUDIO_CODECS, FORMAT_PRESETS, MERGE_OUTPUT_FORMATS, SUBTITLE_FORMATS } from '../constants';
 import { useSettingsStore } from '../stores';
 
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
@@ -19,11 +20,17 @@ function OptionsSection() {
   const draft = useSettingsStore((state) => state.draft);
   const patchOptions = useSettingsStore((state) => state.patchOptions);
   const [forcedCustom, setForcedCustom] = useState(false);
-  const { options } = draft;
+  const format = draft?.options.format;
 
   useEffect(() => {
     setForcedCustom(false);
-  }, [options.format]);
+  }, [format]);
+
+  if (!draft) {
+    return null;
+  }
+
+  const { options } = draft;
 
   const matched = FORMAT_PRESETS.find((item) => item.format === options.format);
   const presetValue: FormatChoice = forcedCustom || !matched ? 'custom' : matched.id;
@@ -103,6 +110,30 @@ function OptionsSection() {
           </Field>
 
           <Field>
+            <FieldLabel htmlFor="extract-audio">{t('settings.options.extractAudio')}</FieldLabel>
+            <div className="flex h-9 items-center">
+              <Switch
+                checked={options.extractAudio}
+                id="extract-audio"
+                onCheckedChange={(extractAudio) => patchOptions({ extractAudio })}
+              />
+            </div>
+            <FieldDescription>{t('settings.options.extractAudioHint')}</FieldDescription>
+          </Field>
+
+          <Field>
+            <FieldLabel htmlFor="audio-quality">{t('settings.options.audioQuality')}</FieldLabel>
+            <Input
+              disabled={!options.extractAudio}
+              id="audio-quality"
+              placeholder={t('settings.options.audioQualityPlaceholder')}
+              value={options.audioQuality}
+              onChange={(event) => patchOptions({ audioQuality: event.target.value })}
+            />
+            <FieldDescription>{t('settings.options.audioQualityHint')}</FieldDescription>
+          </Field>
+
+          <Field>
             <FieldLabel htmlFor="audio-codec">{t('settings.options.audioCodec')}</FieldLabel>
             <Select
               value={options.audioCodec}
@@ -132,7 +163,28 @@ function OptionsSection() {
             />
           </Field>
 
-          <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
+          <Field>
+            <FieldLabel htmlFor="subtitles-format">{t('settings.options.subtitlesFormat')}</FieldLabel>
+            <Select
+              value={options.subtitlesFormat}
+              onValueChange={(subtitlesFormat) =>
+                patchOptions({ subtitlesFormat: subtitlesFormat as DownloadOptions['subtitlesFormat'] })
+              }
+            >
+              <SelectTrigger className="w-full" id="subtitles-format">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {SUBTITLE_FORMATS.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Field>
+
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:col-span-2">
             <Field orientation="horizontal">
               <Switch
                 checked={options.includeAutoSubtitles}
@@ -154,7 +206,7 @@ function OptionsSection() {
             </Field>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:col-span-2">
             <Field orientation="horizontal">
               <Switch
                 checked={options.embedThumbnail}
@@ -180,6 +232,78 @@ function OptionsSection() {
               <FieldLabel htmlFor="embed-chapters">{t('settings.options.embedChapters')}</FieldLabel>
             </Field>
           </div>
+
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:col-span-2">
+            <Field orientation="horizontal">
+              <Switch
+                checked={options.writeDescription}
+                id="write-description"
+                onCheckedChange={(writeDescription) => patchOptions({ writeDescription })}
+              />
+              <FieldLabel htmlFor="write-description">{t('settings.options.writeDescription')}</FieldLabel>
+            </Field>
+            <Field orientation="horizontal">
+              <Switch
+                checked={options.writeAllThumbnails}
+                id="write-all-thumbnails"
+                onCheckedChange={(writeAllThumbnails) => patchOptions({ writeAllThumbnails })}
+              />
+              <FieldLabel htmlFor="write-all-thumbnails">{t('settings.options.writeAllThumbnails')}</FieldLabel>
+            </Field>
+          </div>
+
+          <Accordion className="lg:col-span-2" type="multiple">
+            <AccordionItem value="playlist">
+              <AccordionTrigger>{t('settings.options.playlistTitle')}</AccordionTrigger>
+              <AccordionContent>
+                <FieldGroup className="grid grid-cols-1 lg:grid-cols-2">
+                  <Field orientation="horizontal">
+                    <Switch
+                      checked={options.noPlaylist}
+                      id="no-playlist"
+                      onCheckedChange={(noPlaylist) => patchOptions({ noPlaylist })}
+                    />
+                    <FieldLabel htmlFor="no-playlist">{t('settings.options.noPlaylist')}</FieldLabel>
+                  </Field>
+                  <FieldDescription className="lg:col-span-2">{t('settings.options.noPlaylistHint')}</FieldDescription>
+                  <Field>
+                    <FieldLabel htmlFor="playlist-start">{t('settings.options.playlistStart')}</FieldLabel>
+                    <Input
+                      id="playlist-start"
+                      min={1}
+                      type="number"
+                      value={options.playlistStart ?? ''}
+                      onChange={(event) =>
+                        patchOptions({ playlistStart: event.target.value === '' ? null : Number(event.target.value) })
+                      }
+                    />
+                  </Field>
+                  <Field>
+                    <FieldLabel htmlFor="playlist-end">{t('settings.options.playlistEnd')}</FieldLabel>
+                    <Input
+                      id="playlist-end"
+                      min={1}
+                      type="number"
+                      value={options.playlistEnd ?? ''}
+                      onChange={(event) =>
+                        patchOptions({ playlistEnd: event.target.value === '' ? null : Number(event.target.value) })
+                      }
+                    />
+                  </Field>
+                  <Field className="lg:col-span-2">
+                    <FieldLabel htmlFor="playlist-items">{t('settings.options.playlistItems')}</FieldLabel>
+                    <Input
+                      id="playlist-items"
+                      placeholder={t('settings.options.playlistItemsPlaceholder')}
+                      value={options.playlistItems}
+                      onChange={(event) => patchOptions({ playlistItems: event.target.value })}
+                    />
+                    <FieldDescription>{t('settings.options.playlistItemsHint')}</FieldDescription>
+                  </Field>
+                </FieldGroup>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
         </FieldGroup>
       </CardContent>
     </Card>

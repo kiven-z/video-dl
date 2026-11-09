@@ -30,6 +30,10 @@ function EngineSection() {
   const patch = useSettingsStore((state) => state.patch);
   const [ffmpegVersion, setFfmpegVersion] = useState('');
 
+  if (!draft) {
+    return null;
+  }
+
   const handleDetectFfmpeg = async () => {
     try {
       const found = await detectFfmpeg(draft.ffmpegPath);
@@ -103,12 +107,7 @@ function EngineSection() {
           <Field>
             <FieldLabel htmlFor="ffmpeg-path">{t('settings.engine.ffmpegPath')}</FieldLabel>
             <div className="flex gap-2">
-              <Input
-                disabled
-                id="ffmpeg-path"
-                value={draft.ffmpegPath}
-                onChange={(event) => patch({ ffmpegPath: event.target.value })}
-              />
+              <Input disabled id="ffmpeg-path" value={draft.ffmpegPath} />
               <Button type="button" variant="outline" onClick={handleDetectFfmpeg}>
                 {t('settings.engine.ffmpegDetect')}
               </Button>
