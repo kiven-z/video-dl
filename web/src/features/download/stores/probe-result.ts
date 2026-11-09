@@ -2,7 +2,7 @@ import { create } from 'zustand';
 
 import { requestProbe } from '../api';
 import { DownloadRequest, Probe } from '../types';
-import { createDownloadRequest } from '../utils/settings-mapper.ts';
+import { createDownloadRequest } from '../utils/settings-mapper';
 
 import { useSettingsStore } from '@/features/settings/stores';
 

@@ -1,11 +1,18 @@
-import { t } from 'i18next';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import { useSettingsStore } from '../settings/stores';
 
 import DownloadUrl from './components/download-url';
 import ProbeResult from './components/probe-result';
 
 function DownloadPage() {
-  useTranslation();
+  const { t } = useTranslation();
+  const loadSettings = useSettingsStore((state) => state.load);
+
+  useEffect(() => {
+    loadSettings();
+  }, []);
 
   return (
     <section className="flex flex-col gap-4">

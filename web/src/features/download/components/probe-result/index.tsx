@@ -46,6 +46,8 @@ function ProbeResult() {
 }
 
 function VideoProbeView({ result }: VideoProbeViewProps) {
+  const resetToGlobalConfig = useProbeResultStore((state) => state.resetToGlobalConfig);
+
   return (
     <Card>
       <CardHeader>
@@ -89,7 +91,9 @@ function VideoProbeView({ result }: VideoProbeViewProps) {
       </CardContent>
 
       <CardFooter className="flex justify-end gap-2">
-        <Button variant="outline">重置为全局配置</Button>
+        <Button variant="outline" onClick={resetToGlobalConfig}>
+          重置为全局配置
+        </Button>
         <Button>下载</Button>
       </CardFooter>
     </Card>

@@ -1,13 +1,16 @@
+import { FileText, FolderOpen } from 'lucide-react';
 import { useEffect } from 'react';
 
 import { useDownloadForm } from '../hooks/use-download-form';
 import { ProbeVideo } from '../types';
 
+import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
+import { pickDirectory, pickFile } from '@/features/settings/api';
 import { useSettingsStore } from '@/features/settings/stores';
 
 interface DownloadOptionsCardProps {
@@ -22,7 +25,33 @@ function DownloadOptionsCard({}: DownloadOptionsCardProps) {
 
   useEffect(() => {
     loadSettings();
-  }, [loadSettings]);
+  }, []);
+
+  // 处理目录选择
+  const handlePickSaveDir = async () => {
+    const path = await pickDirectory();
+
+    if (path) {
+      setField('saveDir', path);
+    }
+  };
+
+  const handlePickTempDir = async () => {
+    const path = await pickDirectory();
+
+    if (path) {
+      setField('tempDir', path);
+    }
+  };
+
+  // 处理文件选择
+  const handlePickCookieFile = async () => {
+    const path = await pickFile();
+
+    if (path) {
+      setField('cookieFile', path);
+    }
+  };
 
   return (
     <Card>
@@ -64,11 +93,33 @@ function DownloadOptionsCard({}: DownloadOptionsCardProps) {
           </Field>
           <Field>
             <FieldLabel>保存路径</FieldLabel>
-            <Input type="text" value={values.saveDir ?? ''} onChange={(e) => setField('saveDir', e.target.value)} />
+            <div className="flex gap-2">
+              <Input
+                className="flex-1"
+                type="text"
+                value={values.saveDir ?? ''}
+                onChange={(e) => setField('saveDir', e.target.value)}
+              />
+              <Button size="icon" title="选择目录" type="button" variant="outline" onClick={handlePickSaveDir}>
+                <FolderOpen className="h-4 w-4" />
+              </Button>
+            </div>
+            <FieldDescription>留空使用全局配置</FieldDescription>
           </Field>
           <Field>
             <FieldLabel>临时目录</FieldLabel>
-            <Input type="text" value={values.tempDir ?? ''} onChange={(e) => setField('tempDir', e.target.value)} />
+            <div className="flex gap-2">
+              <Input
+                className="flex-1"
+                type="text"
+                value={values.tempDir ?? ''}
+                onChange={(e) => setField('tempDir', e.target.value)}
+              />
+              <Button size="icon" title="选择目录" type="button" variant="outline" onClick={handlePickTempDir}>
+                <FolderOpen className="h-4 w-4" />
+              </Button>
+            </div>
+            <FieldDescription>留空使用全局配置</FieldDescription>
           </Field>
           <Field>
             <FieldLabel>字幕语言</FieldLabel>
@@ -198,11 +249,18 @@ function DownloadOptionsCard({}: DownloadOptionsCardProps) {
           </Field>
           <Field>
             <FieldLabel>Cookie 文件</FieldLabel>
-            <Input
-              type="text"
-              value={values.cookieFile ?? ''}
-              onChange={(e) => setField('cookieFile', e.target.value)}
-            />
+            <div className="flex gap-2">
+              <Input
+                className="flex-1"
+                type="text"
+                value={values.cookieFile ?? ''}
+                onChange={(e) => setField('cookieFile', e.target.value)}
+              />
+              <Button size="icon" title="选择文件" type="button" variant="outline" onClick={handlePickCookieFile}>
+                <FileText className="h-4 w-4" />
+              </Button>
+            </div>
+            <FieldDescription>留空使用全局配置</FieldDescription>
           </Field>
           <Field>
             <FieldLabel>从浏览器读取 Cookie</FieldLabel>
