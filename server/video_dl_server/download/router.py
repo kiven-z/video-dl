@@ -17,7 +17,7 @@ def create_download_router() -> APIRouter:
         if not url:
             raise HTTPException(status_code=422, detail="url 不能为空")
         try:
-            ydl_opts = {"quiet": True, "noprogress": True, "noplaylist": True}
+            ydl_opts = {"quiet": True}
             with YoutubeDL(cast(Any, ydl_opts)) as ydl:
                 info = ydl.extract_info(url, download=False)
                 if not info:
