@@ -53,7 +53,7 @@ function OptionsSection() {
       </CardHeader>
 
       <CardContent>
-        <FieldGroup>
+        <FieldGroup className="grid grid-cols-1 lg:grid-cols-2">
           <Field>
             <FieldLabel htmlFor="format-preset">{t('settings.options.preset')}</FieldLabel>
             <Select value={presetValue} onValueChange={handlePresetChange}>

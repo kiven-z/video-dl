@@ -21,7 +21,7 @@ function StorageSection() {
       </CardHeader>
 
       <CardContent>
-        <FieldGroup>
+        <FieldGroup className="grid grid-cols-1 lg:grid-cols-2">
           <PathField
             id="save-dir"
             kind="directory"

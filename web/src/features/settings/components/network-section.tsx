@@ -25,7 +25,7 @@ function NetworkSection() {
       </CardHeader>
 
       <CardContent>
-        <FieldGroup>
+        <FieldGroup className="grid grid-cols-1 lg:grid-cols-2">
           <Field>
             <FieldLabel htmlFor="proxy">{t('settings.network.proxy')}</FieldLabel>
             <Input

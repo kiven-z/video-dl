@@ -51,7 +51,7 @@ function EngineSection() {
       </CardHeader>
 
       <CardContent>
-        <FieldGroup>
+        <FieldGroup className="grid grid-cols-1 lg:grid-cols-2">
           <Field>
             <FieldLabel htmlFor="concurrent-tasks">{t('settings.engine.concurrentTasks')}</FieldLabel>
             <Input

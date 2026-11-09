@@ -1,9 +1,26 @@
-/** Playlist entry when `_type` expands beyond single video. */
-interface ProbeEntry {
-  id: string;
-  title: string | null;
-  duration: number | null;
-  url?: string | null;
+interface DownloadRequest {
+  url: string;
+  output: {
+    kind: 'video' | 'audio';
+    format: {
+      type: 'auto' | 'exact';
+      maxHeight: number | null;
+      preferVcodec: 'h264' | 'h265' | 'vp9' | 'av01' | null;
+    };
+    container: 'mp4' | 'mkv' | 'webm';
+  };
+  subtitles: {
+    enabled: boolean;
+    languages: string[];
+    includeAuto: boolean;
+    embed: boolean;
+  };
+  embedThumbnail: boolean;
+  embedMetadata: boolean;
+  playlist: {
+    enabled: boolean;
+    items: string | null;
+  };
 }
 
 interface ProbeFormat {
@@ -31,20 +48,6 @@ interface ProbeFormat {
   language?: string | null;
 }
 
-interface ProbeSubtitle {
-  ext: string;
-  url?: string;
-  data?: string;
-  name?: string | null;
-}
-
-interface ProbeVersion {
-  version: string;
-  repository: string;
-  current_git_head?: string | null;
-  release_git_head?: string | null;
-}
-
 interface Probe {
   _type: 'video';
   id: string;
@@ -54,7 +57,12 @@ interface Probe {
   webpage_url: string;
   original_url: string;
   formats: ProbeFormat[];
-  _version?: ProbeVersion;
+  _version?: {
+    version: string;
+    repository: string;
+    current_git_head?: string | null;
+    release_git_head?: string | null;
+  };
   fulltitle?: string | null;
   display_id?: string | null;
   description?: string | null;
@@ -71,6 +79,7 @@ interface Probe {
   tags?: string[] | null;
   webpage_url_domain?: string | null;
   webpage_url_basename?: string | null;
+  format?: string | null;
   format_id?: string | null;
   ext?: string | null;
   resolution?: string | null;
@@ -79,14 +88,27 @@ interface Probe {
   fps?: number | null;
   vcodec?: string | null;
   acodec?: string | null;
-  subtitles?: Record<string, ProbeSubtitle[]> | null;
+  subtitles?: Record<
+    string,
+    {
+      ext: string;
+      url?: string;
+      data?: string;
+      name?: string | null;
+    }[]
+  > | null;
   playlist?: string | null;
   playlist_index?: number | null;
-  entries?: ProbeEntry[];
+  entries?: {
+    id: string;
+    title: string | null;
+    duration: number | null;
+    url?: string | null;
+  }[];
 }
 
 interface ProbeRequest {
   url: string;
 }
 
-export type { Probe, ProbeEntry, ProbeFormat, ProbeRequest, ProbeSubtitle, ProbeVersion };
+export type { DownloadRequest, Probe, ProbeFormat, ProbeRequest };

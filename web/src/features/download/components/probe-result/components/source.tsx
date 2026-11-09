@@ -88,6 +88,14 @@ function Source() {
         <dt className={labelClass}>扩展名</dt>
         <dd>{result.ext ?? '—'}</dd>
       </div>
+      <div className={cellClass}>
+        <dt className={labelClass}>yt-dlp版本</dt>
+        <dd>{result._version?.version ?? '—'}</dd>
+      </div>
+      <div className={cellClass}>
+        <dt className={labelClass}>yt-dlp 仓库</dt>
+        <dd>{result._version?.repository ?? '—'}</dd>
+      </div>
     </dl>
   );
 }

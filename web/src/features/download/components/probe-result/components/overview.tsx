@@ -28,12 +28,17 @@ function Overview() {
               src={result.thumbnail ?? ''}
             />
 
-            <ul className="flex min-w-0 flex-1 flex-col gap-3">
+            <ul className="flex min-w-0 flex-1 flex-col gap-2">
               <h2 className="text-lg font-bold wrap-break-word">{result.title}</h2>
               <li>
                 <b>提取器：</b>
                 <Badge>{result.extractor}</Badge>
                 <Badge variant="secondary">{result.extractor_key}</Badge>
+              </li>
+
+              <li>
+                <b>格式：</b>
+                <Badge variant="secondary">{result.format}</Badge>
               </li>
 
               <li>
@@ -105,9 +110,9 @@ function Overview() {
       </CardContent>
 
       <CardFooter>
-        <ul className="flex flex-col gap-3">
+        <ul className="flex w-full flex-col gap-3">
           <li>
-            <h3 className="text-muted-foreground">标签</h3>
+            <h3 className="sticky top-0 z-10 bg-muted p-2 text-muted-foreground">标签</h3>
             {result.tags?.map((tag) => (
               <Badge key={tag} variant="secondary">
                 {tag}
@@ -115,9 +120,9 @@ function Overview() {
             ))}
           </li>
 
-          <li>
-            <h3 className="text-muted-foreground">简介</h3>
-            <p className="text-sm wrap-break-word whitespace-pre-wrap">{result.description}</p>
+          <li className="relative max-h-75 overflow-y-auto">
+            <h3 className="sticky top-0 z-10 bg-muted p-2 text-muted-foreground">简介</h3>
+            <p className="px-2 pb-2 text-sm wrap-break-word whitespace-pre-wrap">{result.description}</p>
           </li>
         </ul>
       </CardFooter>
