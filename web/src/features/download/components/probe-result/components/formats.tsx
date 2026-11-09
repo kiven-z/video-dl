@@ -3,30 +3,24 @@ import type { ProbeFormat } from '@/features/download/types';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import NoData from '@/components/empty/no-data';
 import ExternalLink from '@/components/link/external-link';
 import { DataTable } from '@/components/table/data-table';
 import { Badge } from '@/components/ui/badge';
-import { useProbeResultStore } from '@/features/download/stores/probe-result';
 import { formatBytes } from '@/lib/file';
 
 function formatRowKey(row: ProbeFormat): string {
   return [row.format_id, row.language ?? '', row.ext, row.protocol, row.vcodec ?? '', row.acodec ?? ''].join('|');
 }
 
+interface FormatsProps {
+  formats: ProbeFormat[];
+}
+
 interface FormatsTableProps {
   data: ProbeFormat[];
 }
 
-function Formats() {
-  const result = useProbeResultStore((state) => state.result);
-
-  if (result == null) {
-    return <NoData description="粘贴视频链接并开始探测后，格式信息会显示在这里。" title="暂无探测结果" />;
-  }
-
-  const { formats } = result;
-
+function Formats({ formats }: FormatsProps) {
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <FormatsOverviewTable data={formats} />

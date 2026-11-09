@@ -1,20 +1,18 @@
+import type { ProbeVideo } from '@/features/download/types';
+
 import { t } from 'i18next';
 import { useTranslation } from 'react-i18next';
 
-import NoData from '@/components/empty/no-data';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
-import { useProbeResultStore } from '@/features/download/stores/probe-result';
 
-function Overview() {
+interface OverviewProps {
+  result: ProbeVideo;
+}
+
+function Overview({ result }: OverviewProps) {
   const { i18n } = useTranslation();
   const locale = i18n.language;
-
-  const result = useProbeResultStore((state) => state.result);
-
-  if (result == null) {
-    return <NoData description="概览信息会显示在这里。" title="暂无探测结果" />;
-  }
 
   return (
     <Card>

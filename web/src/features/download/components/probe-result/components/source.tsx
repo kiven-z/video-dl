@@ -1,17 +1,15 @@
+import type { ProbeVideo } from '@/features/download/types';
+
 import { useTranslation } from 'react-i18next';
 
-import NoData from '@/components/empty/no-data';
 import ExternalLink from '@/components/link/external-link';
-import { useProbeResultStore } from '@/features/download/stores/probe-result';
 
-function Source() {
+interface SourceProps {
+  result: ProbeVideo;
+}
+
+function Source({ result }: SourceProps) {
   const { i18n } = useTranslation();
-  const result = useProbeResultStore((state) => state.result);
-
-  if (result == null) {
-    return <NoData description="来源信息会显示在这里。" title="暂无探测结果" />;
-  }
-
   const locale = i18n.language;
   const cellClass = 'flex min-w-0 flex-col gap-1 rounded-lg bg-secondary px-3 py-2';
   const labelClass = '';

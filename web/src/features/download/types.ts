@@ -48,15 +48,26 @@ interface ProbeFormat {
   language?: string | null;
 }
 
-interface Probe {
-  _type: 'video';
+interface ProbeSubtitleTrack {
+  ext: string;
+  url?: string;
+  data?: string;
+  name?: string | null;
+}
+
+interface ProbeChapter {
+  title: string;
+  start_time: number;
+  end_time: number;
+}
+
+interface ProbeBase {
   id: string;
   title: string;
   extractor: string;
   extractor_key: string;
   webpage_url: string;
   original_url: string;
-  formats: ProbeFormat[];
   _version?: {
     version: string;
     repository: string;
@@ -79,6 +90,11 @@ interface Probe {
   tags?: string[] | null;
   webpage_url_domain?: string | null;
   webpage_url_basename?: string | null;
+}
+
+interface ProbeVideo extends ProbeBase {
+  _type: 'video';
+  formats: ProbeFormat[];
   format?: string | null;
   format_id?: string | null;
   ext?: string | null;
@@ -88,27 +104,30 @@ interface Probe {
   fps?: number | null;
   vcodec?: string | null;
   acodec?: string | null;
-  subtitles?: Record<
-    string,
-    {
-      ext: string;
-      url?: string;
-      data?: string;
-      name?: string | null;
-    }[]
-  > | null;
+  subtitles?: Record<string, ProbeSubtitleTrack[]> | null;
+  chapters?: ProbeChapter[] | null;
   playlist?: string | null;
   playlist_index?: number | null;
-  entries?: {
-    id: string;
-    title: string | null;
-    duration: number | null;
-    url?: string | null;
-  }[];
 }
+
+interface ProbePlaylist extends ProbeBase {
+  _type: 'playlist' | 'multi_video';
+  entries: ProbeVideo[];
+}
+
+type Probe = ProbeVideo | ProbePlaylist;
 
 interface ProbeRequest {
   url: string;
 }
 
-export type { DownloadRequest, Probe, ProbeFormat, ProbeRequest };
+export type {
+  DownloadRequest,
+  Probe,
+  ProbeChapter,
+  ProbeFormat,
+  ProbePlaylist,
+  ProbeRequest,
+  ProbeSubtitleTrack,
+  ProbeVideo,
+};
