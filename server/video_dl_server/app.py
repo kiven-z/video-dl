@@ -7,7 +7,6 @@ from yt_dlp.version import __version__ as yt_dlp_version
 from video_dl_server.config import load_config
 from video_dl_server.download.router import create_download_router
 from video_dl_server.settings.router import create_settings_router
-from video_dl_server.storage.db import init_db
 
 
 class HealthResponse(BaseModel):
@@ -20,7 +19,6 @@ async def _lifespan(app: FastAPI):
     config = app.state.config
     config.data_dir.mkdir(parents=True, exist_ok=True)
     config.download_dir.mkdir(parents=True, exist_ok=True)
-    init_db(config.database_path)
     yield
 
 

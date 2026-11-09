@@ -9,7 +9,6 @@ SERVER_ROOT = Path(__file__).resolve().parent.parent
 class Config:
     data_dir: Path
     download_dir: Path
-    database_path: Path
     settings_path: Path
     host: str
     port: int
@@ -30,7 +29,6 @@ def load_config() -> Config:
     return Config(
         data_dir=data_dir,
         download_dir=download_dir,
-        database_path=data_dir / "video-dl.db",
         settings_path=data_dir / "settings.json",
         host=os.environ.get("VIDEO_DL_HOST", "127.0.0.1"),
         port=int(port_env) if port_env is not None else 8787,
