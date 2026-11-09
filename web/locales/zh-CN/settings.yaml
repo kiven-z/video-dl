@@ -40,14 +40,6 @@ settings:
     subtitlesFormat: 字幕格式
     writeDescription: 保存描述
     writeAllThumbnails: 全部缩略图
-    playlistTitle: 播放列表
-    noPlaylist: 忽略播放列表
-    noPlaylistHint: 只下载当前这一条，不展开整个列表。
-    playlistStart: 起始项
-    playlistEnd: 结束项
-    playlistItems: 指定条目
-    playlistItemsPlaceholder: 1,3,5-10
-    playlistItemsHint: 例如 1,3,5-10。留空表示范围内全部。
   engine:
     title: 下载引擎
     description: 任务并发、分片、限速，以及 ffmpeg

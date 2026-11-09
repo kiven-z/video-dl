@@ -1,13 +1,21 @@
 import type { ApiResponse } from '@/api/type';
-import type { Probe, ProbeRequest } from '../types';
+import type { DownloadRequest, Probe, ProbeRequest } from '../types';
 
 import { api } from '@/api/client';
 
-async function requestProbe(url: string): Promise<Probe> {
+/** 请求探测 */
+async function requestProbe(url: string) {
   const body: ProbeRequest = { url };
   const { data } = await api.post<ApiResponse<Probe>>('/probe', body);
 
   return data.data;
 }
 
-export { requestProbe };
+/** 请求下载 */
+async function requestDownload(request: DownloadRequest) {
+  const { data } = await api.post<ApiResponse<void>>('/download', request);
+
+  return data.data;
+}
+
+export { requestDownload, requestProbe };

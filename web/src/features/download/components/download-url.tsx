@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
@@ -10,13 +9,15 @@ import { Input } from '@/components/ui/input';
 
 function DownloadUrl() {
   const { t } = useTranslation();
-  const [url, setUrl] = useState('');
+
+  const webpageUrl = useProbeResultStore((state) => state.webpageUrl);
+  const setWebpageUrl = useProbeResultStore((state) => state.setWebpageUrl);
 
   const probe = useProbeResultStore((state) => state.probe);
 
   const handleProbe = async () => {
     try {
-      await probe(url);
+      await probe(webpageUrl);
       toast.success('解析成功');
     } catch (error: unknown) {
       toast.error(error instanceof Error ? error.message : '解析失败');
@@ -35,8 +36,8 @@ function DownloadUrl() {
           id="download-url"
           placeholder="https://www.example.com/video"
           type="url"
-          value={url}
-          onChange={(event) => setUrl(event.target.value)}
+          value={webpageUrl}
+          onChange={(event) => setWebpageUrl(event.target.value)}
         />
       </CardContent>
 

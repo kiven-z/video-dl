@@ -13,7 +13,7 @@ interface FfmpegDetection {
 }
 
 /**
- * Load settings from the server.
+ * 加载服务器设置
  */
 async function getSettings(): Promise<Settings> {
   const { data } = await api.get<ApiResponse<Settings>>('/settings');
@@ -22,7 +22,7 @@ async function getSettings(): Promise<Settings> {
 }
 
 /**
- * Load the server default settings without saving them.
+ * 加载服务器默认设置
  */
 async function getDefaultSettings(): Promise<Settings> {
   const { data } = await api.get<ApiResponse<Settings>>('/settings/defaults');
@@ -31,7 +31,7 @@ async function getDefaultSettings(): Promise<Settings> {
 }
 
 /**
- * Save settings to the server.
+ * 保存设置到服务器
  * @param body Settings to save
  * @returns Settings stored by the server
  */
@@ -42,7 +42,7 @@ async function saveSettings(body: Settings): Promise<Settings> {
 }
 
 /**
- * Pick a directory.
+ * 选择一个目录
  * @returns Path of the selected directory
  */
 async function pickDirectory(): Promise<string | null> {
@@ -54,7 +54,7 @@ async function pickDirectory(): Promise<string | null> {
 }
 
 /**
- * Pick a file.
+ * 选择一个文件
  * @returns Path of the selected file
  */
 async function pickFile(): Promise<string | null> {
@@ -66,9 +66,9 @@ async function pickFile(): Promise<string | null> {
 }
 
 /**
- * Probe the ffmpeg executable.
- * @param path Path of the ffmpeg executable. Empty searches PATH.
- * @returns Resolved path and version
+ * 探测 ffmpeg 可执行文件
+ * @param path ffmpeg 可执行文件的路径。空则搜索 PATH。
+ * @returns 解析后的路径和版本
  */
 async function detectFfmpeg(path: string): Promise<FfmpegDetection> {
   const { data } = await api.post<ApiResponse<FfmpegDetection>>('/settings/ffmpeg/detect', { path });

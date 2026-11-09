@@ -6,7 +6,6 @@ import { useTranslation } from 'react-i18next';
 import { AUDIO_CODECS, FORMAT_PRESETS, MERGE_OUTPUT_FORMATS, SUBTITLE_FORMATS } from '../constants';
 import { useSettingsStore } from '../stores';
 
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
@@ -251,59 +250,6 @@ function OptionsSection() {
               <FieldLabel htmlFor="write-all-thumbnails">{t('settings.options.writeAllThumbnails')}</FieldLabel>
             </Field>
           </div>
-
-          <Accordion className="lg:col-span-2" type="multiple">
-            <AccordionItem value="playlist">
-              <AccordionTrigger>{t('settings.options.playlistTitle')}</AccordionTrigger>
-              <AccordionContent>
-                <FieldGroup className="grid grid-cols-1 lg:grid-cols-2">
-                  <Field orientation="horizontal">
-                    <Switch
-                      checked={options.noPlaylist}
-                      id="no-playlist"
-                      onCheckedChange={(noPlaylist) => patchOptions({ noPlaylist })}
-                    />
-                    <FieldLabel htmlFor="no-playlist">{t('settings.options.noPlaylist')}</FieldLabel>
-                  </Field>
-                  <FieldDescription className="lg:col-span-2">{t('settings.options.noPlaylistHint')}</FieldDescription>
-                  <Field>
-                    <FieldLabel htmlFor="playlist-start">{t('settings.options.playlistStart')}</FieldLabel>
-                    <Input
-                      id="playlist-start"
-                      min={1}
-                      type="number"
-                      value={options.playlistStart ?? ''}
-                      onChange={(event) =>
-                        patchOptions({ playlistStart: event.target.value === '' ? null : Number(event.target.value) })
-                      }
-                    />
-                  </Field>
-                  <Field>
-                    <FieldLabel htmlFor="playlist-end">{t('settings.options.playlistEnd')}</FieldLabel>
-                    <Input
-                      id="playlist-end"
-                      min={1}
-                      type="number"
-                      value={options.playlistEnd ?? ''}
-                      onChange={(event) =>
-                        patchOptions({ playlistEnd: event.target.value === '' ? null : Number(event.target.value) })
-                      }
-                    />
-                  </Field>
-                  <Field className="lg:col-span-2">
-                    <FieldLabel htmlFor="playlist-items">{t('settings.options.playlistItems')}</FieldLabel>
-                    <Input
-                      id="playlist-items"
-                      placeholder={t('settings.options.playlistItemsPlaceholder')}
-                      value={options.playlistItems}
-                      onChange={(event) => patchOptions({ playlistItems: event.target.value })}
-                    />
-                    <FieldDescription>{t('settings.options.playlistItemsHint')}</FieldDescription>
-                  </Field>
-                </FieldGroup>
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
         </FieldGroup>
       </CardContent>
     </Card>

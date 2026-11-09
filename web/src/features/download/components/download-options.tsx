@@ -1,143 +1,273 @@
-import type { DownloadRequest } from '@/features/download/types.ts';
+import { useEffect } from 'react';
 
-import { useTranslation } from 'react-i18next';
+import { useDownloadForm } from '../hooks/use-download-form';
+import { ProbeVideo } from '../types';
 
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field.tsx';
-import { Input } from '@/components/ui/input.tsx';
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select.tsx';
-import { Switch } from '@/components/ui/switch.tsx';
-import { useProbeResultStore } from '@/features/download/stores/probe-result.ts';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Switch } from '@/components/ui/switch';
+import { useSettingsStore } from '@/features/settings/stores';
 
-type FormatType = DownloadRequest['output']['format']['type'];
-type PreferVcodec = NonNullable<DownloadRequest['output']['format']['preferVcodec']>;
+interface DownloadOptionsCardProps {
+  result: ProbeVideo | null;
+}
 
-const PREFER_VCODEC_ANY = 'any';
+function DownloadOptionsCard({}: DownloadOptionsCardProps) {
+  const draftSettings = useSettingsStore((state) => state.draft);
+  const loadSettings = useSettingsStore((state) => state.load);
 
-function DownloadOptionsCard() {
-  const { t } = useTranslation();
-  const downloadRequest = useProbeResultStore((state) => state.downloadRequest);
+  const { values, setField } = useDownloadForm();
+
+  useEffect(() => {
+    loadSettings();
+  }, [loadSettings]);
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-bold">{t('download.options.title')}</CardTitle>
-        <CardDescription>{t('download.options.description')}</CardDescription>
+        <CardTitle>覆盖本地配置</CardTitle>
+        <CardDescription>以下设置将覆盖全局配置，仅对当前下载生效</CardDescription>
       </CardHeader>
 
-      <OptionsFieldGroup />
-
-      <CardFooter className="justify-end">
-        <Button type="button">{t('download.options.enqueue')}</Button>
-      </CardFooter>
+      <CardContent>
+        <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <Field>
+            <FieldLabel>格式选择器</FieldLabel>
+            <Input type="text" value={values.format ?? ''} onChange={(e) => setField('format', e.target.value)} />
+            <FieldDescription>留空使用全局配置</FieldDescription>
+          </Field>
+          <Field>
+            <FieldLabel>输出文件格式</FieldLabel>
+            <Select
+              value={values.mergeOutputFormat ?? draftSettings?.options.mergeOutputFormat}
+              onValueChange={(value) => setField('mergeOutputFormat', value)}
+            >
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="mp4">MP4</SelectItem>
+                <SelectItem value="mkv">MKV</SelectItem>
+                <SelectItem value="webm">WebM</SelectItem>
+              </SelectContent>
+            </Select>
+          </Field>
+          <Field>
+            <FieldLabel>输出文件名</FieldLabel>
+            <Input
+              type="text"
+              value={values.outputFilename ?? ''}
+              onChange={(e) => setField('outputFilename', e.target.value)}
+            />
+          </Field>
+          <Field>
+            <FieldLabel>保存路径</FieldLabel>
+            <Input type="text" value={values.saveDir ?? ''} onChange={(e) => setField('saveDir', e.target.value)} />
+          </Field>
+          <Field>
+            <FieldLabel>临时目录</FieldLabel>
+            <Input type="text" value={values.tempDir ?? ''} onChange={(e) => setField('tempDir', e.target.value)} />
+          </Field>
+          <Field>
+            <FieldLabel>字幕语言</FieldLabel>
+            <Input
+              type="text"
+              value={values.subtitleLangs ?? ''}
+              onChange={(e) => setField('subtitleLangs', e.target.value)}
+            />
+            <FieldDescription>逗号分隔，如 zh-Hans,en</FieldDescription>
+          </Field>
+          <Field>
+            <FieldLabel>字幕格式</FieldLabel>
+            <Select
+              value={values.subtitlesFormat ?? draftSettings?.options.subtitlesFormat}
+              onValueChange={(value) => setField('subtitlesFormat', value)}
+            >
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="srt">SRT</SelectItem>
+                <SelectItem value="vtt">VTT</SelectItem>
+                <SelectItem value="ass">ASS</SelectItem>
+              </SelectContent>
+            </Select>
+          </Field>
+          <Field orientation="horizontal">
+            <Switch
+              checked={values.includeAutoSubtitles ?? draftSettings?.options.includeAutoSubtitles}
+              onCheckedChange={(checked) => setField('includeAutoSubtitles', checked)}
+            />
+            <FieldLabel>包含自动字幕</FieldLabel>
+          </Field>
+          <Field orientation="horizontal">
+            <Switch
+              checked={values.embedSubtitles ?? draftSettings?.options.embedSubtitles}
+              onCheckedChange={(checked) => setField('embedSubtitles', checked)}
+            />
+            <FieldLabel>嵌入字幕</FieldLabel>
+          </Field>
+          <Field orientation="horizontal">
+            <Switch
+              checked={values.extractAudio ?? draftSettings?.options.extractAudio}
+              onCheckedChange={(checked) => setField('extractAudio', checked)}
+            />
+            <FieldLabel>仅提取音频</FieldLabel>
+          </Field>
+          <Field>
+            <FieldLabel>音频编码器</FieldLabel>
+            <Select
+              value={values.audioCodec ?? draftSettings?.options.audioCodec}
+              onValueChange={(value) => setField('audioCodec', value)}
+            >
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="none">无（保持原样）</SelectItem>
+                <SelectItem value="m4a">M4A</SelectItem>
+                <SelectItem value="mp3">MP3</SelectItem>
+                <SelectItem value="opus">Opus</SelectItem>
+                <SelectItem value="flac">FLAC</SelectItem>
+              </SelectContent>
+            </Select>
+          </Field>
+          <Field>
+            <FieldLabel>音频质量</FieldLabel>
+            <Input
+              type="text"
+              value={values.audioQuality ?? ''}
+              onChange={(e) => setField('audioQuality', e.target.value)}
+            />
+            <FieldDescription>0 最好，9 最差，或如 192K</FieldDescription>
+          </Field>
+          <Field orientation="horizontal">
+            <Switch
+              checked={values.embedThumbnail ?? draftSettings?.options.embedThumbnail}
+              onCheckedChange={(checked) => setField('embedThumbnail', checked)}
+            />
+            <FieldLabel>嵌入封面</FieldLabel>
+          </Field>
+          <Field orientation="horizontal">
+            <Switch
+              checked={values.embedMetadata ?? draftSettings?.options.embedMetadata}
+              onCheckedChange={(checked) => setField('embedMetadata', checked)}
+            />
+            <FieldLabel>嵌入元数据</FieldLabel>
+          </Field>
+          <Field orientation="horizontal">
+            <Switch
+              checked={values.embedChapters ?? draftSettings?.options.embedChapters}
+              onCheckedChange={(checked) => setField('embedChapters', checked)}
+            />
+            <FieldLabel>嵌入章节</FieldLabel>
+          </Field>
+          <Field orientation="horizontal">
+            <Switch
+              checked={values.writeDescription ?? draftSettings?.options.writeDescription}
+              onCheckedChange={(checked) => setField('writeDescription', checked)}
+            />
+            <FieldLabel>保存描述</FieldLabel>
+          </Field>
+          <Field orientation="horizontal">
+            <Switch
+              checked={values.writeAllThumbnails ?? draftSettings?.options.writeAllThumbnails}
+              onCheckedChange={(checked) => setField('writeAllThumbnails', checked)}
+            />
+            <FieldLabel>保存所有缩略图</FieldLabel>
+          </Field>
+          <Field>
+            <FieldLabel>用户名</FieldLabel>
+            <Input
+              autoComplete="off"
+              type="text"
+              value={values.username ?? ''}
+              onChange={(e) => setField('username', e.target.value)}
+            />
+          </Field>
+          <Field>
+            <FieldLabel>密码</FieldLabel>
+            <Input
+              autoComplete="new-password"
+              type="password"
+              value={values.password ?? ''}
+              onChange={(e) => setField('password', e.target.value)}
+            />
+          </Field>
+          <Field>
+            <FieldLabel>Cookie 文件</FieldLabel>
+            <Input
+              type="text"
+              value={values.cookieFile ?? ''}
+              onChange={(e) => setField('cookieFile', e.target.value)}
+            />
+          </Field>
+          <Field>
+            <FieldLabel>从浏览器读取 Cookie</FieldLabel>
+            <Select
+              value={values.cookiesFromBrowser ?? draftSettings?.cookiesFromBrowser}
+              onValueChange={(value) => setField('cookiesFromBrowser', value)}
+            >
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="none">不读取</SelectItem>
+                <SelectItem value="chrome">Chrome</SelectItem>
+                <SelectItem value="firefox">Firefox</SelectItem>
+                <SelectItem value="edge">Edge</SelectItem>
+              </SelectContent>
+            </Select>
+          </Field>
+          <Field>
+            <FieldLabel>单视频密码</FieldLabel>
+            <Input
+              autoComplete="new-password"
+              type="password"
+              value={values.videoPassword ?? ''}
+              onChange={(e) => setField('videoPassword', e.target.value)}
+            />
+          </Field>
+          <Field orientation="horizontal">
+            <Switch
+              checked={values.noPlaylist ?? true}
+              onCheckedChange={(checked) => setField('noPlaylist', checked)}
+            />
+            <FieldLabel>不下载播放列表</FieldLabel>
+            <FieldDescription>仅下载单个视频</FieldDescription>
+          </Field>
+          <Field>
+            <FieldLabel>播放列表项</FieldLabel>
+            <Input
+              disabled={values.noPlaylist ?? true}
+              type="text"
+              value={values.playlistItems ?? ''}
+              onChange={(e) => setField('playlistItems', e.target.value)}
+            />
+            <FieldDescription>指定要下载的项</FieldDescription>
+          </Field>
+          <Field>
+            <FieldLabel>格式排序</FieldLabel>
+            <Input
+              type="text"
+              value={values.formatSort ?? ''}
+              onChange={(e) => setField('formatSort', e.target.value)}
+            />
+            <FieldDescription>逗号分隔的排序键</FieldDescription>
+          </Field>
+          <Field orientation="horizontal">
+            <Switch
+              checked={values.checkFormats ?? draftSettings?.options.checkFormats}
+              onCheckedChange={(checked) => setField('checkFormats', checked)}
+            />
+            <FieldLabel>检查格式可用性</FieldLabel>
+            <FieldDescription>下载前验证格式</FieldDescription>
+          </Field>
+        </FieldGroup>
+      </CardContent>
     </Card>
   );
 }
-
-function OptionsFieldGroup() {
-  const { t } = useTranslation();
-  const downloadRequest = useProbeResultStore((state) => state.downloadRequest);
-  const patchFormat = useProbeResultStore((state) => state.patchFormat);
-  const format = downloadRequest?.output.format;
-
-  return (
-    <CardContent>
-      <FieldGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-        <Field>
-          <FieldLabel>格式匹配</FieldLabel>
-          <Select value={format?.type} onValueChange={(value) => patchFormat({ type: value as FormatType })}>
-            <SelectTrigger className="w-full max-w-48">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                <SelectItem value="auto">自动</SelectItem>
-                <SelectItem value="exact">精确</SelectItem>
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-          <FieldDescription>自动：按偏好尽量匹配；精确：严格按设定筛选</FieldDescription>
-        </Field>
-
-        <Field>
-          <FieldLabel>最大高度</FieldLabel>
-          <Input
-            min={0}
-            type="number"
-            value={format?.maxHeight ?? 1080}
-            onChange={(event) => patchFormat({ maxHeight: Number(event.target.value) })}
-          />
-          <FieldDescription>单位像素</FieldDescription>
-        </Field>
-
-        <Field>
-          <FieldLabel>视频编码器</FieldLabel>
-          <Select
-            value={format?.preferVcodec ?? PREFER_VCODEC_ANY}
-            onValueChange={(value) =>
-              patchFormat({
-                preferVcodec: value === PREFER_VCODEC_ANY ? null : (value as PreferVcodec),
-              })
-            }
-          >
-            <SelectTrigger className="w-full max-w-48">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                <SelectItem value={PREFER_VCODEC_ANY}>不限制</SelectItem>
-                <SelectItem value="h264">H.264</SelectItem>
-                <SelectItem value="h265">H.265</SelectItem>
-                <SelectItem value="vp9">VP9</SelectItem>
-                <SelectItem value="av01">AV1</SelectItem>
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-          <FieldDescription>优先选用该编码器；选「不限制」则不做偏好</FieldDescription>
-        </Field>
-
-        <Field>
-          <FieldLabel>容器格式</FieldLabel>
-          <Select>
-            <SelectTrigger className="w-full max-w-48">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                <SelectItem value="mp4">mp4</SelectItem>
-                <SelectItem value="mkv">mkv</SelectItem>
-                <SelectItem value="webm">webm</SelectItem>
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-          <FieldDescription>输出文件封装格式</FieldDescription>
-        </Field>
-
-        <Field>
-          <FieldLabel>字幕是否开启</FieldLabel>
-          <Switch checked={downloadRequest?.subtitles?.enabled ?? true} />
-        </Field>
-
-        <Field>
-          <FieldLabel>字母语言</FieldLabel>
-          <Input value={downloadRequest?.subtitles.languages ?? ''} />
-        </Field>
-
-        <Field>
-          <FieldLabel>字幕是否开启</FieldLabel>
-          <Switch checked={downloadRequest?.subtitles?.includeAuto ?? false} />
-          <FieldDescription>是否包含站点自动生成的字幕</FieldDescription>
-        </Field>
-
-        <Field>
-          <FieldLabel>嵌入视频</FieldLabel>
-          <Switch checked={downloadRequest?.subtitles?.embed ?? true} />
-          <FieldDescription>开启时把字幕嵌入视频，不保留单独的字幕文件</FieldDescription>
-        </Field>
-      </FieldGroup>
-    </CardContent>
-  );
-}
-
 export default DownloadOptionsCard;

@@ -40,14 +40,6 @@ settings:
     subtitlesFormat: Subtitle format
     writeDescription: Save description
     writeAllThumbnails: All thumbnails
-    playlistTitle: Playlist
-    noPlaylist: Ignore playlists
-    noPlaylistHint: Download only the current item, not the whole list.
-    playlistStart: Start item
-    playlistEnd: End item
-    playlistItems: Item indexes
-    playlistItemsPlaceholder: 1,3,5-10
-    playlistItemsHint: For example 1,3,5-10. Empty means every item in range.
   engine:
     title: Download engine
     description: Task concurrency, fragments, rate limit, and ffmpeg

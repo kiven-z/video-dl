@@ -1,28 +1,55 @@
+/** 下载请求 */
 interface DownloadRequest {
   url: string;
-  output: {
-    kind: 'video' | 'audio';
-    format: {
-      type: 'auto' | 'exact';
-      maxHeight: number | null;
-      preferVcodec: 'h264' | 'h265' | 'vp9' | 'av01' | null;
-    };
-    container: 'mp4' | 'mkv' | 'webm';
-  };
-  subtitles: {
-    enabled: boolean;
-    languages: string[];
-    includeAuto: boolean;
-    embed: boolean;
-  };
-  embedThumbnail: boolean;
-  embedMetadata: boolean;
-  playlist: {
-    enabled: boolean;
-    items: string | null;
-  };
+  ydl_opts: DownloadOverrides;
 }
 
+/** 下载时的覆盖配置 */
+interface DownloadOverrides {
+  // 格式
+  format?: string;
+  mergeOutputFormat?: 'mp4' | 'mkv' | 'webm';
+
+  // 输出
+  outputFilename?: string;
+  saveDir?: string;
+  tempDir?: string;
+
+  // 字幕
+  subtitleLangs?: string;
+  includeAutoSubtitles?: boolean;
+  embedSubtitles?: boolean;
+  subtitlesFormat?: 'srt' | 'vtt' | 'ass';
+
+  // 音频
+  extractAudio?: boolean;
+  audioCodec?: 'none' | 'm4a' | 'mp3' | 'opus' | 'flac';
+  audioQuality?: string;
+
+  // 元数据
+  embedThumbnail?: boolean;
+  embedMetadata?: boolean;
+  embedChapters?: boolean;
+  writeDescription?: boolean;
+  writeAllThumbnails?: boolean;
+
+  // 认证
+  username?: string;
+  password?: string;
+  cookieFile?: string;
+  cookiesFromBrowser?: 'none' | 'chrome' | 'firefox' | 'edge';
+  videoPassword?: string;
+
+  // 播放列表
+  noPlaylist?: boolean;
+  playlistItems?: string;
+
+  // 高级
+  formatSort?: string;
+  checkFormats?: boolean;
+}
+
+/** 探测到的格式 */
 interface ProbeFormat {
   format_id: string;
   url: string;
@@ -48,6 +75,7 @@ interface ProbeFormat {
   language?: string | null;
 }
 
+/** 探测到的字幕轨道 */
 interface ProbeSubtitleTrack {
   ext: string;
   url?: string;
@@ -55,12 +83,14 @@ interface ProbeSubtitleTrack {
   name?: string | null;
 }
 
+/** 探测到的章节 */
 interface ProbeChapter {
   title: string;
   start_time: number;
   end_time: number;
 }
 
+/** 探测到的基础信息 */
 interface ProbeBase {
   id: string;
   title: string;
@@ -92,6 +122,7 @@ interface ProbeBase {
   webpage_url_basename?: string | null;
 }
 
+/** 探测到的视频 */
 interface ProbeVideo extends ProbeBase {
   _type: 'video';
   formats: ProbeFormat[];
@@ -110,11 +141,13 @@ interface ProbeVideo extends ProbeBase {
   playlist_index?: number | null;
 }
 
+/** 探测到的播放列表 */
 interface ProbePlaylist extends ProbeBase {
   _type: 'playlist' | 'multi_video';
   entries: ProbeVideo[];
 }
 
+/** 探测到的结果 */
 type Probe = ProbeVideo | ProbePlaylist;
 
 interface ProbeRequest {

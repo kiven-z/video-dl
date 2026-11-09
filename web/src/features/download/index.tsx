@@ -1,13 +1,11 @@
+import { t } from 'i18next';
 import { useTranslation } from 'react-i18next';
 
-import DownloadOptionsCard from './components/download-options';
-import DownloadUrl from './components/download-url.tsx';
+import DownloadUrl from './components/download-url';
 import ProbeResult from './components/probe-result';
-import { useProbeResultStore } from './stores/probe-result';
 
-export default function DownloadPage() {
-  const { t } = useTranslation();
-  const webpageUrl = useProbeResultStore((state) => state.result?.webpage_url ?? '');
+function DownloadPage() {
+  useTranslation();
 
   return (
     <section className="flex flex-col gap-4">
@@ -18,7 +16,8 @@ export default function DownloadPage() {
 
       <DownloadUrl />
       <ProbeResult />
-      <DownloadOptionsCard key={webpageUrl} />
     </section>
   );
 }
+
+export default DownloadPage;

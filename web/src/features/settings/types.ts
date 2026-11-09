@@ -10,11 +10,6 @@ interface DownloadOptions {
   embedThumbnail: boolean;
   embedMetadata: boolean;
   embedChapters: boolean;
-  noPlaylist: boolean;
-  playlistStart: number | null;
-  playlistEnd: number | null;
-  /** Item indexes such as `1,3,5-10`. Empty means the whole range. */
-  playlistItems: string;
   writeDescription: boolean;
   writeAllThumbnails: boolean;
   extractAudio: boolean;
