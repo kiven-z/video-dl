@@ -22,6 +22,12 @@ export const staticRoutes: AppRoute[] = [
     meta: { title: '文件', icon: 'ri:folder-line' },
   },
   {
+    name: 'SupportedPlatforms',
+    path: '/platforms',
+    component: '/platforms/index',
+    meta: { title: '支持平台', icon: 'ri:global-line' },
+  },
+  {
     name: 'Settings',
     path: '/settings',
     component: '/settings/index',
