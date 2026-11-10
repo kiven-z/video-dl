@@ -1,5 +1,3 @@
-import type { ProbePlaylist, ProbeVideo } from '@/features/download/types';
-
 import { useState } from 'react';
 
 import Chapters from './chapters';
@@ -16,6 +14,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useProbeResultStore } from '@/features/download/stores/probe-result';
+import { ProbePlaylist, ProbeVideo } from '@/features/download/types';
 import { cn } from '@/lib/utils';
 
 interface PlaylistProbeViewProps {
@@ -55,6 +54,16 @@ function ProbeResult() {
 }
 
 function VideoProbeView({ result }: VideoProbeViewProps) {
+  if (result == null) {
+    return (
+      <Card className="h-220">
+        <CardContent className="flex h-full items-center justify-center">
+          <NoData description="请等待条目详情加载完成" title="加载中" />
+        </CardContent>
+      </Card>
+    );
+  }
+
   return (
     <Card className="h-220">
       <CardHeader>
@@ -97,11 +106,16 @@ function VideoProbeView({ result }: VideoProbeViewProps) {
 }
 
 function PlaylistProbeView({ result }: PlaylistProbeViewProps) {
-  const entries = result.entries ?? [];
+  const entries = (result.entries ?? []).filter((entry) => entry != null);
+
   const [previewIndex, setPreviewIndex] = useState(0);
   const previewEntry = entries[previewIndex] ?? null;
 
-  const selectedPlaylistIndexes = useProbeResultStore((state) => state.selectedPlaylistIndexes);
+  // `_type` 为 video 即详情已解析完成，flat 占位则是待解析
+  const parsedCount = entries.filter((entry) => entry != null && entry._type === 'video').length;
+
+  const selectedUrls = useProbeResultStore((state) => state.selectedUrls);
+  const failedEntryUrls = useProbeResultStore((state) => state.failedEntryUrls);
   const togglePlaylistEntry = useProbeResultStore((state) => state.togglePlaylistEntry);
   const selectAllPlaylistEntries = useProbeResultStore((state) => state.selectAllPlaylistEntries);
   const clearPlaylistSelection = useProbeResultStore((state) => state.clearPlaylistSelection);
@@ -117,19 +131,23 @@ function PlaylistProbeView({ result }: PlaylistProbeViewProps) {
       <div className="flex items-center justify-between">
         <p className="flex gap-2">
           <Badge variant="secondary">
-            {entries.length} 个条目 / 已选 {selectedPlaylistIndexes.length} 个
+            {entries.length} 个条目 / 已选 {selectedUrls.length} 个
           </Badge>
           <Badge variant="outline">{result.extractor}</Badge>
+          <Badge variant="outline">
+            已解析 {parsedCount} / {entries.length}
+          </Badge>
+          <Badge variant="destructive">解析失败 {failedEntryUrls.length}</Badge>
         </p>
 
         <ButtonGroup>
-          <Button variant="secondary" onClick={selectAllPlaylistEntries}>
+          <Button disabled={entries.length === 0} variant="secondary" onClick={selectAllPlaylistEntries}>
             全选
           </Button>
-          <Button variant="secondary" onClick={clearPlaylistSelection}>
+          <Button disabled={entries.length === 0} variant="secondary" onClick={clearPlaylistSelection}>
             全不选
           </Button>
-          <Button variant="secondary" onClick={invertPlaylistSelection}>
+          <Button disabled={entries.length === 0} variant="secondary" onClick={invertPlaylistSelection}>
             反选
           </Button>
         </ButtonGroup>
@@ -141,35 +159,40 @@ function PlaylistProbeView({ result }: PlaylistProbeViewProps) {
           <CardContent className="p-0">
             <ScrollArea className="h-220">
               <ul className="flex flex-col gap-1 p-3">
-                {entries.map((entry, index) => (
-                  <li key={`${entry.id}:${index}`}>
-                    <Button
-                      aria-pressed={index === previewIndex}
-                      className={cn(
-                        'h-auto w-full gap-2 px-3 py-2 text-left whitespace-normal',
-                        index === previewIndex && 'bg-muted'
-                      )}
-                      type="button"
-                      variant="ghost"
-                      onClick={() => setPreviewIndex(index)}
-                    >
-                      <input
-                        checked={entry.playlist_index != null && selectedPlaylistIndexes.includes(entry.playlist_index)}
-                        className="size-4 shrink-0 accent-primary"
-                        disabled={entry.playlist_index == null}
-                        type="checkbox"
-                        onChange={() => {
-                          if (entry.playlist_index != null) {
-                            togglePlaylistEntry(entry.playlist_index);
-                          }
-                        }}
-                        onClick={(event) => event.stopPropagation()}
-                      />
-                      <span className="shrink-0 text-xs text-muted-foreground">{index + 1}</span>
-                      <span className="min-w-0 flex-1 wrap-break-word">{entry.title || entry.id}</span>
-                    </Button>
-                  </li>
-                ))}
+                {entries.map((entry, index) => {
+
+                  return (
+                    <li key={`${entry?.id}:${index}`}>
+                      <Button
+                        aria-pressed={index === previewIndex}
+                        className={cn(
+                          'h-auto w-full gap-2 px-3 py-2 text-left whitespace-normal',
+                          index === previewIndex && 'bg-muted'
+                        )}
+                        type="button"
+                        variant="ghost"
+                        onClick={() => setPreviewIndex(index)}
+                      >
+                        <input
+                          checked={entry?.url != null && selectedUrls.includes(entry.url)}
+                          className="size-4 shrink-0 accent-primary"
+                          disabled={entry?.url == null}
+                          type="checkbox"
+                          onChange={() => {
+                            if (entry?.url != null) {
+                              togglePlaylistEntry(entry.url);
+                            }
+                          }}
+                          onClick={(event) => event.stopPropagation()}
+                        />
+                        <span className="shrink-0 text-xs text-muted-foreground">{index + 1}</span>
+                        <span className="min-w-0 flex-1 wrap-break-word">
+                          {entry?._type === 'url' ? entry?.url : entry?.title}
+                        </span>
+                      </Button>
+                    </li>
+                  );
+                })}
               </ul>
             </ScrollArea>
           </CardContent>
@@ -177,7 +200,7 @@ function PlaylistProbeView({ result }: PlaylistProbeViewProps) {
 
         {/* 右侧：详情（自适应剩余空间）*/}
         <div className="min-w-0 flex-1">
-          <VideoProbeView result={{ ...result, ...previewEntry }} />
+          <VideoProbeView result={{ ...result, ...previewEntry } as ProbeVideo} />
         </div>
       </div>
     </div>

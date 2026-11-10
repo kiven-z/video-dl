@@ -1,3 +1,4 @@
+import { InfoIcon } from 'lucide-react';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -8,8 +9,11 @@ import DownloadOptions from './components/download-options';
 import DownloadUrl from './components/download-url';
 import ProbeResult from './components/probe-result';
 
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { useProbeResultStore } from '@/features/download/stores/probe-result.ts';
+import { requestDownload } from '@/features/download/api';
+
 function DownloadPage() {
   const { t } = useTranslation();
 
@@ -20,33 +24,44 @@ function DownloadPage() {
   const loading = useProbeResultStore((state) => state.loading);
   const result = useProbeResultStore((state) => state.result);
   const overrides = useProbeResultStore((state) => state.overrides);
-  const selectedPlaylistIndexes = useProbeResultStore((state) => state.selectedPlaylistIndexes);
+  const selectedUrls = useProbeResultStore((state) => state.selectedUrls);
   const resetOverrides = useProbeResultStore((state) => state.resetOverrides);
 
   useEffect(() => {
     void loadSettings();
   }, []);
 
-  const download = () => {
-    const params = { ...draftSettings, ...overrides };
+  const download = async () => {
+    let urls: string[];
 
-    // 只有播放列表类型才需要处理条目选择
-    if (result != null && result._type !== 'video') {
-      if (selectedPlaylistIndexes.length === 0) {
+    if (result == null || result._type === 'video') {
+      if (!webpageUrl.trim()) {
+        toast.error('请输入下载地址');
+
+        return;
+      }
+
+      urls = [webpageUrl];
+    } else {
+      if (selectedUrls.length === 0) {
         toast.error('请至少勾选一个播放列表条目');
 
         return;
       }
-      // selectedPlaylistIndexes 直接保存 playlist_index，排序后传给 yt-dlp
-      params.playlistItems = [...selectedPlaylistIndexes].sort((a, b) => a - b).join(',');
+
+      urls = selectedUrls;
     }
 
-    const request = {
-      url: webpageUrl,
-      ydl_opts: params,
-    };
+    try {
+      await requestDownload({
+        urls,
+        ydl_opts: { ...draftSettings, ...overrides },
+      });
 
-    console.log(request);
+      toast.success('下载请求成功');
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : '下载请求失败');
+    }
   };
 
   return (
@@ -54,6 +69,11 @@ function DownloadPage() {
       <div className="flex flex-col gap-2">
         <h1 className="text-2xl font-semibold">{t('download.title')}</h1>
         <p className="text-sm text-muted-foreground">{t('download.description')}</p>
+        <Alert>
+          <InfoIcon />
+          <AlertTitle>检测到重复 URL</AlertTitle>
+          <AlertDescription>播放列表中存在重复的 URL，可能导致重复下载</AlertDescription>
+        </Alert>
       </div>
 
       <DownloadUrl />

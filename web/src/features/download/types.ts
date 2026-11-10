@@ -2,7 +2,7 @@ import type { DownloadOptions } from '@/features/settings/types';
 
 /** 下载请求 */
 interface DownloadRequest {
-  url: string;
+  urls: string[];
   ydl_opts: DownloadOverrides;
 }
 
@@ -85,6 +85,7 @@ interface ProbeBase {
 /** 探测到的视频 */
 interface ProbeVideo extends ProbeBase {
   _type: 'video';
+  url?: string;
   formats: ProbeFormat[];
   format?: string | null;
   format_id?: string | null;
@@ -101,10 +102,20 @@ interface ProbeVideo extends ProbeBase {
   playlist_index?: number | null;
 }
 
+/** 探测到的播放列表条目（使用 extract_flat 时的简化格式）*/
+interface ProbePlaylistEntryFlat {
+  ie_key?: string | null;
+  _type: 'url';
+  url: string;
+  title?: string | null;
+  id?: string | null;
+  playlist_index?: number | null;
+}
+
 /** 探测到的播放列表 */
 interface ProbePlaylist extends ProbeBase {
   _type: 'playlist' | 'multi_video';
-  entries: ProbeVideo[];
+  entries: (ProbeVideo | ProbePlaylistEntryFlat | null)[];
 }
 
 /** 探测到的结果 */
@@ -112,6 +123,13 @@ type Probe = ProbeVideo | ProbePlaylist;
 
 interface ProbeRequest {
   url: string;
+  extractFlat?: 'in_playlist' | 'discard_in_playlist';
+
+  username?: string;
+  password?: string;
+  cookieFile?: string;
+  cookiesFromBrowser?: 'chrome' | 'firefox' | 'edge';
+  videoPassword?: string;
 }
 
 export type {
@@ -121,7 +139,9 @@ export type {
   ProbeChapter,
   ProbeFormat,
   ProbePlaylist,
+  ProbePlaylistEntryFlat,
   ProbeRequest,
   ProbeSubtitleTrack,
-  ProbeVideo,
+  ProbeVideo
 };
+

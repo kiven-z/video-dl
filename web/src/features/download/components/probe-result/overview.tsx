@@ -3,6 +3,8 @@ import type { ProbeVideo } from '@/features/download/types';
 import { t } from 'i18next';
 import { useTranslation } from 'react-i18next';
 
+import loadingImage from '../images/loading-image.jpeg';
+
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { formatDuration, formatTimestamp, formatUploadDate } from '@/lib/date';
@@ -25,7 +27,7 @@ function Overview({ result }: OverviewProps) {
               alt={result.title}
               className="aspect-video w-full rounded-lg object-cover sm:w-72"
               referrerPolicy="no-referrer"
-              src={result.thumbnail ?? ''}
+              src={result.thumbnail || loadingImage}
             />
 
             <ul className="flex min-w-0 flex-1 flex-col gap-2">
