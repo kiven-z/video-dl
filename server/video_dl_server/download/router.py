@@ -8,6 +8,18 @@ from video_dl_server.download.models import DownloadRequest, ProbeRequest
 from video_dl_server.response import ApiResponse
 
 
+def _drop_empty(value: Any) -> Any:
+    if isinstance(value, dict):
+        cleaned: dict[str, Any] = {}
+        for key, item in value.items():
+            item = _drop_empty(item)
+            if item in (None, "", [], {}, False):
+                continue
+            cleaned[key] = item
+        return cleaned
+    return value
+
+
 def create_download_router() -> APIRouter:
     router = APIRouter()
 
@@ -51,8 +63,55 @@ def create_download_router() -> APIRouter:
         if not urls:
             raise HTTPException(status_code=422, detail="urls 不能为空")
 
-        ydl_opts = dict(body.ydl_opts or {})
-        ydl_opts.setdefault("quiet", True)
+        frontend_opts = body.ydl_opts or {}
+        browser = frontend_opts.get("cookiesFromBrowser")
+        rate_limit_kbps = frontend_opts.get("rateLimitKbps") or 0
+        audio_codec = frontend_opts.get("audioCodec")
+        subtitle_langs = [
+            lang.strip()
+            for lang in (frontend_opts.get("subtitleLangs") or "").split(",")
+            if lang.strip()
+        ]
+        ydl_opts: dict[str, Any] = _drop_empty(
+            {
+                "quiet": True,
+                "format": frontend_opts.get("format"),
+                "outtmpl": frontend_opts.get("outputTemplate", "%(title)s.%(ext)s"),
+                "merge_output_format": frontend_opts.get("mergeOutputFormat"),
+                "paths": {
+                    "home": frontend_opts.get("saveDir", "."),
+                    "temp": frontend_opts.get("tempDir"),
+                },
+                "username": frontend_opts.get("username"),
+                "password": frontend_opts.get("password"),
+                "videopassword": frontend_opts.get("videoPassword"),
+                "cookiefile": frontend_opts.get("cookieFile"),
+                "cookiesfrombrowser": (browser,) if browser and browser != "none" else None,
+                "playlist_items": frontend_opts.get("playlistItems"),
+                "ratelimit": rate_limit_kbps * 1024 if rate_limit_kbps else None,
+                "concurrent_fragment_downloads": frontend_opts.get("concurrentFragments"),
+                "ffmpeg_location": frontend_opts.get("ffmpegPath"),
+                "proxy": frontend_opts.get("proxy"),
+                "download_archive": frontend_opts.get("archiveFile"),
+                "writeautomaticsub": frontend_opts.get("includeAutoSubtitles") or None,
+                "writesubtitles": frontend_opts.get("embedSubtitles") or None,
+                "subtitleslangs": subtitle_langs or None,
+                "writethumbnail": frontend_opts.get("embedThumbnail") or None,
+                "postprocessors": [
+                    *(
+                        [{"key": "FFmpegEmbedSubtitle", "already_have_subtitle": False}]
+                        if frontend_opts.get("embedSubtitles")
+                        else []
+                    ),
+                    *([{"key": "EmbedThumbnail"}] if frontend_opts.get("embedThumbnail") else []),
+                    *(
+                        [{"key": "FFmpegExtractAudio", "preferredcodec": audio_codec}]
+                        if audio_codec and audio_codec != "none"
+                        else []
+                    ),
+                ],
+            }
+        )
 
         results: list[dict[str, Any]] = []
 

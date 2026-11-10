@@ -21,8 +21,6 @@ class DownloadOptions(ApiModel):
     # 把封面封进视频文件。
     embed_thumbnail: bool
     # 播放列表条目，例如 1,3,5-10。空字符串表示范围内全部。
-    playlist_items: str = ""
-    # 字幕语言，逗号分隔，例如 zh.*,en.*。空字符串表示不下载字幕。
     subtitle_langs: str
     # 限速，单位 KiB/s。0 表示不限速。
     rate_limit_kbps: int
