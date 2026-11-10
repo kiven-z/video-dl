@@ -1,5 +1,3 @@
-import { useEffect } from 'react';
-
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs.tsx';
 import BaseOption from '@/features/download/components/download-options/base-option.tsx';
@@ -8,11 +6,6 @@ import { useSettingsStore } from '@/features/settings/stores';
 
 function DownloadOptions() {
   const draft = useSettingsStore((state) => state.draft);
-  const loadSettings = useSettingsStore((state) => state.load);
-
-  useEffect(() => {
-    void loadSettings();
-  }, []);
 
   if (draft == null) {
     return null;

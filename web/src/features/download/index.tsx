@@ -18,7 +18,6 @@ function DownloadPage() {
   const { t } = useTranslation();
 
   const draftSettings = useSettingsStore((state) => state.draft);
-  const loadSettings = useSettingsStore((state) => state.load);
 
   const webpageUrl = useProbeResultStore((state) => state.webpageUrl);
   const loading = useProbeResultStore((state) => state.loading);
@@ -28,7 +27,7 @@ function DownloadPage() {
   const resetOverrides = useProbeResultStore((state) => state.resetOverrides);
 
   useEffect(() => {
-    void loadSettings();
+    void resetOverrides();
   }, []);
 
   const download = async () => {

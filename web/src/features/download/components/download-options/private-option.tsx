@@ -10,12 +10,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useProbeResultStore } from '@/features/download/stores/probe-result';
 import { pickFile } from '@/features/settings/api';
 import { COOKIES_FROM_BROWSER_OPTIONS } from '@/features/settings/constants';
-import { useSettingsStore } from '@/features/settings/stores';
 
 function PrivateOption() {
   const overrides = useProbeResultStore((state) => state.overrides);
   const setOption = useProbeResultStore((state) => state.setOption);
-  const draftSettings = useSettingsStore((state) => state.draft);
 
   const handlePickCookieFile = async () => {
     const path = await pickFile();
@@ -32,7 +30,6 @@ function PrivateOption() {
           <FieldLabel>用户名</FieldLabel>
           <Input
             autoComplete="off"
-            placeholder={draftSettings?.username}
             type="text"
             value={overrides.username ?? ''}
             onChange={(event) => setOption('username', event.target.value)}
@@ -43,7 +40,6 @@ function PrivateOption() {
           <FieldLabel>密码</FieldLabel>
           <Input
             autoComplete="new-password"
-            placeholder={draftSettings?.password}
             type="password"
             value={overrides.password ?? ''}
             onChange={(event) => setOption('password', event.target.value)}
@@ -68,7 +64,7 @@ function PrivateOption() {
         <Field>
           <FieldLabel>从浏览器读取 Cookie</FieldLabel>
           <Select
-            value={overrides.cookiesFromBrowser ?? draftSettings?.cookiesFromBrowser}
+            value={overrides.cookiesFromBrowser}
             onValueChange={(value) => setOption('cookiesFromBrowser', value as DownloadOptions['cookiesFromBrowser'])}
           >
             <SelectTrigger>

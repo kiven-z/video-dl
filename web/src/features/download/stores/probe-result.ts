@@ -1,9 +1,12 @@
+import { toast } from 'sonner';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
 import { requestProbe } from '../api';
 import { DownloadOverrides, Probe, ProbePlaylistEntryFlat } from '../types';
 
+import { getSettings } from '@/features/settings/api';
+import { useSettingsStore } from '@/features/settings/stores';
 import { chunk, sleep } from '@/lib/async';
 
 /** 详情请求的批大小与批间隔：后端是单进程 yt-dlp，避免一次压满 */
@@ -23,7 +26,7 @@ interface ProbeResultState {
 
   setWebpageUrl: (url: string) => void;
   setOption: <K extends keyof DownloadOverrides>(key: K, value: DownloadOverrides[K]) => void;
-  resetOverrides: () => void;
+  resetOverrides: () => Promise<void>;
   togglePlaylistEntry: (url: string) => void;
   selectAllPlaylistEntries: () => void;
   clearPlaylistSelection: () => void;
@@ -59,10 +62,17 @@ const useProbeResultStore = create<ProbeResultState>()(
       });
     },
 
-    resetOverrides: () => {
-      set((state) => {
-        state.overrides = {};
-      });
+    resetOverrides: async () => {
+      try {
+        const draftSettings = await getSettings();
+
+        useSettingsStore.setState({ draft: draftSettings });
+        set((state) => {
+          state.overrides = { ...draftSettings };
+        });
+      } catch (error) {
+        toast.error(error instanceof Error ? error.message : '加载设置失败');
+      }
     },
 
     togglePlaylistEntry: (url) => {

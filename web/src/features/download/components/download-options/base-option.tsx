@@ -11,12 +11,10 @@ import { Switch } from '@/components/ui/switch';
 import { useProbeResultStore } from '@/features/download/stores/probe-result';
 import { pickDirectory } from '@/features/settings/api';
 import { AUDIO_CODECS, MERGE_OUTPUT_FORMATS } from '@/features/settings/constants';
-import { useSettingsStore } from '@/features/settings/stores';
 
 function BaseOption() {
   const overrides = useProbeResultStore((state) => state.overrides);
   const setOption = useProbeResultStore((state) => state.setOption);
-  const draftSettings = useSettingsStore((state) => state.draft);
 
   const handlePickSaveDir = async () => {
     const path = await pickDirectory();
@@ -41,7 +39,7 @@ function BaseOption() {
         <Field>
           <FieldLabel>输出文件格式</FieldLabel>
           <Select
-            value={overrides.mergeOutputFormat ?? draftSettings?.mergeOutputFormat}
+            value={overrides.mergeOutputFormat}
             onValueChange={(value) => setOption('mergeOutputFormat', value as DownloadOptions['mergeOutputFormat'])}
           >
             <SelectTrigger>
@@ -75,7 +73,6 @@ function BaseOption() {
           <FieldLabel>限速</FieldLabel>
           <Input
             min={0}
-            placeholder={String(draftSettings?.rateLimitKbps ?? 0)}
             type="number"
             value={overrides.rateLimitKbps ?? ''}
             onChange={(event) =>
@@ -87,7 +84,6 @@ function BaseOption() {
         <Field>
           <FieldLabel>字幕语言</FieldLabel>
           <Input
-            placeholder={draftSettings?.subtitleLangs}
             type="text"
             value={overrides.subtitleLangs ?? ''}
             onChange={(event) => setOption('subtitleLangs', event.target.value)}
@@ -97,7 +93,7 @@ function BaseOption() {
         <Field>
           <FieldLabel>音频编码器</FieldLabel>
           <Select
-            value={overrides.audioCodec ?? draftSettings?.audioCodec}
+            value={overrides.audioCodec}
             onValueChange={(value) => setOption('audioCodec', value as DownloadOptions['audioCodec'])}
           >
             <SelectTrigger>
@@ -114,21 +110,21 @@ function BaseOption() {
         </Field>
         <Field orientation="horizontal">
           <Switch
-            checked={overrides.includeAutoSubtitles ?? draftSettings?.includeAutoSubtitles ?? false}
+            checked={overrides.includeAutoSubtitles ?? false}
             onCheckedChange={(checked) => setOption('includeAutoSubtitles', checked)}
           />
           <FieldLabel>包含自动字幕</FieldLabel>
         </Field>
         <Field orientation="horizontal">
           <Switch
-            checked={overrides.embedSubtitles ?? draftSettings?.embedSubtitles ?? false}
+            checked={overrides.embedSubtitles ?? false}
             onCheckedChange={(checked) => setOption('embedSubtitles', checked)}
           />
           <FieldLabel>嵌入字幕</FieldLabel>
         </Field>
         <Field orientation="horizontal">
           <Switch
-            checked={overrides.embedThumbnail ?? draftSettings?.embedThumbnail ?? false}
+            checked={overrides.embedThumbnail ?? false}
             onCheckedChange={(checked) => setOption('embedThumbnail', checked)}
           />
           <FieldLabel>嵌入封面</FieldLabel>
