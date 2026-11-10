@@ -30,6 +30,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "2.1.1",
     "cn": "^0.2.6",
+    "dayjs": "^1.11.23",
     "i18next": "^26.4.2",
     "immer": "^11.2.9",
     "lucide-react": "^1.42.0",

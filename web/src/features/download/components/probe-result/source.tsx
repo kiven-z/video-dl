@@ -3,6 +3,7 @@ import type { ProbeVideo } from '@/features/download/types';
 import { useTranslation } from 'react-i18next';
 
 import ExternalLink from '@/components/link/external-link';
+import { formatTimestamp } from '@/lib/date';
 
 interface SourceProps {
   result: ProbeVideo;
@@ -54,13 +55,7 @@ function Source({ result }: SourceProps) {
       </div>
       <div className={cellClass}>
         <dt className={labelClass}>时间戳</dt>
-        <dd>
-          {result.timestamp != null
-            ? new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(
-                new Date(result.timestamp * 1000)
-              )
-            : '—'}
-        </dd>
+        <dd>{formatTimestamp(result.timestamp, locale)}</dd>
       </div>
       <div className={cellClass}>
         <dt className={labelClass}>网页URL</dt>

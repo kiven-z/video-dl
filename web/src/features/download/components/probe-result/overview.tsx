@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
+import { formatDuration, formatTimestamp, formatUploadDate } from '@/lib/date';
+import { formatCount } from '@/lib/number';
 
 interface OverviewProps {
   result: ProbeVideo;
@@ -63,45 +65,27 @@ function Overview({ result }: OverviewProps) {
           <ul className="grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-4">
             <li className="flex flex-col gap-1 rounded-md bg-secondary p-2">
               <span>时长</span>
-              <span>{result.duration_string ?? (result.duration != null ? `${result.duration}s` : '—')}</span>
+              <span>{result.duration_string ?? formatDuration(result.duration)}</span>
             </li>
             <li className="flex flex-col gap-1 rounded-md bg-secondary p-2">
               <span>上传时间</span>
-              <span>
-                {result.timestamp != null
-                  ? new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(
-                      new Date(result.timestamp * 1000)
-                    )
-                  : '—'}
-              </span>
+              <span>{formatTimestamp(result.timestamp, locale)}</span>
             </li>
             <li className="flex flex-col gap-1 rounded-md bg-secondary p-2">
               <span>上传日期</span>
-              <span>
-                {result.upload_date?.length === 8
-                  ? new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(
-                      new Date(
-                        Number(result.upload_date.slice(0, 4)),
-                        Number(result.upload_date.slice(4, 6)) - 1,
-                        Number(result.upload_date.slice(6, 8))
-                      )
-                    )
-                  : '—'}
-              </span>
+              <span>{formatUploadDate(result.upload_date, locale)}</span>
             </li>
             <li className="flex flex-col gap-1 rounded-md bg-secondary p-2">
               <span>播放</span>
-              <span>{result.view_count != null ? new Intl.NumberFormat(locale).format(result.view_count) : '—'}</span>
+              <span>{formatCount(result.view_count, locale)}</span>
             </li>
             <li className="flex flex-col gap-1 rounded-md bg-secondary p-2">
               <span>点赞</span>
-              <span>{result.like_count != null ? new Intl.NumberFormat(locale).format(result.like_count) : '—'}</span>
+              <span>{formatCount(result.like_count, locale)}</span>
             </li>
             <li className="flex flex-col gap-1 rounded-md bg-secondary p-2">
               <span>评论</span>
-              <span>
-                {result.comment_count != null ? new Intl.NumberFormat(locale).format(result.comment_count) : '—'}
-              </span>
+              <span>{formatCount(result.comment_count, locale)}</span>
             </li>
           </ul>
         </div>
