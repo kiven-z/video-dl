@@ -2,20 +2,7 @@ import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
 import { requestProbe } from '../api';
-import { DownloadOverrides, Probe } from '../types';
-
-/**
- * 提取播放列表条目的所有有效 playlist_index
- * @param result - 探测结果
- * @returns 播放列表条目的 playlist_index 数组（过滤掉空值）
- */
-function extractPlaylistIndexes(result: Probe | null): number[] {
-  if (result == null || result._type === 'video') {
-    return [];
-  }
-
-  return result.entries.map((entry) => entry.playlist_index).filter((idx): idx is number => idx != null);
-}
+import { DownloadOverrides, Probe, ProbePlaylist } from '../types';
 
 interface ProbeResultState {
   webpageUrl: string;
@@ -82,9 +69,12 @@ const useProbeResultStore = create<ProbeResultState>()(
       });
     },
 
+    /** 仅在播放列表结果下调用 */
     selectAllPlaylistEntries: () => {
       set((state) => {
-        state.selectedPlaylistIndexes = extractPlaylistIndexes(state.result);
+        state.selectedPlaylistIndexes = (state.result as ProbePlaylist).entries
+          .map((entry) => entry.playlist_index)
+          .filter((idx): idx is number => idx != null);
       });
     },
 
@@ -94,11 +84,14 @@ const useProbeResultStore = create<ProbeResultState>()(
       });
     },
 
+    /** 仅在播放列表结果下调用 */
     invertPlaylistSelection: () => {
       set((state) => {
         const selected = new Set(state.selectedPlaylistIndexes);
 
-        state.selectedPlaylistIndexes = extractPlaylistIndexes(state.result).filter((index) => !selected.has(index));
+        state.selectedPlaylistIndexes = (state.result as ProbePlaylist).entries
+          .filter((entry) => entry.playlist_index != null && !selected.has(entry.playlist_index))
+          .map((entry) => entry.playlist_index as number);
       });
     },
 
@@ -112,7 +105,7 @@ const useProbeResultStore = create<ProbeResultState>()(
 
         set((state) => {
           state.result = result;
-          state.selectedPlaylistIndexes = extractPlaylistIndexes(result);
+          state.selectedPlaylistIndexes = [];
         });
       } finally {
         set((state) => {
