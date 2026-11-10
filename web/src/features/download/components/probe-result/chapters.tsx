@@ -1,5 +1,6 @@
 import type { ProbeChapter } from '@/features/download/types';
 
+import NoData from '@/components/empty/no-data';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
@@ -21,7 +22,7 @@ function formatTime(seconds: number): string {
 
 function Chapters({ chapters }: ChaptersProps) {
   if (!chapters?.length) {
-    return null;
+    return <NoData description="暂无章节信息" title="暂无章节" />;
   }
 
   return (

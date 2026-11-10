@@ -137,16 +137,6 @@ function OptionsSection() {
         <FieldGroup className="mt-2 grid grid-cols-1">
           <Field orientation="horizontal">
             <Switch
-              checked={draft.noPlaylist}
-              id="no-playlist"
-              onCheckedChange={(noPlaylist) => patch({ noPlaylist })}
-            />
-            <FieldLabel htmlFor="no-playlist">{t('settings.options.noPlaylist')}</FieldLabel>
-            <FieldDescription>{t('settings.options.noPlaylistHint')}</FieldDescription>
-          </Field>
-
-          <Field orientation="horizontal">
-            <Switch
               checked={draft.includeAutoSubtitles}
               disabled={!draft.subtitleLangs}
               id="include-auto-subtitles"

@@ -1,3 +1,4 @@
+import { Loader2Icon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
@@ -12,7 +13,7 @@ function DownloadUrl() {
 
   const webpageUrl = useProbeResultStore((state) => state.webpageUrl);
   const setWebpageUrl = useProbeResultStore((state) => state.setWebpageUrl);
-
+  const loading = useProbeResultStore((state) => state.loading);
   const probe = useProbeResultStore((state) => state.probe);
 
   const handleProbe = async () => {
@@ -33,6 +34,7 @@ function DownloadUrl() {
 
       <CardContent>
         <Input
+          disabled={loading}
           id="download-url"
           placeholder="https://www.example.com/video"
           type="url"
@@ -42,7 +44,8 @@ function DownloadUrl() {
       </CardContent>
 
       <CardFooter className="flex gap-2">
-        <Button type="button" onClick={handleProbe}>
+        <Button disabled={loading} type="button" onClick={handleProbe}>
+          {loading && <Loader2Icon className="animate-spin" />}
           {t('download.url.probe')}
         </Button>
       </CardFooter>

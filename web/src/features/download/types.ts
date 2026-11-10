@@ -115,6 +115,7 @@ interface ProbeRequest {
 }
 
 export type {
+  DownloadOverrides,
   DownloadRequest,
   Probe,
   ProbeChapter,

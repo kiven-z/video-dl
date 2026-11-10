@@ -1,6 +1,5 @@
 interface DownloadOptions {
   saveDir: string;
-  noPlaylist: boolean;
   format: string;
   mergeOutputFormat: 'mp4' | 'mkv' | 'webm';
   audioCodec: 'none' | 'm4a' | 'mp3' | 'opus' | 'flac';

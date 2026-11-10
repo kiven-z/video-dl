@@ -30,7 +30,6 @@ class FfmpegDetection(ApiModel):
 
 DEFAULT_SETTINGS = Settings(
     save_dir="/home/user/Videos/video-dl",
-    no_playlist=True,
     format="bv*+ba/b",
     merge_output_format="mp4",
     audio_codec="none",

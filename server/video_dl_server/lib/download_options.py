@@ -8,8 +8,6 @@ class DownloadOptions(ApiModel):
 
     # 成品保存目录。
     save_dir: str
-    # 只下载当前条目，不展开播放列表。
-    no_playlist: bool = True
     # 格式选择器，例如 bv*+ba/b。
     format: str
     # 音视频合并后的容器。
@@ -44,7 +42,6 @@ class DownloadOverride(ApiModel):
     """单次下载的覆盖项，只传想改的字段。"""
 
     save_dir: str | None = None
-    no_playlist: bool | None = None
     format: str | None = None
     merge_output_format: Literal["mp4", "mkv", "webm"] | None = None
     audio_codec: Literal["none", "m4a", "mp3", "opus", "flac"] | None = None

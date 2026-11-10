@@ -30,8 +30,6 @@ settings:
     includeAutoSubtitlesHint: Besides official subtitles, also include automatically generated ones, such as YouTube auto-captions and auto-translations
     embedSubtitles: Embed subtitles
     embedThumbnail: Embed thumbnail
-    noPlaylist: Do not download playlists
-    noPlaylistHint: Download only the current item instead of the whole playlist
   engine:
     title: Download engine
     description: Task concurrency, fragments, rate limit, and ffmpeg

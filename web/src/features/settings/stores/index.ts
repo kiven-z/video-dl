@@ -1,6 +1,7 @@
 import type { Settings } from '../types';
 
 import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
 
 import { getDefaultSettings, getSettings, saveSettings } from '../api';
 
@@ -13,41 +14,43 @@ interface SettingsState {
   patch: (patch: Partial<Settings>) => void;
 }
 
-export const useSettingsStore = create<SettingsState>()((set, get) => ({
-  draft: null,
-  saving: false,
+export const useSettingsStore = create<SettingsState>()(
+  immer((set, get) => ({
+    draft: null,
+    saving: false,
 
-  load: async () => {
-    set({ draft: await getSettings() });
-  },
+    load: async () => {
+      set({ draft: await getSettings() });
+    },
 
-  save: async () => {
-    const draft = get().draft;
+    save: async () => {
+      const draft = get().draft;
 
-    if (!draft || get().saving) {
-      return;
-    }
+      if (!draft || get().saving) {
+        return;
+      }
 
-    set({ saving: true });
+      set({ saving: true });
 
-    try {
-      set({ draft: await saveSettings(draft) });
-    } finally {
-      set({ saving: false });
-    }
-  },
+      try {
+        set({ draft: await saveSettings(draft) });
+      } finally {
+        set({ saving: false });
+      }
+    },
 
-  restoreDefaults: async () => {
-    set({ draft: await getDefaultSettings() });
-  },
+    restoreDefaults: async () => {
+      set({ draft: await getDefaultSettings() });
+    },
 
-  patch: (patch) => {
-    const draft = get().draft;
+    patch: (values) => {
+      set((state) => {
+        if (!state.draft) {
+          return;
+        }
 
-    if (!draft) {
-      return;
-    }
-
-    set({ draft: { ...draft, ...patch } });
-  },
-}));
+        Object.assign(state.draft, values);
+      });
+    },
+  }))
+);

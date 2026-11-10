@@ -30,8 +30,6 @@ settings:
     includeAutoSubtitlesHint: 除官方字幕，是否包含自动生成的，如 YouTube 的自动识别、自动翻译
     embedSubtitles: 嵌入字幕
     embedThumbnail: 嵌入封面
-    noPlaylist: 不下载播放列表
-    noPlaylistHint: 只下载当前这条，不展开播放列表
   engine:
     title: 下载引擎
     description: 任务并发、分片、限速，以及 ffmpeg
