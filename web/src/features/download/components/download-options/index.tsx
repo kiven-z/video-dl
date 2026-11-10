@@ -7,11 +7,16 @@ import PrivateOption from '@/features/download/components/download-options/priva
 import { useSettingsStore } from '@/features/settings/stores';
 
 function DownloadOptions() {
+  const draft = useSettingsStore((state) => state.draft);
   const loadSettings = useSettingsStore((state) => state.load);
 
   useEffect(() => {
     void loadSettings();
   }, []);
+
+  if (draft == null) {
+    return null;
+  }
 
   return (
     <Card>
