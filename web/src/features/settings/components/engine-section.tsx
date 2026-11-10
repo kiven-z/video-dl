@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
@@ -10,25 +10,17 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 
-function keepCount(value: string, current: number): number {
-  if (value === '') {
-    return current;
-  }
-
-  const parsed = Number(value);
-
-  if (!Number.isInteger(parsed)) {
-    return current;
-  }
-
-  return parsed;
-}
-
 function EngineSection() {
   const { t } = useTranslation();
+
   const draft = useSettingsStore((state) => state.draft);
   const patch = useSettingsStore((state) => state.patch);
+
   const [ffmpegVersion, setFfmpegVersion] = useState('');
+
+  useEffect(() => {
+    void handleDetectFfmpeg();
+  }, []);
 
   if (!draft) {
     return null;
@@ -63,7 +55,7 @@ function EngineSection() {
               min={1}
               type="number"
               value={draft.concurrentTasks}
-              onChange={(event) => patch({ concurrentTasks: keepCount(event.target.value, draft.concurrentTasks) })}
+              onChange={(event) => patch({ concurrentTasks: Number(event.target.value) })}
             />
           </Field>
 
@@ -74,9 +66,7 @@ function EngineSection() {
               min={1}
               type="number"
               value={draft.concurrentFragments}
-              onChange={(event) =>
-                patch({ concurrentFragments: keepCount(event.target.value, draft.concurrentFragments) })
-              }
+              onChange={(event) => patch({ concurrentFragments: Number(event.target.value) })}
             />
             <FieldDescription>{t('settings.engine.concurrentFragmentsHint')}</FieldDescription>
           </Field>
@@ -88,20 +78,9 @@ function EngineSection() {
               min={0}
               type="number"
               value={draft.rateLimitKbps}
-              onChange={(event) => patch({ rateLimitKbps: keepCount(event.target.value, draft.rateLimitKbps) })}
+              onChange={(event) => patch({ rateLimitKbps: Number(event.target.value) })}
             />
             <FieldDescription>{t('settings.engine.rateLimitHint')}</FieldDescription>
-          </Field>
-
-          <Field>
-            <FieldLabel htmlFor="retries">{t('settings.engine.retries')}</FieldLabel>
-            <Input
-              id="retries"
-              min={0}
-              type="number"
-              value={draft.retries}
-              onChange={(event) => patch({ retries: keepCount(event.target.value, draft.retries) })}
-            />
           </Field>
 
           <Field>

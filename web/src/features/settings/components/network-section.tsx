@@ -11,7 +11,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Switch } from '@/components/ui/switch';
 
 function NetworkSection() {
   const { t } = useTranslation();
@@ -71,44 +70,6 @@ function NetworkSection() {
             </Select>
           </Field>
 
-          <Field>
-            <FieldLabel htmlFor="socket-timeout">{t('settings.network.socketTimeout')}</FieldLabel>
-            <Input
-              id="socket-timeout"
-              min={1}
-              type="number"
-              value={draft.socketTimeout ?? ''}
-              onChange={(event) =>
-                patch({ socketTimeout: event.target.value === '' ? null : Number(event.target.value) })
-              }
-            />
-            <FieldDescription>{t('settings.network.socketTimeoutHint')}</FieldDescription>
-          </Field>
-
-          <Field>
-            <FieldLabel htmlFor="fragment-retries">{t('settings.network.fragmentRetries')}</FieldLabel>
-            <Input
-              id="fragment-retries"
-              min={0}
-              type="number"
-              value={draft.fragmentRetries ?? ''}
-              onChange={(event) =>
-                patch({ fragmentRetries: event.target.value === '' ? null : Number(event.target.value) })
-              }
-            />
-          </Field>
-
-          <Field orientation="horizontal">
-            <Switch
-              checked={draft.skipUnavailableFragments}
-              id="skip-unavailable-fragments"
-              onCheckedChange={(skipUnavailableFragments) => patch({ skipUnavailableFragments })}
-            />
-            <FieldLabel htmlFor="skip-unavailable-fragments">
-              {t('settings.network.skipUnavailableFragments')}
-            </FieldLabel>
-          </Field>
-
           <FieldDescription className="lg:col-span-2">{t('settings.network.authHint')}</FieldDescription>
           <Field>
             <FieldLabel htmlFor="username">{t('settings.network.username')}</FieldLabel>
@@ -138,10 +99,6 @@ function NetworkSection() {
               value={draft.videoPassword}
               onChange={(event) => patch({ videoPassword: event.target.value })}
             />
-          </Field>
-          <Field className="self-end" orientation="horizontal">
-            <Switch checked={draft.useNetrc} id="use-netrc" onCheckedChange={(useNetrc) => patch({ useNetrc })} />
-            <FieldLabel htmlFor="use-netrc">{t('settings.network.useNetrc')}</FieldLabel>
           </Field>
         </FieldGroup>
       </CardContent>

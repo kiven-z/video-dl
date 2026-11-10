@@ -1,17 +1,15 @@
 settings:
   title: 下载设置
-  description: 这些默认值对所有站点生效。保存后，新建下载使用这里的值
+  description: 这些默认值对所有站点生效，保存后，新建下载使用这里的值
   storage:
     title: 存储
     description: 下载文件的保存位置和文件名
     saveDir: 保存目录
     tempDir: 临时目录
     archiveFile: 归档文件
-    archiveHint: 已记录的链接再次解析时标为已下载。
+    archiveHint: 已记录的链接再次解析时标为已下载
     outputTemplate: 文件名模板
-    outputTemplateHint: 可用 %(title)s、%(id)s、%(uploader)s、%(upload_date)s、%(playlist_index)s、%(ext)s。站点没有的字段会输出 NA。
-    windowsFilenames: Windows 兼容文件名
-    filenameHint: Windows 兼容会替换系统不允许的字符。
+    outputTemplateHint: 可用 %(title)s、%(id)s、%(uploader)s、%(upload_date)s、%(playlist_index)s、%(ext)s，站点没有的字段会输出 NA
   options:
     title: 默认下载
     description: 所有站点共用这一套画质、音频、字幕和元数据规则
@@ -24,31 +22,24 @@ settings:
     format: 格式
     mergeOutputFormat: 容器
     audioCodec: 音频转换
-    audioHint: 选择后只保留音轨。
+    audioHint: 选择后只保留音轨
     subtitleLangs: 字幕语言
-    subtitlePlaceholder: zh.*,en.*
+    subtitlePlaceholder: 示例：zh.*,en.*
+    subtitleHint: 不填写不下载字幕
     includeAutoSubtitles: 包含自动字幕
+    includeAutoSubtitlesHint: 除官方字幕，是否包含自动生成的，如 YouTube 的自动识别、自动翻译
     embedSubtitles: 嵌入字幕
     embedThumbnail: 嵌入封面
-    embedMetadata: 嵌入元数据
-    embedChapters: 嵌入章节
-    extractAudio: 仅提取音频
-    extractAudioHint: 打开后只下载音轨，优先于格式预设。
-    audioQuality: 音频质量
-    audioQualityPlaceholder: 0 或 192K
-    audioQualityHint: 0–9（0 最好）或码率，如 192K。留空保持原质量。
-    subtitlesFormat: 字幕格式
-    writeDescription: 保存描述
-    writeAllThumbnails: 全部缩略图
+    noPlaylist: 不下载播放列表
+    noPlaylistHint: 只下载当前这条，不展开播放列表
   engine:
     title: 下载引擎
     description: 任务并发、分片、限速，以及 ffmpeg
     concurrentTasks: 同时任务数
     concurrentFragments: 分片并发
-    concurrentFragmentsHint: m3u8 / mpd 同时拉取的分片数。
+    concurrentFragmentsHint: m3u8 / mpd 同时拉取的分片数
     rateLimit: 限速
-    rateLimitHint: 单位 KiB/s，0 为不限速。
-    retries: 重试次数
+    rateLimitHint: 单位 KiB/s，0 为不限速
     ffmpegPath: ffmpeg 路径
     ffmpegDetect: 检测
     ffmpegFound: 检测到版本：{{version}}
@@ -57,25 +48,11 @@ settings:
     title: 网络与登录
     description: 需要登录或走代理的站点用这些项
     cookieFile: Cookie 文件
-    cookieHint: Netscape cookies.txt。B 站高画质、YouTube 年龄限制用这个。
+    cookieHint: Netscape cookies.txt，B 站高画质、YouTube 年龄限制用这个
     cookiesFromBrowser: 从浏览器读取 Cookie
     proxy: 代理
     proxyPlaceholder: 例如：http://127.0.0.1:7890
-    socketTimeout: Socket 超时
-    socketTimeoutHint: 秒。留空使用默认值。
-    fragmentRetries: 分片重试
-    skipUnavailableFragments: 跳过损坏分片
-    authHint: 密码保存在本机设置里，只在需要登录的站点填写。
+    authHint: 密码保存在本机设置里，只在需要登录的站点填写
     username: 用户名
     password: 密码
     videoPassword: 视频密码
-    useNetrc: 使用 .netrc
-  advanced:
-    title: 扩展选项
-    description: 原样追加到 yt-dlp，可能与上方选项冲突
-    extraArgs: 额外参数
-    extraArgsPlaceholder: 例如：--sponsorblock-remove sponsor --impersonate chrome
-    formatSort: 格式排序
-    formatSortPlaceholder: res,ext,acodec
-    formatSortHint: 逗号分隔，例如 res,ext,acodec。留空使用默认排序。
-    checkFormats: 检查格式可下载

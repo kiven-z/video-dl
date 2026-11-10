@@ -1,9 +1,9 @@
-import type { DownloadOptions } from '../types';
+import type { Settings } from '../types';
 
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AUDIO_CODECS, FORMAT_PRESETS, MERGE_OUTPUT_FORMATS, SUBTITLE_FORMATS } from '../constants';
+import { AUDIO_CODECS, FORMAT_PRESETS, MERGE_OUTPUT_FORMATS } from '../constants';
 import { useSettingsStore } from '../stores';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -17,9 +17,9 @@ type FormatChoice = (typeof FORMAT_PRESETS)[number]['id'] | 'custom';
 function OptionsSection() {
   const { t } = useTranslation();
   const draft = useSettingsStore((state) => state.draft);
-  const patchOptions = useSettingsStore((state) => state.patchOptions);
+  const patch = useSettingsStore((state) => state.patch);
   const [forcedCustom, setForcedCustom] = useState(false);
-  const format = draft?.options.format;
+  const format = draft?.format;
 
   useEffect(() => {
     setForcedCustom(false);
@@ -29,9 +29,7 @@ function OptionsSection() {
     return null;
   }
 
-  const { options } = draft;
-
-  const matched = FORMAT_PRESETS.find((item) => item.format === options.format);
+  const matched = FORMAT_PRESETS.find((item) => item.format === draft.format);
   const presetValue: FormatChoice = forcedCustom || !matched ? 'custom' : matched.id;
 
   const handlePresetChange = (value: string) => {
@@ -48,7 +46,7 @@ function OptionsSection() {
     }
 
     setForcedCustom(false);
-    patchOptions({ format: preset.format });
+    patch({ format: preset.format });
   };
 
   return (
@@ -79,20 +77,16 @@ function OptionsSection() {
           {presetValue === 'custom' ? (
             <Field>
               <FieldLabel htmlFor="format">{t('settings.options.format')}</FieldLabel>
-              <Input
-                id="format"
-                value={options.format}
-                onChange={(event) => patchOptions({ format: event.target.value })}
-              />
+              <Input id="format" value={draft.format} onChange={(event) => patch({ format: event.target.value })} />
             </Field>
           ) : null}
 
           <Field>
             <FieldLabel htmlFor="merge-output-format">{t('settings.options.mergeOutputFormat')}</FieldLabel>
             <Select
-              value={options.mergeOutputFormat}
+              value={draft.mergeOutputFormat}
               onValueChange={(mergeOutputFormat) =>
-                patchOptions({ mergeOutputFormat: mergeOutputFormat as DownloadOptions['mergeOutputFormat'] })
+                patch({ mergeOutputFormat: mergeOutputFormat as Settings['mergeOutputFormat'] })
               }
             >
               <SelectTrigger className="w-full" id="merge-output-format">
@@ -109,34 +103,10 @@ function OptionsSection() {
           </Field>
 
           <Field>
-            <FieldLabel htmlFor="extract-audio">{t('settings.options.extractAudio')}</FieldLabel>
-            <div className="flex h-9 items-center">
-              <Switch
-                checked={options.extractAudio}
-                id="extract-audio"
-                onCheckedChange={(extractAudio) => patchOptions({ extractAudio })}
-              />
-            </div>
-            <FieldDescription>{t('settings.options.extractAudioHint')}</FieldDescription>
-          </Field>
-
-          <Field>
-            <FieldLabel htmlFor="audio-quality">{t('settings.options.audioQuality')}</FieldLabel>
-            <Input
-              disabled={!options.extractAudio}
-              id="audio-quality"
-              placeholder={t('settings.options.audioQualityPlaceholder')}
-              value={options.audioQuality}
-              onChange={(event) => patchOptions({ audioQuality: event.target.value })}
-            />
-            <FieldDescription>{t('settings.options.audioQualityHint')}</FieldDescription>
-          </Field>
-
-          <Field>
             <FieldLabel htmlFor="audio-codec">{t('settings.options.audioCodec')}</FieldLabel>
             <Select
-              value={options.audioCodec}
-              onValueChange={(audioCodec) => patchOptions({ audioCodec: audioCodec as DownloadOptions['audioCodec'] })}
+              value={draft.audioCodec}
+              onValueChange={(audioCodec) => patch({ audioCodec: audioCodec as Settings['audioCodec'] })}
             >
               <SelectTrigger className="w-full" id="audio-codec">
                 <SelectValue />
@@ -157,99 +127,53 @@ function OptionsSection() {
             <Input
               id="subtitle-langs"
               placeholder={t('settings.options.subtitlePlaceholder')}
-              value={options.subtitleLangs}
-              onChange={(event) => patchOptions({ subtitleLangs: event.target.value })}
+              value={draft.subtitleLangs}
+              onChange={(event) => patch({ subtitleLangs: event.target.value })}
             />
+            <FieldDescription>{t('settings.options.subtitleHint')}</FieldDescription>
+          </Field>
+        </FieldGroup>
+
+        <FieldGroup className="mt-2 grid grid-cols-1">
+          <Field orientation="horizontal">
+            <Switch
+              checked={draft.noPlaylist}
+              id="no-playlist"
+              onCheckedChange={(noPlaylist) => patch({ noPlaylist })}
+            />
+            <FieldLabel htmlFor="no-playlist">{t('settings.options.noPlaylist')}</FieldLabel>
+            <FieldDescription>{t('settings.options.noPlaylistHint')}</FieldDescription>
           </Field>
 
-          <Field>
-            <FieldLabel htmlFor="subtitles-format">{t('settings.options.subtitlesFormat')}</FieldLabel>
-            <Select
-              value={options.subtitlesFormat}
-              onValueChange={(subtitlesFormat) =>
-                patchOptions({ subtitlesFormat: subtitlesFormat as DownloadOptions['subtitlesFormat'] })
-              }
-            >
-              <SelectTrigger className="w-full" id="subtitles-format">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {SUBTITLE_FORMATS.map((option) => (
-                  <SelectItem key={option.value} value={option.value}>
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+          <Field orientation="horizontal">
+            <Switch
+              checked={draft.includeAutoSubtitles}
+              disabled={!draft.subtitleLangs}
+              id="include-auto-subtitles"
+              onCheckedChange={(includeAutoSubtitles) => patch({ includeAutoSubtitles })}
+            />
+            <FieldLabel htmlFor="include-auto-subtitles">{t('settings.options.includeAutoSubtitles')}</FieldLabel>
+            <FieldDescription>{t('settings.options.includeAutoSubtitlesHint')}</FieldDescription>
           </Field>
 
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:col-span-2">
-            <Field orientation="horizontal">
-              <Switch
-                checked={options.includeAutoSubtitles}
-                disabled={!options.subtitleLangs}
-                id="include-auto-subtitles"
-                onCheckedChange={(includeAutoSubtitles) => patchOptions({ includeAutoSubtitles })}
-              />
-              <FieldLabel htmlFor="include-auto-subtitles">{t('settings.options.includeAutoSubtitles')}</FieldLabel>
-            </Field>
+          <Field orientation="horizontal">
+            <Switch
+              checked={draft.embedSubtitles}
+              disabled={!draft.subtitleLangs}
+              id="embed-subtitles"
+              onCheckedChange={(embedSubtitles) => patch({ embedSubtitles })}
+            />
+            <FieldLabel htmlFor="embed-subtitles">{t('settings.options.embedSubtitles')}</FieldLabel>
+          </Field>
 
-            <Field orientation="horizontal">
-              <Switch
-                checked={options.embedSubtitles}
-                disabled={!options.subtitleLangs}
-                id="embed-subtitles"
-                onCheckedChange={(embedSubtitles) => patchOptions({ embedSubtitles })}
-              />
-              <FieldLabel htmlFor="embed-subtitles">{t('settings.options.embedSubtitles')}</FieldLabel>
-            </Field>
-          </div>
-
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:col-span-2">
-            <Field orientation="horizontal">
-              <Switch
-                checked={options.embedThumbnail}
-                id="embed-thumbnail"
-                onCheckedChange={(embedThumbnail) => patchOptions({ embedThumbnail })}
-              />
-              <FieldLabel htmlFor="embed-thumbnail">{t('settings.options.embedThumbnail')}</FieldLabel>
-            </Field>
-            <Field orientation="horizontal">
-              <Switch
-                checked={options.embedMetadata}
-                id="embed-metadata"
-                onCheckedChange={(embedMetadata) => patchOptions({ embedMetadata })}
-              />
-              <FieldLabel htmlFor="embed-metadata">{t('settings.options.embedMetadata')}</FieldLabel>
-            </Field>
-            <Field orientation="horizontal">
-              <Switch
-                checked={options.embedChapters}
-                id="embed-chapters"
-                onCheckedChange={(embedChapters) => patchOptions({ embedChapters })}
-              />
-              <FieldLabel htmlFor="embed-chapters">{t('settings.options.embedChapters')}</FieldLabel>
-            </Field>
-          </div>
-
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:col-span-2">
-            <Field orientation="horizontal">
-              <Switch
-                checked={options.writeDescription}
-                id="write-description"
-                onCheckedChange={(writeDescription) => patchOptions({ writeDescription })}
-              />
-              <FieldLabel htmlFor="write-description">{t('settings.options.writeDescription')}</FieldLabel>
-            </Field>
-            <Field orientation="horizontal">
-              <Switch
-                checked={options.writeAllThumbnails}
-                id="write-all-thumbnails"
-                onCheckedChange={(writeAllThumbnails) => patchOptions({ writeAllThumbnails })}
-              />
-              <FieldLabel htmlFor="write-all-thumbnails">{t('settings.options.writeAllThumbnails')}</FieldLabel>
-            </Field>
-          </div>
+          <Field orientation="horizontal">
+            <Switch
+              checked={draft.embedThumbnail}
+              id="embed-thumbnail"
+              onCheckedChange={(embedThumbnail) => patch({ embedThumbnail })}
+            />
+            <FieldLabel htmlFor="embed-thumbnail">{t('settings.options.embedThumbnail')}</FieldLabel>
+          </Field>
         </FieldGroup>
       </CardContent>
     </Card>

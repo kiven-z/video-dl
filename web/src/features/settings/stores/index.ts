@@ -1,4 +1,4 @@
-import type { DownloadOptions, Settings } from '../types';
+import type { Settings } from '../types';
 
 import { create } from 'zustand';
 
@@ -11,7 +11,6 @@ interface SettingsState {
   save: () => Promise<void>;
   restoreDefaults: () => Promise<void>;
   patch: (patch: Partial<Settings>) => void;
-  patchOptions: (patch: Partial<DownloadOptions>) => void;
 }
 
 export const useSettingsStore = create<SettingsState>()((set, get) => ({
@@ -50,20 +49,5 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
     }
 
     set({ draft: { ...draft, ...patch } });
-  },
-
-  patchOptions: (patch) => {
-    const draft = get().draft;
-
-    if (!draft) {
-      return;
-    }
-
-    set({
-      draft: {
-        ...draft,
-        options: { ...draft.options, ...patch },
-      },
-    });
   },
 }));

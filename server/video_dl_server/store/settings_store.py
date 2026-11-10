@@ -1,13 +1,26 @@
+import json
 from pathlib import Path
+from typing import Any
 
 from video_dl_server.settings.models import DEFAULT_SETTINGS, Settings
+
+
+def _flatten_legacy(raw: dict[str, Any]) -> dict[str, Any]:
+    options = raw.pop("options", None)
+    if isinstance(options, dict):
+        for key, value in options.items():
+            raw.setdefault(key, value)
+    return raw
 
 
 def load_settings(path: Path) -> Settings:
     if not path.exists():
         return DEFAULT_SETTINGS.model_copy(deep=True)
 
-    return Settings.model_validate_json(path.read_text(encoding="utf-8"))
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(raw, dict):
+        raw = _flatten_legacy(raw)
+    return Settings.model_validate(raw)
 
 
 def save_settings(path: Path, settings: Settings) -> None:

@@ -1,17 +1,15 @@
 settings:
   title: Download settings
-  description: These defaults apply to every site. New downloads use them after you save.
+  description: These defaults apply to every site, and new downloads use them after you save
   storage:
     title: Storage
     description: Where files are saved and how they are named
     saveDir: Save folder
     tempDir: Temporary folder
     archiveFile: Archive file
-    archiveHint: Links already recorded are marked as downloaded when parsed again.
+    archiveHint: Links already recorded are marked as downloaded when parsed again
     outputTemplate: Filename template
-    outputTemplateHint: Available %(title)s, %(id)s, %(uploader)s, %(upload_date)s, %(playlist_index)s, %(ext)s. A field the site does not provide becomes NA.
-    windowsFilenames: Windows-safe filenames
-    filenameHint: Windows-safe names replace characters the system rejects.
+    outputTemplateHint: Available %(title)s, %(id)s, %(uploader)s, %(upload_date)s, %(playlist_index)s, %(ext)s, and a field the site does not provide becomes NA
   options:
     title: Download defaults
     description: One set of quality, audio, subtitle, and metadata rules for every site
@@ -24,31 +22,24 @@ settings:
     format: Format
     mergeOutputFormat: Container
     audioCodec: Audio conversion
-    audioHint: Keeps the audio track only.
+    audioHint: Keeps the audio track only
     subtitleLangs: Subtitle languages
-    subtitlePlaceholder: zh.*,en.*
+    subtitlePlaceholder: 'Example: zh.*,en.*'
+    subtitleHint: Leave empty to skip downloading subtitles
     includeAutoSubtitles: Include automatic captions
+    includeAutoSubtitlesHint: Besides official subtitles, also include automatically generated ones, such as YouTube auto-captions and auto-translations
     embedSubtitles: Embed subtitles
     embedThumbnail: Embed thumbnail
-    embedMetadata: Embed metadata
-    embedChapters: Embed chapters
-    extractAudio: Extract audio only
-    extractAudioHint: Downloads the audio track only, ahead of the format preset.
-    audioQuality: Audio quality
-    audioQualityPlaceholder: 0 or 192K
-    audioQualityHint: 0–9 (0 is best) or a bitrate such as 192K. Empty keeps the source quality.
-    subtitlesFormat: Subtitle format
-    writeDescription: Save description
-    writeAllThumbnails: All thumbnails
+    noPlaylist: Do not download playlists
+    noPlaylistHint: Download only the current item instead of the whole playlist
   engine:
     title: Download engine
     description: Task concurrency, fragments, rate limit, and ffmpeg
     concurrentTasks: Concurrent tasks
     concurrentFragments: Fragment concurrency
-    concurrentFragmentsHint: Number of fragments fetched at once for m3u8 / mpd.
+    concurrentFragmentsHint: Number of fragments fetched at once for m3u8 / mpd
     rateLimit: Rate limit
-    rateLimitHint: KiB/s. 0 means unlimited.
-    retries: Retries
+    rateLimitHint: KiB/s, 0 means unlimited
     ffmpegPath: ffmpeg path
     ffmpegDetect: Check
     ffmpegFound: 'Detected version: {{version}}'
@@ -57,25 +48,11 @@ settings:
     title: Network and sign-in
     description: Used by sites that need a login or a proxy
     cookieFile: Cookie file
-    cookieHint: Netscape cookies.txt. Used for high-quality Bilibili and age-restricted YouTube.
+    cookieHint: Netscape cookies.txt, used for high-quality Bilibili and age-restricted YouTube
     cookiesFromBrowser: Read cookies from browser
     proxy: Proxy
     proxyPlaceholder: 'For example: http://127.0.0.1:7890'
-    socketTimeout: Socket timeout
-    socketTimeoutHint: Seconds. Empty uses the default.
-    fragmentRetries: Fragment retries
-    skipUnavailableFragments: Skip unavailable fragments
-    authHint: Passwords are stored in local settings. Fill these in only for sites that require a login.
+    authHint: Passwords are stored in local settings, fill these in only for sites that require a login
     username: Username
     password: Password
     videoPassword: Video password
-    useNetrc: Use .netrc
-  advanced:
-    title: Advanced
-    description: Appended to yt-dlp as-is. May conflict with options above.
-    extraArgs: Extra arguments
-    extraArgsPlaceholder: 'For example: --sponsorblock-remove sponsor --impersonate chrome'
-    formatSort: Format sort
-    formatSortPlaceholder: res,ext,acodec
-    formatSortHint: Comma-separated, for example res,ext,acodec. Empty uses the default order.
-    checkFormats: Check that formats can be downloaded

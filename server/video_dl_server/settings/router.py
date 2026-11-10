@@ -1,21 +1,19 @@
 import json
 from pathlib import Path
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 from pydantic import ValidationError
 
+from video_dl_server.lib.ffmpeg import FfmpegNotFound, ffmpeg_version
+from video_dl_server.lib.picker import PickerError, choose_path
 from video_dl_server.response import ApiResponse
-from video_dl_server.settings.ffmpeg import FfmpegNotFound, ffmpeg_version
 from video_dl_server.settings.models import (
     DEFAULT_SETTINGS,
     FfmpegDetection,
-    FfmpegProbe,
-    PickedPath,
     Settings,
     invalid_settings_message,
 )
-from video_dl_server.settings.picker import PickerError, choose_path
-from video_dl_server.settings.store import load_settings, save_settings
+from video_dl_server.store.settings_store import load_settings, save_settings
 
 
 def create_settings_router(settings_path: Path) -> APIRouter:
@@ -46,27 +44,27 @@ def create_settings_router(settings_path: Path) -> APIRouter:
         return ApiResponse(data=body)
 
     @router.post("/settings/pick-directory")
-    def pick_directory() -> ApiResponse[PickedPath]:
+    def pick_directory() -> ApiResponse[str | None]:
         try:
             path = choose_path(directory=True)
         except PickerError as error:
             raise HTTPException(status_code=500, detail=str(error)) from error
-        return ApiResponse(data=PickedPath(path=path))
+        return ApiResponse(data=path)
 
     @router.post("/settings/pick-file")
-    def pick_file() -> ApiResponse[PickedPath]:
+    def pick_file() -> ApiResponse[str | None]:
         try:
             path = choose_path(directory=False)
         except PickerError as error:
             raise HTTPException(status_code=500, detail=str(error)) from error
-        return ApiResponse(data=PickedPath(path=path))
+        return ApiResponse(data=path)
 
     @router.post("/settings/ffmpeg/detect")
-    def detect_ffmpeg(body: FfmpegProbe) -> ApiResponse[FfmpegDetection]:
+    def detect_ffmpeg(path: str = Query("")) -> ApiResponse[FfmpegDetection]:
         try:
-            path, version = ffmpeg_version(body.path)
+            found, version = ffmpeg_version(path)
         except FfmpegNotFound as error:
             raise HTTPException(status_code=404, detail=str(error)) from error
-        return ApiResponse(data=FfmpegDetection(path=path, version=version))
+        return ApiResponse(data=FfmpegDetection(path=found, version=version))
 
     return router

@@ -24,10 +24,9 @@ function DownloadOptionsCard({}: DownloadOptionsCardProps) {
   const { values, setField } = useDownloadForm();
 
   useEffect(() => {
-    loadSettings();
+    void loadSettings();
   }, []);
 
-  // 处理目录选择
   const handlePickSaveDir = async () => {
     const path = await pickDirectory();
 
@@ -36,15 +35,6 @@ function DownloadOptionsCard({}: DownloadOptionsCardProps) {
     }
   };
 
-  const handlePickTempDir = async () => {
-    const path = await pickDirectory();
-
-    if (path) {
-      setField('tempDir', path);
-    }
-  };
-
-  // 处理文件选择
   const handlePickCookieFile = async () => {
     const path = await pickFile();
 
@@ -70,7 +60,7 @@ function DownloadOptionsCard({}: DownloadOptionsCardProps) {
           <Field>
             <FieldLabel>输出文件格式</FieldLabel>
             <Select
-              value={values.mergeOutputFormat ?? draftSettings?.options.mergeOutputFormat}
+              value={values.mergeOutputFormat ?? draftSettings?.mergeOutputFormat}
               onValueChange={(value) => setField('mergeOutputFormat', value)}
             >
               <SelectTrigger>
@@ -82,14 +72,6 @@ function DownloadOptionsCard({}: DownloadOptionsCardProps) {
                 <SelectItem value="webm">WebM</SelectItem>
               </SelectContent>
             </Select>
-          </Field>
-          <Field>
-            <FieldLabel>输出文件名</FieldLabel>
-            <Input
-              type="text"
-              value={values.outputFilename ?? ''}
-              onChange={(e) => setField('outputFilename', e.target.value)}
-            />
           </Field>
           <Field>
             <FieldLabel>保存路径</FieldLabel>
@@ -107,19 +89,14 @@ function DownloadOptionsCard({}: DownloadOptionsCardProps) {
             <FieldDescription>留空使用全局配置</FieldDescription>
           </Field>
           <Field>
-            <FieldLabel>临时目录</FieldLabel>
-            <div className="flex gap-2">
-              <Input
-                className="flex-1"
-                type="text"
-                value={values.tempDir ?? ''}
-                onChange={(e) => setField('tempDir', e.target.value)}
-              />
-              <Button size="icon" title="选择目录" type="button" variant="outline" onClick={handlePickTempDir}>
-                <FolderOpen className="h-4 w-4" />
-              </Button>
-            </div>
-            <FieldDescription>留空使用全局配置</FieldDescription>
+            <FieldLabel>限速</FieldLabel>
+            <Input
+              min={0}
+              type="number"
+              value={values.rateLimitKbps ?? draftSettings?.rateLimitKbps ?? 0}
+              onChange={(e) => setField('rateLimitKbps', Number(e.target.value))}
+            />
+            <FieldDescription>单位 KiB/s，0 为不限速。留空使用全局配置</FieldDescription>
           </Field>
           <Field>
             <FieldLabel>字幕语言</FieldLabel>
@@ -131,46 +108,9 @@ function DownloadOptionsCard({}: DownloadOptionsCardProps) {
             <FieldDescription>逗号分隔，如 zh-Hans,en</FieldDescription>
           </Field>
           <Field>
-            <FieldLabel>字幕格式</FieldLabel>
-            <Select
-              value={values.subtitlesFormat ?? draftSettings?.options.subtitlesFormat}
-              onValueChange={(value) => setField('subtitlesFormat', value)}
-            >
-              <SelectTrigger>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="srt">SRT</SelectItem>
-                <SelectItem value="vtt">VTT</SelectItem>
-                <SelectItem value="ass">ASS</SelectItem>
-              </SelectContent>
-            </Select>
-          </Field>
-          <Field orientation="horizontal">
-            <Switch
-              checked={values.includeAutoSubtitles ?? draftSettings?.options.includeAutoSubtitles}
-              onCheckedChange={(checked) => setField('includeAutoSubtitles', checked)}
-            />
-            <FieldLabel>包含自动字幕</FieldLabel>
-          </Field>
-          <Field orientation="horizontal">
-            <Switch
-              checked={values.embedSubtitles ?? draftSettings?.options.embedSubtitles}
-              onCheckedChange={(checked) => setField('embedSubtitles', checked)}
-            />
-            <FieldLabel>嵌入字幕</FieldLabel>
-          </Field>
-          <Field orientation="horizontal">
-            <Switch
-              checked={values.extractAudio ?? draftSettings?.options.extractAudio}
-              onCheckedChange={(checked) => setField('extractAudio', checked)}
-            />
-            <FieldLabel>仅提取音频</FieldLabel>
-          </Field>
-          <Field>
             <FieldLabel>音频编码器</FieldLabel>
             <Select
-              value={values.audioCodec ?? draftSettings?.options.audioCodec}
+              value={values.audioCodec ?? draftSettings?.audioCodec}
               onValueChange={(value) => setField('audioCodec', value)}
             >
               <SelectTrigger>
@@ -185,49 +125,44 @@ function DownloadOptionsCard({}: DownloadOptionsCardProps) {
               </SelectContent>
             </Select>
           </Field>
-          <Field>
-            <FieldLabel>音频质量</FieldLabel>
-            <Input
-              type="text"
-              value={values.audioQuality ?? ''}
-              onChange={(e) => setField('audioQuality', e.target.value)}
+          <Field orientation="horizontal">
+            <Switch
+              checked={values.includeAutoSubtitles ?? draftSettings?.includeAutoSubtitles}
+              onCheckedChange={(checked) => setField('includeAutoSubtitles', checked)}
             />
-            <FieldDescription>0 最好，9 最差，或如 192K</FieldDescription>
+            <FieldLabel>包含自动字幕</FieldLabel>
           </Field>
           <Field orientation="horizontal">
             <Switch
-              checked={values.embedThumbnail ?? draftSettings?.options.embedThumbnail}
+              checked={values.embedSubtitles ?? draftSettings?.embedSubtitles}
+              onCheckedChange={(checked) => setField('embedSubtitles', checked)}
+            />
+            <FieldLabel>嵌入字幕</FieldLabel>
+          </Field>
+          <Field orientation="horizontal">
+            <Switch
+              checked={values.embedThumbnail ?? draftSettings?.embedThumbnail}
               onCheckedChange={(checked) => setField('embedThumbnail', checked)}
             />
             <FieldLabel>嵌入封面</FieldLabel>
           </Field>
           <Field orientation="horizontal">
             <Switch
-              checked={values.embedMetadata ?? draftSettings?.options.embedMetadata}
-              onCheckedChange={(checked) => setField('embedMetadata', checked)}
+              checked={values.noPlaylist ?? draftSettings?.noPlaylist ?? true}
+              onCheckedChange={(checked) => setField('noPlaylist', checked)}
             />
-            <FieldLabel>嵌入元数据</FieldLabel>
+            <FieldLabel>不下载播放列表</FieldLabel>
+            <FieldDescription>仅下载单个视频</FieldDescription>
           </Field>
-          <Field orientation="horizontal">
-            <Switch
-              checked={values.embedChapters ?? draftSettings?.options.embedChapters}
-              onCheckedChange={(checked) => setField('embedChapters', checked)}
+          <Field>
+            <FieldLabel>播放列表项</FieldLabel>
+            <Input
+              disabled={values.noPlaylist ?? draftSettings?.noPlaylist ?? true}
+              type="text"
+              value={values.playlistItems ?? ''}
+              onChange={(e) => setField('playlistItems', e.target.value)}
             />
-            <FieldLabel>嵌入章节</FieldLabel>
-          </Field>
-          <Field orientation="horizontal">
-            <Switch
-              checked={values.writeDescription ?? draftSettings?.options.writeDescription}
-              onCheckedChange={(checked) => setField('writeDescription', checked)}
-            />
-            <FieldLabel>保存描述</FieldLabel>
-          </Field>
-          <Field orientation="horizontal">
-            <Switch
-              checked={values.writeAllThumbnails ?? draftSettings?.options.writeAllThumbnails}
-              onCheckedChange={(checked) => setField('writeAllThumbnails', checked)}
-            />
-            <FieldLabel>保存所有缩略图</FieldLabel>
+            <FieldDescription>指定要下载的项，例如 1,3,5-10</FieldDescription>
           </Field>
           <Field>
             <FieldLabel>用户名</FieldLabel>
@@ -287,41 +222,6 @@ function DownloadOptionsCard({}: DownloadOptionsCardProps) {
               value={values.videoPassword ?? ''}
               onChange={(e) => setField('videoPassword', e.target.value)}
             />
-          </Field>
-          <Field orientation="horizontal">
-            <Switch
-              checked={values.noPlaylist ?? true}
-              onCheckedChange={(checked) => setField('noPlaylist', checked)}
-            />
-            <FieldLabel>不下载播放列表</FieldLabel>
-            <FieldDescription>仅下载单个视频</FieldDescription>
-          </Field>
-          <Field>
-            <FieldLabel>播放列表项</FieldLabel>
-            <Input
-              disabled={values.noPlaylist ?? true}
-              type="text"
-              value={values.playlistItems ?? ''}
-              onChange={(e) => setField('playlistItems', e.target.value)}
-            />
-            <FieldDescription>指定要下载的项</FieldDescription>
-          </Field>
-          <Field>
-            <FieldLabel>格式排序</FieldLabel>
-            <Input
-              type="text"
-              value={values.formatSort ?? ''}
-              onChange={(e) => setField('formatSort', e.target.value)}
-            />
-            <FieldDescription>逗号分隔的排序键</FieldDescription>
-          </Field>
-          <Field orientation="horizontal">
-            <Switch
-              checked={values.checkFormats ?? draftSettings?.options.checkFormats}
-              onCheckedChange={(checked) => setField('checkFormats', checked)}
-            />
-            <FieldLabel>检查格式可用性</FieldLabel>
-            <FieldDescription>下载前验证格式</FieldDescription>
           </Field>
         </FieldGroup>
       </CardContent>

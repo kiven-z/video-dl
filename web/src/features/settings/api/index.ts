@@ -3,10 +3,6 @@ import type { Settings } from '../types';
 
 import { api } from '@/api/client';
 
-interface PickedPath {
-  path: string | null;
-}
-
 interface FfmpegDetection {
   path: string;
   version: string;
@@ -46,11 +42,11 @@ async function saveSettings(body: Settings): Promise<Settings> {
  * @returns Path of the selected directory
  */
 async function pickDirectory(): Promise<string | null> {
-  const { data } = await api.post<ApiResponse<PickedPath>>('/settings/pick-directory', null, {
+  const { data } = await api.post<ApiResponse<string | null>>('/settings/pick-directory', null, {
     timeout: 0,
   });
 
-  return data.data.path;
+  return data.data;
 }
 
 /**
@@ -58,11 +54,11 @@ async function pickDirectory(): Promise<string | null> {
  * @returns Path of the selected file
  */
 async function pickFile(): Promise<string | null> {
-  const { data } = await api.post<ApiResponse<PickedPath>>('/settings/pick-file', null, {
+  const { data } = await api.post<ApiResponse<string | null>>('/settings/pick-file', null, {
     timeout: 0,
   });
 
-  return data.data.path;
+  return data.data;
 }
 
 /**
@@ -71,7 +67,9 @@ async function pickFile(): Promise<string | null> {
  * @returns 解析后的路径和版本
  */
 async function detectFfmpeg(path: string): Promise<FfmpegDetection> {
-  const { data } = await api.post<ApiResponse<FfmpegDetection>>('/settings/ffmpeg/detect', { path });
+  const { data } = await api.post<ApiResponse<FfmpegDetection>>('/settings/ffmpeg/detect', null, {
+    params: { path },
+  });
 
   return data.data;
 }

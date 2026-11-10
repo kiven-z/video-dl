@@ -1,53 +1,13 @@
+import type { DownloadOptions } from '@/features/settings/types';
+
 /** 下载请求 */
 interface DownloadRequest {
   url: string;
   ydl_opts: DownloadOverrides;
 }
 
-/** 下载时的覆盖配置 */
-interface DownloadOverrides {
-  // 格式
-  format?: string;
-  mergeOutputFormat?: 'mp4' | 'mkv' | 'webm';
-
-  // 输出
-  outputFilename?: string;
-  saveDir?: string;
-  tempDir?: string;
-
-  // 字幕
-  subtitleLangs?: string;
-  includeAutoSubtitles?: boolean;
-  embedSubtitles?: boolean;
-  subtitlesFormat?: 'srt' | 'vtt' | 'ass';
-
-  // 音频
-  extractAudio?: boolean;
-  audioCodec?: 'none' | 'm4a' | 'mp3' | 'opus' | 'flac';
-  audioQuality?: string;
-
-  // 元数据
-  embedThumbnail?: boolean;
-  embedMetadata?: boolean;
-  embedChapters?: boolean;
-  writeDescription?: boolean;
-  writeAllThumbnails?: boolean;
-
-  // 认证
-  username?: string;
-  password?: string;
-  cookieFile?: string;
-  cookiesFromBrowser?: 'none' | 'chrome' | 'firefox' | 'edge';
-  videoPassword?: string;
-
-  // 播放列表
-  noPlaylist?: boolean;
-  playlistItems?: string;
-
-  // 高级
-  formatSort?: string;
-  checkFormats?: boolean;
-}
+/** 下载时的覆盖配置，字段与 DownloadOptions 一致，全部可选。 */
+type DownloadOverrides = Partial<DownloadOptions>;
 
 /** 探测到的格式 */
 interface ProbeFormat {

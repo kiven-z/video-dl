@@ -7,7 +7,6 @@ import PathField from './path-field';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import { Switch } from '@/components/ui/switch';
 
 function StorageSection() {
   const { t } = useTranslation();
@@ -58,18 +57,6 @@ function StorageSection() {
             value={draft.archiveFile}
             onChange={(archiveFile) => patch({ archiveFile })}
           />
-        </FieldGroup>
-
-        <FieldGroup className="flex flex-col gap-2 lg:col-span-2">
-          <Field orientation="horizontal">
-            <Switch
-              checked={draft.windowsFilenames}
-              id="windows-filenames"
-              onCheckedChange={(windowsFilenames) => patch({ windowsFilenames })}
-            />
-            <FieldLabel htmlFor="windows-filenames">{t('settings.storage.windowsFilenames')}</FieldLabel>
-          </Field>
-          <FieldDescription>{t('settings.storage.filenameHint')}</FieldDescription>
         </FieldGroup>
       </CardContent>
     </Card>

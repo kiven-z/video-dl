@@ -20,10 +20,4 @@ const MERGE_OUTPUT_FORMATS = [
 
 const AUDIO_CODECS = ['none', 'm4a', 'mp3', 'opus', 'flac'] as const;
 
-const SUBTITLE_FORMATS = [
-  { value: 'srt', label: 'SRT' },
-  { value: 'vtt', label: 'VTT' },
-  { value: 'ass', label: 'ASS' },
-] as const;
-
-export { AUDIO_CODECS, COOKIES_FROM_BROWSER_OPTIONS, FORMAT_PRESETS, MERGE_OUTPUT_FORMATS, SUBTITLE_FORMATS };
+export { AUDIO_CODECS, COOKIES_FROM_BROWSER_OPTIONS, FORMAT_PRESETS, MERGE_OUTPUT_FORMATS };
