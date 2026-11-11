@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import { AUDIO_CODECS, FORMAT_PRESETS, MERGE_OUTPUT_FORMATS } from '../constants';
+import { FORMAT_PRESETS, MERGE_OUTPUT_FORMATS } from '../constants';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
@@ -121,11 +121,11 @@ function OptionsSection({ form }: OptionsSectionProps) {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {AUDIO_CODECS.map((codec) => (
-                      <SelectItem key={codec} value={codec}>
-                        {codec}
-                      </SelectItem>
-                    ))}
+                    <SelectItem value="">{t('settings.options.audioCodecUnset')}</SelectItem>
+                    <SelectItem value="m4a">m4a</SelectItem>
+                    <SelectItem value="mp3">mp3</SelectItem>
+                    <SelectItem value="opus">opus</SelectItem>
+                    <SelectItem value="flac">flac</SelectItem>
                   </SelectContent>
                 </Select>
                 <FieldDescription>{t('settings.options.audioHint')}</FieldDescription>

@@ -22,6 +22,7 @@ settings:
     format: 格式
     mergeOutputFormat: 容器
     audioCodec: 音频转换
+    audioCodecUnset: 不转换
     audioHint: 选择后只保留音轨
     subtitleLangs: 字幕语言
     subtitlePlaceholder: 示例：zh.*,en.*
@@ -48,6 +49,7 @@ settings:
     cookieFile: Cookie 文件
     cookieHint: Netscape cookies.txt，B 站高画质、YouTube 年龄限制用这个
     cookiesFromBrowser: 从浏览器读取 Cookie
+    cookiesFromBrowserUnset: 不使用
     proxy: 代理
     proxyPlaceholder: 例如：http://127.0.0.1:7890
     authHint: 密码保存在本机设置里，只在需要登录的站点填写

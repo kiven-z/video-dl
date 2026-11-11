@@ -53,7 +53,7 @@ queued ──> running ──> completed
 | `save_dir`               | 成品保存目录                                      | 由 `VIDEO_DL_DOWNLOAD_DIR` 注入 | 非空字符串                                         |
 | `format`                 | 格式选择器，例如 `bv*+ba/b`                         | `bv*+ba/b`                   | 非空字符串                                         |
 | `merge_output_format`    | 音视频合并后的容器                                   | `mp4`                        | `mp4` \| `mkv` \| `webm`                      |
-| `audio_codec`            | 音频转码目标。`none` 表示不转码                         | `none`                       | `none` \| `m4a` \| `mp3` \| `opus` \| `flac`  |
+| `audio_codec`            | 音频转码目标。空字符串表示不转码                         | `""`                         | `m4a` \| `mp3` \| `opus` \| `flac`，允许空     |
 | `include_auto_subtitles` | 同时下载自动生成的字幕。`subtitle_langs` 为空时无效          | `False`                      | 布尔值                                           |
 | `embed_subtitles`        | 把字幕封进视频，不另存字幕文件                             | `True`                       | 布尔值                                           |
 | `embed_thumbnail`        | 把封面封进视频文件                                   | `True`                       | 布尔值                                           |
@@ -61,7 +61,7 @@ queued ──> running ──> completed
 | `subtitle_langs`         | 字幕语言，逗号分隔，例如 `zh.*,en.*`。空字符串表示不下载字幕        | `zh.*,en.*`                  | 字符串，允许空，多项用逗号分隔                               |
 | `rate_limit_kbps`        | 限速，单位 KiB/s。`0` 表示不限速                       | `0`                          | 整数，≥ 0                                        |
 | `cookie_file`            | Netscape cookies.txt 路径。空字符串表示不使用 Cookie 文件 | `""`                         | 字符串，允许空                                       |
-| `cookies_from_browser`   | 从指定浏览器读取 Cookie。`none` 表示不读取                | `none`                       | `none` \| `chrome` \| `firefox` \| `edge`     |
+| `cookies_from_browser`   | 从指定浏览器读取 Cookie。空字符串表示不读取                 | `""`                         | `chrome` \| `firefox` \| `edge`，允许空         |
 | `username`               | 站点登录用户名。空字符串表示不登录                           | `""`                         | 字符串，允许空                                       |
 | `password`               | 站点登录密码。空字符串表示不登录                            | `""`                         | 字符串，允许空                                       |
 | `video_password`         | 单个视频的访问密码。空字符串表示没有视频密码                      | `""`                         | 字符串，允许空                                       |

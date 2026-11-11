@@ -59,7 +59,7 @@ def _settings_to_ydl_opts(settings: Settings) -> dict[str, Any]:
             "password": settings.password or None,
             "videopassword": settings.video_password or None,
             "cookiefile": settings.cookie_file or None,
-            "cookiesfrombrowser": (browser,) if browser != "none" else None,
+            "cookiesfrombrowser": (browser,) if browser else None,
             "ratelimit": rate_limit_kbps * 1024 if rate_limit_kbps else None,
             "concurrent_fragment_downloads": settings.concurrent_fragments,
             "ffmpeg_location": settings.ffmpeg_path or None,
@@ -78,7 +78,7 @@ def _settings_to_ydl_opts(settings: Settings) -> dict[str, Any]:
                 *([{"key": "EmbedThumbnail"}] if settings.embed_thumbnail else []),
                 *(
                     [{"key": "FFmpegExtractAudio", "preferredcodec": audio_codec}]
-                    if audio_codec != "none"
+                    if audio_codec
                     else []
                 ),
             ],
@@ -95,20 +95,17 @@ def create_download_router(config: Config) -> APIRouter:
         if not url:
             raise HTTPException(status_code=422, detail="url 不能为空")
         try:
-            ydl_opts: dict[str, Any] = {
-                "quiet": True,
-                "extract_flat": body.extract_flat,
-                "username": body.username,
-                "password": body.password,
-                "cookiefile": body.cookie_file,
-                "videopassword": body.video_password,
-            }
-
-            if body.cookies_from_browser:
-                ydl_opts["cookiesfrombrowser"] = (body.cookies_from_browser,)
-
-            # 移除 None 值
-            ydl_opts = {k: v for k, v in ydl_opts.items() if v is not None}
+            ydl_opts = _drop_empty(
+                {
+                    "quiet": True,
+                    "extract_flat": body.extract_flat,
+                    "username": body.username,
+                    "password": body.password,
+                    "cookiefile": body.cookie_file or None,
+                    "videopassword": body.video_password,
+                    "cookiesfrombrowser": (body.cookies_from_browser,) if body.cookies_from_browser else None,
+                }
+            )
 
             with YoutubeDL(cast(Any, ydl_opts)) as ydl:
                 info = ydl.extract_info(url, download=False)

@@ -2,14 +2,14 @@ interface DownloadOverrides {
   saveDir?: string;
   format?: string;
   mergeOutputFormat?: 'mp4' | 'mkv' | 'webm';
-  audioCodec?: 'none' | 'm4a' | 'mp3' | 'opus' | 'flac';
+  audioCodec?: 'm4a' | 'mp3' | 'opus' | 'flac';
   includeAutoSubtitles?: boolean;
   embedSubtitles?: boolean;
   embedThumbnail?: boolean;
   subtitleLangs?: string;
   rateLimitKbps?: number;
   cookieFile?: string;
-  cookiesFromBrowser?: string;
+  cookiesFromBrowser?: 'chrome' | 'firefox' | 'edge';
   username?: string;
   password?: string;
   videoPassword?: string;

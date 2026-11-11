@@ -14,8 +14,8 @@ class Settings(ApiModel):
     format: str = Field(default="bv*+ba/b", min_length=1)
     # 音视频合并后的容器。
     merge_output_format: Literal["mp4", "mkv", "webm"] = "mp4"
-    # 音频转码目标。none 表示不转码。
-    audio_codec: Literal["none", "m4a", "mp3", "opus", "flac"] = "none"
+    # 音频转码目标。空字符串表示不转码。
+    audio_codec: Literal["", "m4a", "mp3", "opus", "flac"] = ""
     # 同时下载自动生成的字幕。subtitle_langs 为空时无效。
     include_auto_subtitles: bool = False
     # 把字幕封进视频，不另存字幕文件。
@@ -28,8 +28,8 @@ class Settings(ApiModel):
     rate_limit_kbps: int = Field(default=0, ge=0)
     # Netscape cookies.txt 路径。空字符串表示不使用 Cookie 文件。
     cookie_file: str = ""
-    # 从指定浏览器读取 Cookie。none 表示不读取。
-    cookies_from_browser: Literal["none", "chrome", "firefox", "edge"] = "none"
+    # 从指定浏览器读取 Cookie。空字符串表示不读取。
+    cookies_from_browser: Literal["", "chrome", "firefox", "edge"] = ""
     # 站点登录用户名。空字符串表示不登录。
     username: str = ""
     # 站点登录密码。空字符串表示不登录。

@@ -9,7 +9,6 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useProbeResultStore } from '@/features/download/stores/probe-result';
 import { pickFile } from '@/features/settings/api';
-import { COOKIES_FROM_BROWSER_OPTIONS } from '@/features/settings/constants';
 
 function PrivateOption() {
   const overrides = useProbeResultStore((state) => state.overrides);
@@ -64,18 +63,22 @@ function PrivateOption() {
         <Field>
           <FieldLabel>从浏览器读取 Cookie</FieldLabel>
           <Select
-            value={overrides.cookiesFromBrowser}
-            onValueChange={(value) => setOption('cookiesFromBrowser', value as DownloadOverrides['cookiesFromBrowser'])}
+            value={overrides.cookiesFromBrowser ?? ''}
+            onValueChange={(value) =>
+              setOption(
+                'cookiesFromBrowser',
+                value === '' ? undefined : (value as DownloadOverrides['cookiesFromBrowser'])
+              )
+            }
           >
             <SelectTrigger>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {COOKIES_FROM_BROWSER_OPTIONS.map((option) => (
-                <SelectItem key={option.value} value={option.value}>
-                  {option.label}
-                </SelectItem>
-              ))}
+              <SelectItem value="">留空使用全局配置</SelectItem>
+              <SelectItem value="chrome">Chrome</SelectItem>
+              <SelectItem value="firefox">Firefox</SelectItem>
+              <SelectItem value="edge">Edge</SelectItem>
             </SelectContent>
           </Select>
           <FieldDescription>留空使用全局配置</FieldDescription>

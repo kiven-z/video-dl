@@ -4,8 +4,6 @@ import type { SettingsFormValues } from '../validation';
 import { Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import { COOKIES_FROM_BROWSER_OPTIONS } from '../constants';
-
 import PathField from './path-field';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -66,11 +64,10 @@ function NetworkSection({ form }: NetworkSectionProps) {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {COOKIES_FROM_BROWSER_OPTIONS.map((option) => (
-                      <SelectItem key={option.value} value={option.value}>
-                        {option.label}
-                      </SelectItem>
-                    ))}
+                    <SelectItem value="">{t('settings.network.cookiesFromBrowserUnset')}</SelectItem>
+                    <SelectItem value="chrome">Chrome</SelectItem>
+                    <SelectItem value="firefox">Firefox</SelectItem>
+                    <SelectItem value="edge">Edge</SelectItem>
                   </SelectContent>
                 </Select>
               </Field>

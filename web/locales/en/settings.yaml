@@ -22,6 +22,7 @@ settings:
     format: Format
     mergeOutputFormat: Container
     audioCodec: Audio conversion
+    audioCodecUnset: No conversion
     audioHint: Keeps the audio track only
     subtitleLangs: Subtitle languages
     subtitlePlaceholder: 'Example: zh.*,en.*'
@@ -48,6 +49,7 @@ settings:
     cookieFile: Cookie file
     cookieHint: Netscape cookies.txt, used for high-quality Bilibili and age-restricted YouTube
     cookiesFromBrowser: Read cookies from browser
+    cookiesFromBrowserUnset: Do not use
     proxy: Proxy
     proxyPlaceholder: 'For example: http://127.0.0.1:7890'
     authHint: Passwords are stored in local settings, fill these in only for sites that require a login

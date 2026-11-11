@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@/components/ui/switch';
 import { useProbeResultStore } from '@/features/download/stores/probe-result';
 import { pickDirectory } from '@/features/settings/api';
-import { AUDIO_CODECS, MERGE_OUTPUT_FORMATS } from '@/features/settings/constants';
+import { MERGE_OUTPUT_FORMATS } from '@/features/settings/constants';
 
 function BaseOption() {
   const overrides = useProbeResultStore((state) => state.overrides);
@@ -100,11 +100,11 @@ function BaseOption() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {AUDIO_CODECS.map((codec) => (
-                <SelectItem key={codec} value={codec}>
-                  {codec === 'none' ? '无（保持原样）' : codec.toUpperCase()}
-                </SelectItem>
-              ))}
+              <SelectItem value="">不使用</SelectItem>
+              <SelectItem value="m4a">M4A</SelectItem>
+              <SelectItem value="mp3">MP3</SelectItem>
+              <SelectItem value="opus">OPUS</SelectItem>
+              <SelectItem value="flac">FLAC</SelectItem>
             </SelectContent>
           </Select>
         </Field>

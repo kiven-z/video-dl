@@ -1,20 +1,19 @@
+import { TFunction } from 'i18next';
 import { z } from 'zod';
 
-type Translate = (key: string) => string;
-
-function createSettingsSchema(t: Translate) {
+function createSettingsSchema(t: TFunction<'translation', undefined>) {
   return z.object({
     saveDir: z.string().min(1, t('settings.validation.saveDirRequired')),
     format: z.string().min(1, t('settings.validation.formatRequired')),
     mergeOutputFormat: z.enum(['mp4', 'mkv', 'webm']),
-    audioCodec: z.enum(['none', 'm4a', 'mp3', 'opus', 'flac']),
+    audioCodec: z.enum(['', 'm4a', 'mp3', 'opus', 'flac']),
     includeAutoSubtitles: z.boolean(),
     embedSubtitles: z.boolean(),
     embedThumbnail: z.boolean(),
     subtitleLangs: z.string(),
     rateLimitKbps: z.number().int().nonnegative(t('settings.validation.rateLimitNonnegative')),
     cookieFile: z.string(),
-    cookiesFromBrowser: z.enum(['none', 'chrome', 'firefox', 'edge']),
+    cookiesFromBrowser: z.enum(['', 'chrome', 'firefox', 'edge']),
     username: z.string(),
     password: z.string(),
     videoPassword: z.string(),
@@ -38,3 +37,4 @@ type SettingsFormValues = z.infer<ReturnType<typeof createSettingsSchema>>;
 
 export { createSettingsSchema };
 export type { SettingsFormValues };
+
