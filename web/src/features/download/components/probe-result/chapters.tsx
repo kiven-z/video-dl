@@ -1,4 +1,4 @@
-import type { ProbeChapter } from '@/features/download/types';
+import type { ProbeChapter } from '@/features/download/types/probe';
 
 import NoData from '@/components/empty/no-data';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';

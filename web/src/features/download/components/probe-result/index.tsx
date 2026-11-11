@@ -1,3 +1,5 @@
+import type { ProbeResult } from '@/features/download/types/probe';
+
 import { useState } from 'react';
 
 import Chapters from './chapters';
@@ -14,18 +16,17 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useProbeResultStore } from '@/features/download/stores/probe-result';
-import { ProbePlaylist, ProbeVideo } from '@/features/download/types';
 import { cn } from '@/lib/utils';
 
 interface PlaylistProbeViewProps {
-  result: ProbePlaylist;
+  result: ProbeResult;
 }
 
-interface VideoProbeViewProps {
-  result: ProbeVideo;
+interface ItemProbeViewProps {
+  result: ProbeResult | null;
 }
 
-function ProbeResult() {
+function ProbeResultPage() {
   const result = useProbeResultStore((state) => state.result);
 
   if (result == null) {
@@ -42,18 +43,14 @@ function ProbeResult() {
     );
   }
 
-  switch (result._type) {
-    case 'video':
-      return <VideoProbeView result={result} />;
-    case 'playlist':
-    case 'multi_video':
-      return <PlaylistProbeView result={result} />;
-    default:
-      return <NoData description="暂不支持该探测结果类型。" title="未知类型" />;
+  if ((result.entries?.length ?? 0) > 0) {
+    return <PlaylistProbeView result={result} />;
   }
+
+  return <ItemProbeView result={result} />;
 }
 
-function VideoProbeView({ result }: VideoProbeViewProps) {
+function ItemProbeView({ result }: ItemProbeViewProps) {
   if (result == null) {
     return (
       <Card className="h-220">
@@ -111,8 +108,7 @@ function PlaylistProbeView({ result }: PlaylistProbeViewProps) {
   const [previewIndex, setPreviewIndex] = useState(0);
   const previewEntry = entries[previewIndex] ?? null;
 
-  // `_type` 为 video 即详情已解析完成，flat 占位则是待解析
-  const parsedCount = entries.filter((entry) => entry != null && entry._type === 'video').length;
+  const parsedCount = entries.filter((entry) => entry._type !== 'url').length;
 
   const selectedUrls = useProbeResultStore((state) => state.selectedUrls);
   const failedEntryUrls = useProbeResultStore((state) => state.failedEntryUrls);
@@ -161,7 +157,7 @@ function PlaylistProbeView({ result }: PlaylistProbeViewProps) {
               <ul className="flex flex-col gap-1 p-3">
                 {entries.map((entry, index) => {
                   return (
-                    <li key={`${entry?.id}:${index}`}>
+                    <li key={`${entry.id ?? entry.url}:${index}`}>
                       <Button
                         aria-pressed={index === previewIndex}
                         className={cn(
@@ -173,12 +169,12 @@ function PlaylistProbeView({ result }: PlaylistProbeViewProps) {
                         onClick={() => setPreviewIndex(index)}
                       >
                         <input
-                          checked={entry?.url != null && selectedUrls.includes(entry.url)}
+                          checked={entry.url != null && selectedUrls.includes(entry.url)}
                           className="size-4 shrink-0 accent-primary"
-                          disabled={entry?.url == null}
+                          disabled={entry.url == null}
                           type="checkbox"
                           onChange={() => {
-                            if (entry?.url != null) {
+                            if (entry.url != null) {
                               togglePlaylistEntry(entry.url);
                             }
                           }}
@@ -199,11 +195,11 @@ function PlaylistProbeView({ result }: PlaylistProbeViewProps) {
 
         {/* 右侧：详情（自适应剩余空间）*/}
         <div className="min-w-0 flex-1">
-          <VideoProbeView result={{ ...result, ...previewEntry } as ProbeVideo} />
+          <ItemProbeView result={previewEntry ? { ...result, ...previewEntry, entries: undefined } : null} />
         </div>
       </div>
     </div>
   );
 }
 
-export default ProbeResult;
+export default ProbeResultPage;

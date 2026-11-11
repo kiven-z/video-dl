@@ -1,16 +1,16 @@
-import type { ProbeVideo } from '@/features/download/types';
+import type { ProbeResult } from '@/features/download/types/probe';
 
 import { t } from 'i18next';
 import { useTranslation } from 'react-i18next';
 
-import loadingImage from '@/features/download/images/loading-image.jpeg';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
+import loadingImage from '@/features/download/images/loading-image.jpeg';
 import { formatDuration, formatTimestamp, formatUploadDate } from '@/lib/date';
 import { formatCount } from '@/lib/number';
 
 interface OverviewProps {
-  result: ProbeVideo;
+  result: ProbeResult;
 }
 
 function Overview({ result }: OverviewProps) {
@@ -23,7 +23,7 @@ function Overview({ result }: OverviewProps) {
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-3 sm:flex-row">
             <img
-              alt={result.title}
+              alt={result.title ?? ''}
               className="aspect-video w-full rounded-lg object-cover sm:w-72"
               referrerPolicy="no-referrer"
               src={result.thumbnail || loadingImage}

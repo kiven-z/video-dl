@@ -28,8 +28,16 @@ function DownloadPage() {
   const download = async () => {
     let urls: string[];
 
-    if (result == null || result._type === 'video') {
-      const url = result?.webpage_url?.trim();
+    if ((result?.entries?.length ?? 0) > 0) {
+      if (selectedUrls.length === 0) {
+        toast.error('请至少勾选一个播放列表条目');
+
+        return;
+      }
+
+      urls = selectedUrls;
+    } else {
+      const url = (result?.webpage_url ?? result?.url)?.trim();
 
       if (!url) {
         toast.error('请先解析下载地址');
@@ -38,14 +46,6 @@ function DownloadPage() {
       }
 
       urls = [url];
-    } else {
-      if (selectedUrls.length === 0) {
-        toast.error('请至少勾选一个播放列表条目');
-
-        return;
-      }
-
-      urls = selectedUrls;
     }
 
     try {

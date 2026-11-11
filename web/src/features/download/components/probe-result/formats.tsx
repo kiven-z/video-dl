@@ -1,4 +1,4 @@
-import type { ProbeFormat } from '@/features/download/types';
+import type { ProbeFormat } from '@/features/download/types/probe';
 
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';

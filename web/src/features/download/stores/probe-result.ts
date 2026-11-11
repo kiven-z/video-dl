@@ -3,9 +3,8 @@ import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
 import { requestProbe } from '../api';
-import { Probe, ProbePlaylistEntryFlat } from '../types';
 import { DownloadOverrides } from '../types/download';
-import { ProbeRequest } from '../types/prod';
+import { ProbeResult } from '../types/probe';
 
 import { getSettings } from '@/features/settings/api';
 import { useSettingsStore } from '@/features/settings/stores';
@@ -17,7 +16,7 @@ const DETAIL_BATCH_INTERVAL = 200;
 
 interface ProbeResultState {
   loading: boolean;
-  result: Probe | null;
+  result: ProbeResult | null;
   /** 当前下载的覆盖配置，空表示完全沿用全局配置。 */
   overrides: DownloadOverrides;
   /** 播放列表中已勾选条目的下载 URL */
@@ -84,11 +83,9 @@ const useProbeResultStore = create<ProbeResultState>()(
 
     selectAllPlaylistEntries: () => {
       set((state) => {
-        if (!state.result || state.result._type === 'video') {
-          return;
-        }
-
-        const urls = state.result.entries.map((entry) => entry?.url).filter((url): url is string => url != null);
+        const urls = (state.result?.entries ?? [])
+          .map((entry) => entry?.url)
+          .filter((url): url is string => url != null);
 
         state.selectedUrls = [...new Set(urls)];
       });
@@ -102,12 +99,8 @@ const useProbeResultStore = create<ProbeResultState>()(
 
     invertPlaylistSelection: () => {
       set((state) => {
-        if (!state.result || state.result._type === 'video') {
-          return;
-        }
-
         const selected = new Set(state.selectedUrls);
-        const urls = state.result.entries
+        const urls = (state.result?.entries ?? [])
           .map((entry) => entry?.url)
           .filter((url): url is string => url != null && !selected.has(url));
 
@@ -123,26 +116,23 @@ const useProbeResultStore = create<ProbeResultState>()(
         state.failedEntryUrls = [];
       });
 
-      const request: ProbeRequest = {
-        url,
-        extractFlat: 'in_playlist',
-        username: overrides?.username,
-        password: overrides?.password,
-        cookieFile: overrides?.cookieFile,
-        cookiesFromBrowser: overrides?.cookiesFromBrowser,
-        videoPassword: overrides?.videoPassword,
-      };
-
       try {
-        const result = await requestProbe(request);
+        const result = await requestProbe({
+          url,
+          extractFlat: 'in_playlist',
+          username: overrides.username,
+          password: overrides.password,
+          cookieFile: overrides.cookieFile,
+          cookiesFromBrowser: overrides.cookiesFromBrowser,
+          videoPassword: overrides.videoPassword,
+        });
 
         set((state) => {
           state.result = result;
           state.selectedUrls = [];
         });
 
-        // 如果是播放列表，自动触发详情加载
-        if (result._type !== 'video' && result.entries.length > 0) {
+        if ((result.entries?.length ?? 0) > 0) {
           void get().loadEntriesDetails();
         }
       } finally {
@@ -155,52 +145,51 @@ const useProbeResultStore = create<ProbeResultState>()(
     loadEntriesDetails: async () => {
       const { result, overrides, failedEntryUrls } = get();
 
-      if (!result || result._type === 'video') {
+      if ((result?.entries?.length ?? 0) === 0) {
         return;
       }
 
-      // 只挑出仍是 flat 占位（详情未解析）且未失败的条目，并把真实下标带在一起
-      const pending: { entry: ProbePlaylistEntryFlat; index: number }[] = [];
+      const pending: { url: string; index: number }[] = [];
 
-      result.entries.forEach((entry, index) => {
-        if (entry?._type === 'url' && !failedEntryUrls.includes(entry.url)) {
-          pending.push({ entry, index });
+      result?.entries?.forEach((entry, index) => {
+        if (entry?._type === 'url' && entry.url != null && !failedEntryUrls.includes(entry.url)) {
+          pending.push({ url: entry.url, index });
         }
       });
 
       for (const batch of chunk(pending, DETAIL_BATCH_SIZE)) {
         const outcomes = await Promise.allSettled(
-          batch.map(({ entry }) =>
+          batch.map(({ url }) =>
             requestProbe({
-              url: entry.url,
+              url,
               extractFlat: 'in_playlist',
-              username: overrides?.username,
-              password: overrides?.password,
-              cookieFile: overrides?.cookieFile,
-              cookiesFromBrowser: overrides?.cookiesFromBrowser,
-              videoPassword: overrides?.videoPassword,
+              username: overrides.username,
+              password: overrides.password,
+              cookieFile: overrides.cookieFile,
+              cookiesFromBrowser: overrides.cookiesFromBrowser,
+              videoPassword: overrides.videoPassword,
             })
           )
         );
 
         set((state) => {
-          const current = state.result;
+          const entries = state.result?.entries;
 
-          if (!current || current._type === 'video') {
+          if (!entries?.length) {
             return;
           }
 
           outcomes.forEach((outcome, offset) => {
-            const { entry, index } = batch[offset];
+            const { url, index } = batch[offset];
 
-            if (outcome.status === 'rejected' || outcome.value._type !== 'video') {
-              state.failedEntryUrls.push(entry.url);
+            if (outcome.status === 'rejected' || outcome.value._type === 'url') {
+              state.failedEntryUrls.push(url);
 
               return;
             }
 
             // 保留 flat 的页面 url，避免被视频直链 url 覆盖
-            current.entries[index] = { ...outcome.value, url: entry.url };
+            entries[index] = { ...outcome.value, url };
           });
         });
 

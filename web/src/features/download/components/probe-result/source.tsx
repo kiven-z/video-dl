@@ -1,4 +1,4 @@
-import type { ProbeVideo } from '@/features/download/types';
+import type { ProbeResult } from '@/features/download/types/probe';
 
 import { useTranslation } from 'react-i18next';
 
@@ -6,7 +6,7 @@ import ExternalLink from '@/components/link/external-link';
 import { formatTimestamp } from '@/lib/date';
 
 interface SourceProps {
-  result: ProbeVideo;
+  result: ProbeResult;
 }
 
 function Source({ result }: SourceProps) {
@@ -59,16 +59,16 @@ function Source({ result }: SourceProps) {
       </div>
       <div className={cellClass}>
         <dt className={labelClass}>网页URL</dt>
-        <dd title={result.webpage_url}>
-          <ExternalLink className="block truncate" href={result.webpage_url}>
+        <dd title={result.webpage_url ?? undefined}>
+          <ExternalLink className="block truncate" href={result.webpage_url || ''}>
             {result.webpage_url}
           </ExternalLink>
         </dd>
       </div>
       <div className={cellClass}>
         <dt className={labelClass}>原始URL</dt>
-        <dd title={result.original_url}>
-          <ExternalLink className="block truncate" href={result.original_url}>
+        <dd title={result.original_url ?? undefined}>
+          <ExternalLink className="block truncate" href={result.original_url || ''}>
             {result.original_url}
           </ExternalLink>
         </dd>
