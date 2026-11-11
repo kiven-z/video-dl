@@ -4,8 +4,8 @@ from fastapi import APIRouter, HTTPException
 from yt_dlp import YoutubeDL
 from yt_dlp.utils import DownloadError
 
-from video_dl_server.download.models import DownloadRequest, ProbeRequest
-from video_dl_server.response import ApiResponse
+from video_dl_server.domain.api.response import ApiResponse
+from video_dl_server.feature.download.models import DownloadRequest, ProbeRequest
 
 
 def _drop_empty(value: Any) -> Any:

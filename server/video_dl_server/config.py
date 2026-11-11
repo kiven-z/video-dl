@@ -1,35 +1,17 @@
-import os
 from dataclasses import dataclass
 from pathlib import Path
 
-SERVER_ROOT = Path(__file__).resolve().parent.parent
+SERVER_ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = SERVER_ROOT / "data"
 
 
 @dataclass(frozen=True)
 class Config:
-    data_dir: Path
-    download_dir: Path
-    settings_path: Path
-    host: str
-    port: int
+    """进程启动配置。值固定在本文件，启动时构造一次，运行期不可变。"""
 
-
-def load_config() -> Config:
-    data_dir = (
-        Path(os.environ.get("VIDEO_DL_DATA_DIR", SERVER_ROOT / "data"))
-        .expanduser()
-        .resolve()
-    )
-    download_dir = (
-        Path(os.environ.get("VIDEO_DL_DOWNLOAD_DIR", data_dir / "downloads"))
-        .expanduser()
-        .resolve()
-    )
-    port_env = os.environ.get("VIDEO_DL_PORT")
-    return Config(
-        data_dir=data_dir,
-        download_dir=download_dir,
-        settings_path=data_dir / "settings.json",
-        host=os.environ.get("VIDEO_DL_HOST", "127.0.0.1"),
-        port=int(port_env) if port_env is not None else 8787,
-    )
+    host: str = "127.0.0.1"
+    port: int = 8787
+    data_dir: Path = DATA_DIR
+    download_dir: Path = DATA_DIR / "downloads"
+    settings_path: Path = DATA_DIR / "settings.json"
+    web_dist: Path = SERVER_ROOT.parent / "web" / "dist"

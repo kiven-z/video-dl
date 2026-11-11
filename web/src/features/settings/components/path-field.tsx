@@ -5,7 +5,7 @@ import { toast } from 'sonner';
 import { pickDirectory, pickFile } from '../api';
 
 import { Button } from '@/components/ui/button';
-import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
+import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 
 interface PathFieldProps {
@@ -14,10 +14,11 @@ interface PathFieldProps {
   value: string;
   kind: 'directory' | 'file';
   description?: string;
+  errors?: Array<{ message?: string } | undefined>;
   onChange: (value: string) => void;
 }
 
-function PathField({ id, label, value, kind, description, onChange }: PathFieldProps) {
+function PathField({ id, label, value, kind, description, errors, onChange }: PathFieldProps) {
   const { t } = useTranslation();
   const [picking, setPicking] = useState(false);
 
@@ -53,7 +54,7 @@ function PathField({ id, label, value, kind, description, onChange }: PathFieldP
   };
 
   return (
-    <Field>
+    <Field data-invalid={errors?.some((error) => error?.message) || undefined}>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <div className="flex gap-2">
         <Input id={id} value={value} onChange={(event) => onChange(event.target.value)} />
@@ -62,6 +63,7 @@ function PathField({ id, label, value, kind, description, onChange }: PathFieldP
         </Button>
       </div>
       {description ? <FieldDescription>{description}</FieldDescription> : null}
+      <FieldError errors={errors} />
     </Field>
   );
 }

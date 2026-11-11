@@ -54,3 +54,11 @@ settings:
     username: 用户名
     password: 密码
     videoPassword: 视频密码
+  validation:
+    saveDirRequired: 保存目录不能为空
+    formatRequired: 格式选择器不能为空
+    outputTemplateRequired: 文件名模板不能为空
+    outputTemplateExt: 文件名模板必须包含 %(ext)s
+    rateLimitNonnegative: 限速不能为负数
+    concurrentTasksMin: 并发任务数至少为 1
+    concurrentFragmentsMin: 并发分片数至少为 1

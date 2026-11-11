@@ -1,4 +1,10 @@
-interface DownloadOptions {
+interface FfmpegDetection {
+  path: string;
+  version: string;
+}
+
+interface Settings {
+  // ---------- 单次下载可覆盖字段 ----------
   saveDir: string;
   format: string;
   mergeOutputFormat: 'mp4' | 'mkv' | 'webm';
@@ -6,7 +12,6 @@ interface DownloadOptions {
   includeAutoSubtitles: boolean;
   embedSubtitles: boolean;
   embedThumbnail: boolean;
-  playlistItems: string;
   subtitleLangs: string;
   rateLimitKbps: number;
   cookieFile: string;
@@ -14,9 +19,8 @@ interface DownloadOptions {
   username: string;
   password: string;
   videoPassword: string;
-}
 
-interface Settings extends DownloadOptions {
+  // ---------- 全部站点共用字段 ----------
   tempDir: string;
   outputTemplate: string;
   archiveFile: string;
@@ -26,4 +30,4 @@ interface Settings extends DownloadOptions {
   proxy: string;
 }
 
-export type { DownloadOptions, Settings };
+export type { FfmpegDetection, Settings };

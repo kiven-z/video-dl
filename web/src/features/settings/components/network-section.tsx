@@ -1,9 +1,10 @@
-import type { Settings } from '../types';
+import type { UseFormReturn } from 'react-hook-form';
+import type { SettingsFormValues } from '../validation';
 
+import { Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
 import { COOKIES_FROM_BROWSER_OPTIONS } from '../constants';
-import { useSettingsStore } from '../stores';
 
 import PathField from './path-field';
 
@@ -12,14 +13,12 @@ import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
-function NetworkSection() {
-  const { t } = useTranslation();
-  const draft = useSettingsStore((state) => state.draft);
-  const patch = useSettingsStore((state) => state.patch);
+interface NetworkSectionProps {
+  form: UseFormReturn<SettingsFormValues>;
+}
 
-  if (!draft) {
-    return null;
-  }
+function NetworkSection({ form }: NetworkSectionProps) {
+  const { t } = useTranslation();
 
   return (
     <Card>
@@ -30,76 +29,88 @@ function NetworkSection() {
 
       <CardContent>
         <FieldGroup className="grid grid-cols-1 lg:grid-cols-2">
-          <Field>
-            <FieldLabel htmlFor="proxy">{t('settings.network.proxy')}</FieldLabel>
-            <Input
-              id="proxy"
-              placeholder={t('settings.network.proxyPlaceholder')}
-              value={draft.proxy}
-              onChange={(event) => patch({ proxy: event.target.value })}
-            />
-          </Field>
-
-          <PathField
-            description={t('settings.network.cookieHint')}
-            id="cookie-file"
-            kind="file"
-            label={t('settings.network.cookieFile')}
-            value={draft.cookieFile}
-            onChange={(cookieFile) => patch({ cookieFile })}
+          <Controller
+            control={form.control}
+            name="proxy"
+            render={({ field }) => (
+              <Field>
+                <FieldLabel htmlFor="proxy">{t('settings.network.proxy')}</FieldLabel>
+                <Input id="proxy" placeholder={t('settings.network.proxyPlaceholder')} {...field} />
+              </Field>
+            )}
           />
 
-          <Field>
-            <FieldLabel htmlFor="cookies-from-browser">{t('settings.network.cookiesFromBrowser')}</FieldLabel>
-            <Select
-              value={draft.cookiesFromBrowser}
-              onValueChange={(cookiesFromBrowser) =>
-                patch({ cookiesFromBrowser: cookiesFromBrowser as Settings['cookiesFromBrowser'] })
-              }
-            >
-              <SelectTrigger className="w-full" id="cookies-from-browser">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {COOKIES_FROM_BROWSER_OPTIONS.map((option) => (
-                  <SelectItem key={option.value} value={option.value}>
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </Field>
+          <Controller
+            control={form.control}
+            name="cookieFile"
+            render={({ field }) => (
+              <PathField
+                description={t('settings.network.cookieHint')}
+                id="cookie-file"
+                kind="file"
+                label={t('settings.network.cookieFile')}
+                value={field.value}
+                onChange={field.onChange}
+              />
+            )}
+          />
+
+          <Controller
+            control={form.control}
+            name="cookiesFromBrowser"
+            render={({ field }) => (
+              <Field>
+                <FieldLabel htmlFor="cookies-from-browser">{t('settings.network.cookiesFromBrowser')}</FieldLabel>
+                <Select value={field.value} onValueChange={field.onChange}>
+                  <SelectTrigger className="w-full" id="cookies-from-browser">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {COOKIES_FROM_BROWSER_OPTIONS.map((option) => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+            )}
+          />
 
           <FieldDescription className="lg:col-span-2">{t('settings.network.authHint')}</FieldDescription>
-          <Field>
-            <FieldLabel htmlFor="username">{t('settings.network.username')}</FieldLabel>
-            <Input
-              autoComplete="off"
-              id="username"
-              value={draft.username}
-              onChange={(event) => patch({ username: event.target.value })}
-            />
-          </Field>
-          <Field>
-            <FieldLabel htmlFor="password">{t('settings.network.password')}</FieldLabel>
-            <Input
-              autoComplete="new-password"
-              id="password"
-              type="password"
-              value={draft.password}
-              onChange={(event) => patch({ password: event.target.value })}
-            />
-          </Field>
-          <Field>
-            <FieldLabel htmlFor="video-password">{t('settings.network.videoPassword')}</FieldLabel>
-            <Input
-              autoComplete="new-password"
-              id="video-password"
-              type="password"
-              value={draft.videoPassword}
-              onChange={(event) => patch({ videoPassword: event.target.value })}
-            />
-          </Field>
+
+          <Controller
+            control={form.control}
+            name="username"
+            render={({ field }) => (
+              <Field>
+                <FieldLabel htmlFor="username">{t('settings.network.username')}</FieldLabel>
+                <Input autoComplete="off" id="username" {...field} />
+              </Field>
+            )}
+          />
+
+          <Controller
+            control={form.control}
+            name="password"
+            render={({ field }) => (
+              <Field>
+                <FieldLabel htmlFor="password">{t('settings.network.password')}</FieldLabel>
+                <Input autoComplete="new-password" id="password" type="password" {...field} />
+              </Field>
+            )}
+          />
+
+          <Controller
+            control={form.control}
+            name="videoPassword"
+            render={({ field }) => (
+              <Field>
+                <FieldLabel htmlFor="video-password">{t('settings.network.videoPassword')}</FieldLabel>
+                <Input autoComplete="new-password" id="video-password" type="password" {...field} />
+              </Field>
+            )}
+          />
         </FieldGroup>
       </CardContent>
     </Card>

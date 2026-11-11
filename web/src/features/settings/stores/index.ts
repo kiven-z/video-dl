@@ -9,9 +9,8 @@ interface SettingsState {
   draft: Settings | null;
   saving: boolean;
   load: () => Promise<void>;
-  save: () => Promise<void>;
+  save: (data: Settings) => Promise<void>;
   restoreDefaults: () => Promise<void>;
-  patch: (patch: Partial<Settings>) => void;
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -23,17 +22,15 @@ export const useSettingsStore = create<SettingsState>()(
       set({ draft: await getSettings() });
     },
 
-    save: async () => {
-      const draft = get().draft;
-
-      if (!draft || get().saving) {
+    save: async (data) => {
+      if (get().saving) {
         return;
       }
 
       set({ saving: true });
 
       try {
-        set({ draft: await saveSettings(draft) });
+        set({ draft: await saveSettings(data) });
       } finally {
         set({ saving: false });
       }
@@ -41,16 +38,6 @@ export const useSettingsStore = create<SettingsState>()(
 
     restoreDefaults: async () => {
       set({ draft: await getDefaultSettings() });
-    },
-
-    patch: (values) => {
-      set((state) => {
-        if (!state.draft) {
-          return;
-        }
-
-        Object.assign(state.draft, values);
-      });
     },
   }))
 );

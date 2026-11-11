@@ -1,6 +1,6 @@
 from typing import Any, Literal
 
-from video_dl_server.response import ApiModel
+from video_dl_server.domain.api.response import ApiModel
 
 
 class ProbeRequest(ApiModel):

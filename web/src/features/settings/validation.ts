@@ -1,0 +1,40 @@
+import { z } from 'zod';
+
+type Translate = (key: string) => string;
+
+function createSettingsSchema(t: Translate) {
+  return z.object({
+    saveDir: z.string().min(1, t('settings.validation.saveDirRequired')),
+    format: z.string().min(1, t('settings.validation.formatRequired')),
+    mergeOutputFormat: z.enum(['mp4', 'mkv', 'webm']),
+    audioCodec: z.enum(['none', 'm4a', 'mp3', 'opus', 'flac']),
+    includeAutoSubtitles: z.boolean(),
+    embedSubtitles: z.boolean(),
+    embedThumbnail: z.boolean(),
+    subtitleLangs: z.string(),
+    rateLimitKbps: z.number().int().nonnegative(t('settings.validation.rateLimitNonnegative')),
+    cookieFile: z.string(),
+    cookiesFromBrowser: z.enum(['none', 'chrome', 'firefox', 'edge']),
+    username: z.string(),
+    password: z.string(),
+    videoPassword: z.string(),
+
+    tempDir: z.string(),
+    outputTemplate: z
+      .string()
+      .min(1, t('settings.validation.outputTemplateRequired'))
+      .refine((value) => value.includes('%(ext)s'), {
+        message: t('settings.validation.outputTemplateExt'),
+      }),
+    archiveFile: z.string(),
+    concurrentTasks: z.number().int().min(1, t('settings.validation.concurrentTasksMin')),
+    concurrentFragments: z.number().int().min(1, t('settings.validation.concurrentFragmentsMin')),
+    ffmpegPath: z.string(),
+    proxy: z.string(),
+  });
+}
+
+type SettingsFormValues = z.infer<ReturnType<typeof createSettingsSchema>>;
+
+export { createSettingsSchema };
+export type { SettingsFormValues };

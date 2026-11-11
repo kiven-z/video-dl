@@ -11,6 +11,7 @@ class ApiModel(BaseModel):
 
 
 class ApiResponse(ApiModel, Generic[T]):
-    code: int = 0
+    code: str = ""
     message: str = ""
     data: T
+    success: bool = True

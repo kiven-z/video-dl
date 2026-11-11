@@ -1,7 +1,7 @@
 import yt_dlp
 from fastapi import APIRouter
 
-from video_dl_server.response import ApiResponse
+from video_dl_server.domain.api.response import ApiResponse
 
 
 def create_extractors_router() -> APIRouter:

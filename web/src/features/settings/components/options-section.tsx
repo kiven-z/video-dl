@@ -1,35 +1,35 @@
-import type { Settings } from '../types';
+import type { UseFormReturn } from 'react-hook-form';
+import type { SettingsFormValues } from '../validation';
 
 import { useEffect, useState } from 'react';
+import { Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
 import { AUDIO_CODECS, FORMAT_PRESETS, MERGE_OUTPUT_FORMATS } from '../constants';
-import { useSettingsStore } from '../stores';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 
 type FormatChoice = (typeof FORMAT_PRESETS)[number]['id'] | 'custom';
 
-function OptionsSection() {
+interface OptionsSectionProps {
+  form: UseFormReturn<SettingsFormValues>;
+}
+
+function OptionsSection({ form }: OptionsSectionProps) {
   const { t } = useTranslation();
-  const draft = useSettingsStore((state) => state.draft);
-  const patch = useSettingsStore((state) => state.patch);
   const [forcedCustom, setForcedCustom] = useState(false);
-  const format = draft?.format;
+  const format = form.watch('format');
+  const subtitleLangs = form.watch('subtitleLangs');
 
   useEffect(() => {
     setForcedCustom(false);
   }, [format]);
 
-  if (!draft) {
-    return null;
-  }
-
-  const matched = FORMAT_PRESETS.find((item) => item.format === draft.format);
+  const matched = FORMAT_PRESETS.find((item) => item.format === format);
   const presetValue: FormatChoice = forcedCustom || !matched ? 'custom' : matched.id;
 
   const handlePresetChange = (value: string) => {
@@ -46,7 +46,7 @@ function OptionsSection() {
     }
 
     setForcedCustom(false);
-    patch({ format: preset.format });
+    form.setValue('format', preset.format, { shouldDirty: true, shouldValidate: true });
   };
 
   return (
@@ -75,95 +75,121 @@ function OptionsSection() {
           </Field>
 
           {presetValue === 'custom' ? (
-            <Field>
-              <FieldLabel htmlFor="format">{t('settings.options.format')}</FieldLabel>
-              <Input id="format" value={draft.format} onChange={(event) => patch({ format: event.target.value })} />
-            </Field>
+            <Controller
+              control={form.control}
+              name="format"
+              render={({ field, fieldState }) => (
+                <Field data-invalid={fieldState.invalid || undefined}>
+                  <FieldLabel htmlFor="format">{t('settings.options.format')}</FieldLabel>
+                  <Input id="format" {...field} />
+                  <FieldError errors={fieldState.error ? [fieldState.error] : []} />
+                </Field>
+              )}
+            />
           ) : null}
 
-          <Field>
-            <FieldLabel htmlFor="merge-output-format">{t('settings.options.mergeOutputFormat')}</FieldLabel>
-            <Select
-              value={draft.mergeOutputFormat}
-              onValueChange={(mergeOutputFormat) =>
-                patch({ mergeOutputFormat: mergeOutputFormat as Settings['mergeOutputFormat'] })
-              }
-            >
-              <SelectTrigger className="w-full" id="merge-output-format">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {MERGE_OUTPUT_FORMATS.map((option) => (
-                  <SelectItem key={option.value} value={option.value}>
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </Field>
+          <Controller
+            control={form.control}
+            name="mergeOutputFormat"
+            render={({ field }) => (
+              <Field>
+                <FieldLabel htmlFor="merge-output-format">{t('settings.options.mergeOutputFormat')}</FieldLabel>
+                <Select value={field.value} onValueChange={field.onChange}>
+                  <SelectTrigger className="w-full" id="merge-output-format">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {MERGE_OUTPUT_FORMATS.map((option) => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+            )}
+          />
 
-          <Field>
-            <FieldLabel htmlFor="audio-codec">{t('settings.options.audioCodec')}</FieldLabel>
-            <Select
-              value={draft.audioCodec}
-              onValueChange={(audioCodec) => patch({ audioCodec: audioCodec as Settings['audioCodec'] })}
-            >
-              <SelectTrigger className="w-full" id="audio-codec">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {AUDIO_CODECS.map((codec) => (
-                  <SelectItem key={codec} value={codec}>
-                    {codec}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <FieldDescription>{t('settings.options.audioHint')}</FieldDescription>
-          </Field>
+          <Controller
+            control={form.control}
+            name="audioCodec"
+            render={({ field }) => (
+              <Field>
+                <FieldLabel htmlFor="audio-codec">{t('settings.options.audioCodec')}</FieldLabel>
+                <Select value={field.value} onValueChange={field.onChange}>
+                  <SelectTrigger className="w-full" id="audio-codec">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {AUDIO_CODECS.map((codec) => (
+                      <SelectItem key={codec} value={codec}>
+                        {codec}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <FieldDescription>{t('settings.options.audioHint')}</FieldDescription>
+              </Field>
+            )}
+          />
 
-          <Field>
-            <FieldLabel htmlFor="subtitle-langs">{t('settings.options.subtitleLangs')}</FieldLabel>
-            <Input
-              id="subtitle-langs"
-              placeholder={t('settings.options.subtitlePlaceholder')}
-              value={draft.subtitleLangs}
-              onChange={(event) => patch({ subtitleLangs: event.target.value })}
-            />
-            <FieldDescription>{t('settings.options.subtitleHint')}</FieldDescription>
-          </Field>
+          <Controller
+            control={form.control}
+            name="subtitleLangs"
+            render={({ field }) => (
+              <Field>
+                <FieldLabel htmlFor="subtitle-langs">{t('settings.options.subtitleLangs')}</FieldLabel>
+                <Input id="subtitle-langs" placeholder={t('settings.options.subtitlePlaceholder')} {...field} />
+                <FieldDescription>{t('settings.options.subtitleHint')}</FieldDescription>
+              </Field>
+            )}
+          />
         </FieldGroup>
 
         <FieldGroup className="mt-2 grid grid-cols-1">
-          <Field orientation="horizontal">
-            <Switch
-              checked={draft.includeAutoSubtitles}
-              disabled={!draft.subtitleLangs}
-              id="include-auto-subtitles"
-              onCheckedChange={(includeAutoSubtitles) => patch({ includeAutoSubtitles })}
-            />
-            <FieldLabel htmlFor="include-auto-subtitles">{t('settings.options.includeAutoSubtitles')}</FieldLabel>
-            <FieldDescription>{t('settings.options.includeAutoSubtitlesHint')}</FieldDescription>
-          </Field>
+          <Controller
+            control={form.control}
+            name="includeAutoSubtitles"
+            render={({ field }) => (
+              <Field orientation="horizontal">
+                <Switch
+                  checked={field.value}
+                  disabled={!subtitleLangs}
+                  id="include-auto-subtitles"
+                  onCheckedChange={field.onChange}
+                />
+                <FieldLabel htmlFor="include-auto-subtitles">{t('settings.options.includeAutoSubtitles')}</FieldLabel>
+                <FieldDescription>{t('settings.options.includeAutoSubtitlesHint')}</FieldDescription>
+              </Field>
+            )}
+          />
 
-          <Field orientation="horizontal">
-            <Switch
-              checked={draft.embedSubtitles}
-              disabled={!draft.subtitleLangs}
-              id="embed-subtitles"
-              onCheckedChange={(embedSubtitles) => patch({ embedSubtitles })}
-            />
-            <FieldLabel htmlFor="embed-subtitles">{t('settings.options.embedSubtitles')}</FieldLabel>
-          </Field>
+          <Controller
+            control={form.control}
+            name="embedSubtitles"
+            render={({ field }) => (
+              <Field orientation="horizontal">
+                <Switch
+                  checked={field.value}
+                  disabled={!subtitleLangs}
+                  id="embed-subtitles"
+                  onCheckedChange={field.onChange}
+                />
+                <FieldLabel htmlFor="embed-subtitles">{t('settings.options.embedSubtitles')}</FieldLabel>
+              </Field>
+            )}
+          />
 
-          <Field orientation="horizontal">
-            <Switch
-              checked={draft.embedThumbnail}
-              id="embed-thumbnail"
-              onCheckedChange={(embedThumbnail) => patch({ embedThumbnail })}
-            />
-            <FieldLabel htmlFor="embed-thumbnail">{t('settings.options.embedThumbnail')}</FieldLabel>
-          </Field>
+          <Controller
+            control={form.control}
+            name="embedThumbnail"
+            render={({ field }) => (
+              <Field orientation="horizontal">
+                <Switch checked={field.value} id="embed-thumbnail" onCheckedChange={field.onChange} />
+                <FieldLabel htmlFor="embed-thumbnail">{t('settings.options.embedThumbnail')}</FieldLabel>
+              </Field>
+            )}
+          />
         </FieldGroup>
       </CardContent>
     </Card>

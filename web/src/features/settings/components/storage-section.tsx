@@ -1,21 +1,21 @@
-import { useTranslation } from 'react-i18next';
+import type { UseFormReturn } from 'react-hook-form';
+import type { SettingsFormValues } from '../validation';
 
-import { useSettingsStore } from '../stores';
+import { Controller } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 
 import PathField from './path-field';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 
-function StorageSection() {
-  const { t } = useTranslation();
-  const draft = useSettingsStore((state) => state.draft);
-  const patch = useSettingsStore((state) => state.patch);
+interface StorageSectionProps {
+  form: UseFormReturn<SettingsFormValues>;
+}
 
-  if (!draft) {
-    return null;
-  }
+function StorageSection({ form }: StorageSectionProps) {
+  const { t } = useTranslation();
 
   return (
     <Card>
@@ -26,36 +26,61 @@ function StorageSection() {
 
       <CardContent className="flex flex-col gap-4">
         <FieldGroup className="grid grid-cols-1 lg:grid-cols-2">
-          <PathField
-            id="save-dir"
-            kind="directory"
-            label={t('settings.storage.saveDir')}
-            value={draft.saveDir}
-            onChange={(saveDir) => patch({ saveDir })}
+          <Controller
+            control={form.control}
+            name="saveDir"
+            render={({ field, fieldState }) => (
+              <PathField
+                errors={fieldState.error ? [fieldState.error] : []}
+                id="save-dir"
+                kind="directory"
+                label={t('settings.storage.saveDir')}
+                value={field.value}
+                onChange={field.onChange}
+              />
+            )}
           />
-          <PathField
-            id="temp-dir"
-            kind="directory"
-            label={t('settings.storage.tempDir')}
-            value={draft.tempDir}
-            onChange={(tempDir) => patch({ tempDir })}
+
+          <Controller
+            control={form.control}
+            name="tempDir"
+            render={({ field }) => (
+              <PathField
+                id="temp-dir"
+                kind="directory"
+                label={t('settings.storage.tempDir')}
+                value={field.value}
+                onChange={field.onChange}
+              />
+            )}
           />
-          <Field>
-            <FieldLabel htmlFor="output-template">{t('settings.storage.outputTemplate')}</FieldLabel>
-            <Input
-              id="output-template"
-              value={draft.outputTemplate}
-              onChange={(event) => patch({ outputTemplate: event.target.value })}
-            />
-            <FieldDescription>{t('settings.storage.outputTemplateHint')}</FieldDescription>
-          </Field>
-          <PathField
-            description={t('settings.storage.archiveHint')}
-            id="archive-file"
-            kind="file"
-            label={t('settings.storage.archiveFile')}
-            value={draft.archiveFile}
-            onChange={(archiveFile) => patch({ archiveFile })}
+
+          <Controller
+            control={form.control}
+            name="outputTemplate"
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid || undefined}>
+                <FieldLabel htmlFor="output-template">{t('settings.storage.outputTemplate')}</FieldLabel>
+                <Input id="output-template" {...field} />
+                <FieldDescription>{t('settings.storage.outputTemplateHint')}</FieldDescription>
+                <FieldError errors={fieldState.error ? [fieldState.error] : []} />
+              </Field>
+            )}
+          />
+
+          <Controller
+            control={form.control}
+            name="archiveFile"
+            render={({ field }) => (
+              <PathField
+                description={t('settings.storage.archiveHint')}
+                id="archive-file"
+                kind="file"
+                label={t('settings.storage.archiveFile')}
+                value={field.value}
+                onChange={field.onChange}
+              />
+            )}
           />
         </FieldGroup>
       </CardContent>

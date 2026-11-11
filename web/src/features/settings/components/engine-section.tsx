@@ -1,36 +1,32 @@
+import type { UseFormReturn } from 'react-hook-form';
+import type { SettingsFormValues } from '../validation';
+
 import { useEffect, useState } from 'react';
+import { Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
 import { detectFfmpeg } from '../api';
-import { useSettingsStore } from '../stores';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 
-function EngineSection() {
+interface EngineSectionProps {
+  form: UseFormReturn<SettingsFormValues>;
+}
+
+function EngineSection({ form }: EngineSectionProps) {
   const { t } = useTranslation();
-
-  const draft = useSettingsStore((state) => state.draft);
-  const patch = useSettingsStore((state) => state.patch);
-
   const [ffmpegVersion, setFfmpegVersion] = useState('');
-
-  useEffect(() => {
-    void handleDetectFfmpeg();
-  }, []);
-
-  if (!draft) {
-    return null;
-  }
+  const ffmpegPath = form.watch('ffmpegPath');
 
   const handleDetectFfmpeg = async () => {
     try {
-      const found = await detectFfmpeg(draft.ffmpegPath);
+      const found = await detectFfmpeg(form.getValues('ffmpegPath'));
 
-      patch({ ffmpegPath: found.path });
+      form.setValue('ffmpegPath', found.path, { shouldDirty: true, shouldValidate: true });
       setFfmpegVersion(found.version);
       toast.success(t('settings.engine.ffmpegFound', { version: found.version }));
     } catch (error) {
@@ -38,6 +34,10 @@ function EngineSection() {
       toast.error(error instanceof Error ? error.message : t('settings.engine.ffmpegMissing'));
     }
   };
+
+  useEffect(() => {
+    void handleDetectFfmpeg();
+  }, []);
 
   return (
     <Card>
@@ -48,46 +48,67 @@ function EngineSection() {
 
       <CardContent>
         <FieldGroup className="grid grid-cols-1 lg:grid-cols-2">
-          <Field>
-            <FieldLabel htmlFor="concurrent-tasks">{t('settings.engine.concurrentTasks')}</FieldLabel>
-            <Input
-              id="concurrent-tasks"
-              min={1}
-              type="number"
-              value={draft.concurrentTasks}
-              onChange={(event) => patch({ concurrentTasks: Number(event.target.value) })}
-            />
-          </Field>
+          <Controller
+            control={form.control}
+            name="concurrentTasks"
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid || undefined}>
+                <FieldLabel htmlFor="concurrent-tasks">{t('settings.engine.concurrentTasks')}</FieldLabel>
+                <Input
+                  id="concurrent-tasks"
+                  min={1}
+                  type="number"
+                  value={field.value}
+                  onChange={(event) => field.onChange(Number(event.target.value))}
+                />
+                <FieldError errors={fieldState.error ? [fieldState.error] : []} />
+              </Field>
+            )}
+          />
 
-          <Field>
-            <FieldLabel htmlFor="concurrent-fragments">{t('settings.engine.concurrentFragments')}</FieldLabel>
-            <Input
-              id="concurrent-fragments"
-              min={1}
-              type="number"
-              value={draft.concurrentFragments}
-              onChange={(event) => patch({ concurrentFragments: Number(event.target.value) })}
-            />
-            <FieldDescription>{t('settings.engine.concurrentFragmentsHint')}</FieldDescription>
-          </Field>
+          <Controller
+            control={form.control}
+            name="concurrentFragments"
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid || undefined}>
+                <FieldLabel htmlFor="concurrent-fragments">{t('settings.engine.concurrentFragments')}</FieldLabel>
+                <Input
+                  id="concurrent-fragments"
+                  min={1}
+                  type="number"
+                  value={field.value}
+                  onChange={(event) => field.onChange(Number(event.target.value))}
+                />
+                <FieldDescription>{t('settings.engine.concurrentFragmentsHint')}</FieldDescription>
+                <FieldError errors={fieldState.error ? [fieldState.error] : []} />
+              </Field>
+            )}
+          />
 
-          <Field>
-            <FieldLabel htmlFor="rate-limit">{t('settings.engine.rateLimit')}</FieldLabel>
-            <Input
-              id="rate-limit"
-              min={0}
-              type="number"
-              value={draft.rateLimitKbps}
-              onChange={(event) => patch({ rateLimitKbps: Number(event.target.value) })}
-            />
-            <FieldDescription>{t('settings.engine.rateLimitHint')}</FieldDescription>
-          </Field>
+          <Controller
+            control={form.control}
+            name="rateLimitKbps"
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid || undefined}>
+                <FieldLabel htmlFor="rate-limit">{t('settings.engine.rateLimit')}</FieldLabel>
+                <Input
+                  id="rate-limit"
+                  min={0}
+                  type="number"
+                  value={field.value}
+                  onChange={(event) => field.onChange(Number(event.target.value))}
+                />
+                <FieldDescription>{t('settings.engine.rateLimitHint')}</FieldDescription>
+                <FieldError errors={fieldState.error ? [fieldState.error] : []} />
+              </Field>
+            )}
+          />
 
           <Field>
             <FieldLabel htmlFor="ffmpeg-path">{t('settings.engine.ffmpegPath')}</FieldLabel>
             <div className="flex gap-2">
-              <Input disabled id="ffmpeg-path" value={draft.ffmpegPath} />
-              <Button type="button" variant="outline" onClick={handleDetectFfmpeg}>
+              <Input disabled id="ffmpeg-path" value={ffmpegPath} />
+              <Button type="button" variant="outline" onClick={() => void handleDetectFfmpeg()}>
                 {t('settings.engine.ffmpegDetect')}
               </Button>
             </div>

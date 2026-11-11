@@ -54,3 +54,11 @@ settings:
     username: Username
     password: Password
     videoPassword: Video password
+  validation:
+    saveDirRequired: Save folder is required
+    formatRequired: Format selector is required
+    outputTemplateRequired: Filename template is required
+    outputTemplateExt: Filename template must include %(ext)s
+    rateLimitNonnegative: Rate limit cannot be negative
+    concurrentTasksMin: Concurrent tasks must be at least 1
+    concurrentFragmentsMin: Fragment concurrency must be at least 1

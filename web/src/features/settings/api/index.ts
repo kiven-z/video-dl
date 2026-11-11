@@ -1,12 +1,7 @@
 import type { ApiResponse } from '@/api/type';
-import type { Settings } from '../types';
+import type { FfmpegDetection, Settings } from '../types';
 
 import { api } from '@/api/client';
-
-interface FfmpegDetection {
-  path: string;
-  version: string;
-}
 
 /**
  * 加载服务器设置
