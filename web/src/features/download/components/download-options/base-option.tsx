@@ -1,4 +1,4 @@
-import type { DownloadOptions } from '@/features/settings/types';
+import type { DownloadOverrides } from '@/features/download/types/download';
 
 import { FolderOpen } from 'lucide-react';
 
@@ -40,7 +40,7 @@ function BaseOption() {
           <FieldLabel>输出文件格式</FieldLabel>
           <Select
             value={overrides.mergeOutputFormat}
-            onValueChange={(value) => setOption('mergeOutputFormat', value as DownloadOptions['mergeOutputFormat'])}
+            onValueChange={(value) => setOption('mergeOutputFormat', value as DownloadOverrides['mergeOutputFormat'])}
           >
             <SelectTrigger>
               <SelectValue />
@@ -94,7 +94,7 @@ function BaseOption() {
           <FieldLabel>音频编码器</FieldLabel>
           <Select
             value={overrides.audioCodec}
-            onValueChange={(value) => setOption('audioCodec', value as DownloadOptions['audioCodec'])}
+            onValueChange={(value) => setOption('audioCodec', value as DownloadOverrides['audioCodec'])}
           >
             <SelectTrigger>
               <SelectValue />

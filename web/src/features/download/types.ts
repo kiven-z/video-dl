@@ -1,14 +1,3 @@
-import type { DownloadOptions } from '@/features/settings/types';
-
-/** 下载请求 */
-interface DownloadRequest {
-  urls: string[];
-  ydl_opts: DownloadOverrides;
-}
-
-/** 下载时的覆盖配置，字段与 DownloadOptions 一致，全部可选。 */
-type DownloadOverrides = Partial<DownloadOptions>;
-
 /** 探测到的格式 */
 interface ProbeFormat {
   format_id: string;
@@ -121,27 +110,4 @@ interface ProbePlaylist extends ProbeBase {
 /** 探测到的结果 */
 type Probe = ProbeVideo | ProbePlaylist;
 
-interface ProbeRequest {
-  url: string;
-  extractFlat?: 'in_playlist' | 'discard_in_playlist';
-
-  username?: string;
-  password?: string;
-  cookieFile?: string;
-  cookiesFromBrowser?: 'chrome' | 'firefox' | 'edge';
-  videoPassword?: string;
-}
-
-export type {
-  DownloadOverrides,
-  DownloadRequest,
-  Probe,
-  ProbeChapter,
-  ProbeFormat,
-  ProbePlaylist,
-  ProbePlaylistEntryFlat,
-  ProbeRequest,
-  ProbeSubtitleTrack,
-  ProbeVideo
-};
-
+export type { Probe, ProbeChapter, ProbeFormat, ProbePlaylist, ProbePlaylistEntryFlat, ProbeSubtitleTrack, ProbeVideo };

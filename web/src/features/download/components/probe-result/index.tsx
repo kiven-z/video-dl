@@ -160,7 +160,6 @@ function PlaylistProbeView({ result }: PlaylistProbeViewProps) {
             <ScrollArea className="h-220">
               <ul className="flex flex-col gap-1 p-3">
                 {entries.map((entry, index) => {
-
                   return (
                     <li key={`${entry?.id}:${index}`}>
                       <Button

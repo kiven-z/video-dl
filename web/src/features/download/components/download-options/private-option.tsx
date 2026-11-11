@@ -1,4 +1,4 @@
-import type { DownloadOptions } from '@/features/settings/types';
+import type { DownloadOverrides } from '@/features/download/types/download';
 
 import { FileText } from 'lucide-react';
 
@@ -65,7 +65,7 @@ function PrivateOption() {
           <FieldLabel>从浏览器读取 Cookie</FieldLabel>
           <Select
             value={overrides.cookiesFromBrowser}
-            onValueChange={(value) => setOption('cookiesFromBrowser', value as DownloadOptions['cookiesFromBrowser'])}
+            onValueChange={(value) => setOption('cookiesFromBrowser', value as DownloadOverrides['cookiesFromBrowser'])}
           >
             <SelectTrigger>
               <SelectValue />

@@ -1,1 +1,0 @@
-from video_dl_server.feature.settings.router import create_settings_router

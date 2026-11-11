@@ -1,19 +1,12 @@
 import type { ApiResponse } from '@/lib/api/type';
-import type { DownloadOverrides, DownloadRequest, Probe, ProbeRequest } from '../types';
+import type { Probe } from '../types';
+import type { DownloadRequest } from '../types/download';
+import type { ProbeRequest } from '../types/prod';
 
 import { api } from '@/lib/api/client';
 
 /** 请求探测 */
-async function requestProbe(url: string, overrides?: DownloadOverrides, extractFlat?: ProbeRequest['extractFlat']) {
-  const body: ProbeRequest = {
-    url,
-    extractFlat,
-    username: overrides?.username || undefined,
-    password: overrides?.password || undefined,
-    cookieFile: overrides?.cookieFile || undefined,
-    cookiesFromBrowser: overrides?.cookiesFromBrowser === 'none' ? undefined : overrides?.cookiesFromBrowser,
-    videoPassword: overrides?.videoPassword || undefined,
-  };
+async function requestProbe(body: ProbeRequest) {
   const { data } = await api.post<ApiResponse<Probe>>('/probe', body);
 
   return data.data;

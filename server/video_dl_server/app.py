@@ -7,7 +7,7 @@ from yt_dlp.version import __version__ as yt_dlp_version
 from video_dl_server.config import Config
 from video_dl_server.feature.download.router import create_download_router
 from video_dl_server.feature.extractors.router import create_extractors_router
-from video_dl_server.feature.settings import create_settings_router
+from video_dl_server.feature.settings.router import create_settings_router
 
 
 class HealthResponse(BaseModel):
@@ -27,7 +27,7 @@ def create_app(config: Config) -> FastAPI:
     app = FastAPI(title="视频下载", lifespan=_lifespan)
     app.state.config = config
     app.include_router(create_settings_router(config))
-    app.include_router(create_download_router())
+    app.include_router(create_download_router(config))
     app.include_router(create_extractors_router())
 
     @app.get("/health")

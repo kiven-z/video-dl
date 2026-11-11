@@ -3,7 +3,9 @@ import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
 import { requestProbe } from '../api';
-import { DownloadOverrides, Probe, ProbePlaylistEntryFlat } from '../types';
+import { Probe, ProbePlaylistEntryFlat } from '../types';
+import { DownloadOverrides } from '../types/download';
+import { ProbeRequest } from '../types/prod';
 
 import { getSettings } from '@/features/settings/api';
 import { useSettingsStore } from '@/features/settings/stores';
@@ -14,7 +16,6 @@ const DETAIL_BATCH_SIZE = 3;
 const DETAIL_BATCH_INTERVAL = 200;
 
 interface ProbeResultState {
-  webpageUrl: string;
   loading: boolean;
   result: Probe | null;
   /** 当前下载的覆盖配置，空表示完全沿用全局配置。 */
@@ -24,7 +25,6 @@ interface ProbeResultState {
   /** 详情解析失败的条目 URL，避免在重试时反复请求 */
   failedEntryUrls: string[];
 
-  setWebpageUrl: (url: string) => void;
   setOption: <K extends keyof DownloadOverrides>(key: K, value: DownloadOverrides[K]) => void;
   resetOverrides: () => Promise<void>;
   togglePlaylistEntry: (url: string) => void;
@@ -37,18 +37,11 @@ interface ProbeResultState {
 
 const useProbeResultStore = create<ProbeResultState>()(
   immer((set, get) => ({
-    webpageUrl: '',
     loading: false,
     result: null,
     overrides: {},
     selectedUrls: [],
     failedEntryUrls: [],
-
-    setWebpageUrl: (url) => {
-      set((state) => {
-        state.webpageUrl = url;
-      });
-    },
 
     setOption: (key, value) => {
       set((state) => {
@@ -123,13 +116,25 @@ const useProbeResultStore = create<ProbeResultState>()(
     },
 
     probe: async (url) => {
+      const { overrides } = get();
+
       set((state) => {
         state.loading = true;
         state.failedEntryUrls = [];
       });
 
+      const request: ProbeRequest = {
+        url,
+        extractFlat: 'in_playlist',
+        username: overrides?.username,
+        password: overrides?.password,
+        cookieFile: overrides?.cookieFile,
+        cookiesFromBrowser: overrides?.cookiesFromBrowser,
+        videoPassword: overrides?.videoPassword,
+      };
+
       try {
-        const result = await requestProbe(url, get().overrides, 'in_playlist');
+        const result = await requestProbe(request);
 
         set((state) => {
           state.result = result;
@@ -164,7 +169,19 @@ const useProbeResultStore = create<ProbeResultState>()(
       });
 
       for (const batch of chunk(pending, DETAIL_BATCH_SIZE)) {
-        const outcomes = await Promise.allSettled(batch.map(({ entry }) => requestProbe(entry.url, overrides)));
+        const outcomes = await Promise.allSettled(
+          batch.map(({ entry }) =>
+            requestProbe({
+              url: entry.url,
+              extractFlat: 'in_playlist',
+              username: overrides?.username,
+              password: overrides?.password,
+              cookieFile: overrides?.cookieFile,
+              cookiesFromBrowser: overrides?.cookiesFromBrowser,
+              videoPassword: overrides?.videoPassword,
+            })
+          )
+        );
 
         set((state) => {
           const current = state.result;
