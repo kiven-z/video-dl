@@ -1,11 +1,11 @@
 import type { Settings } from './types';
 import type { SettingsFormValues } from './validation';
 
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
-import { zodResolver } from '@hookform/resolvers/zod';
 
 import EngineSection from './components/engine-section';
 import NetworkSection from './components/network-section';
@@ -31,6 +31,7 @@ interface SettingsFormProps {
 
 function SettingsForm({ draft }: SettingsFormProps) {
   const { t } = useTranslation();
+
   const saving = useSettingsStore((state) => state.saving);
   const save = useSettingsStore((state) => state.save);
   const restoreDefaults = useSettingsStore((state) => state.restoreDefaults);

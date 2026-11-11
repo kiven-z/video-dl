@@ -1,7 +1,7 @@
-import type { ApiResponse } from '@/api/type';
+import type { ApiResponse } from '@/lib/api/type';
 import type { FfmpegDetection, Settings } from '../types';
 
-import { api } from '@/api/client';
+import { api } from '@/lib/api/client';
 
 /**
  * 加载服务器设置
@@ -23,8 +23,8 @@ async function getDefaultSettings(): Promise<Settings> {
 
 /**
  * 保存设置到服务器
- * @param body Settings to save
- * @returns Settings stored by the server
+ * @param body 设置对象
+ * @returns 保存后的设置对象
  */
 async function saveSettings(body: Settings): Promise<Settings> {
   const { data } = await api.put<ApiResponse<Settings>>('/settings', body);
@@ -34,7 +34,7 @@ async function saveSettings(body: Settings): Promise<Settings> {
 
 /**
  * 选择一个目录
- * @returns Path of the selected directory
+ * @returns 选择的目录路径
  */
 async function pickDirectory(): Promise<string | null> {
   const { data } = await api.post<ApiResponse<string | null>>('/settings/pick-directory', null, {
@@ -46,7 +46,7 @@ async function pickDirectory(): Promise<string | null> {
 
 /**
  * 选择一个文件
- * @returns Path of the selected file
+ * @returns 选择的文件路径
  */
 async function pickFile(): Promise<string | null> {
   const { data } = await api.post<ApiResponse<string | null>>('/settings/pick-file', null, {

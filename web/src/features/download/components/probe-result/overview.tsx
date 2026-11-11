@@ -3,8 +3,7 @@ import type { ProbeVideo } from '@/features/download/types';
 import { t } from 'i18next';
 import { useTranslation } from 'react-i18next';
 
-import loadingImage from '../images/loading-image.jpeg';
-
+import loadingImage from '@/features/download/images/loading-image.jpeg';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { formatDuration, formatTimestamp, formatUploadDate } from '@/lib/date';

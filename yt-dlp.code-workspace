@@ -1,17 +1,11 @@
 {
 	"folders": [
 		{
-			"path": "web"
-		},
-		{
-			"path": "server"
-		},
-		{
 			"path": "."
 		}
 	],
 	"settings": {
-		"i18n-ally.localesPaths": ["locales"],
+		"i18n-ally.localesPaths": ["web/locales"],
 		"i18n-ally.pathMatcher": "{locale}/*.{ext}",
 		"i18n-ally.namespace": false,
 		"i18n-ally.keystyle": "nested",

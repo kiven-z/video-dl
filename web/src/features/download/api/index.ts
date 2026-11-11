@@ -1,7 +1,7 @@
-import type { ApiResponse } from '@/api/type';
+import type { ApiResponse } from '@/lib/api/type';
 import type { DownloadOverrides, DownloadRequest, Probe, ProbeRequest } from '../types';
 
-import { api } from '@/api/client';
+import { api } from '@/lib/api/client';
 
 /** 请求探测 */
 async function requestProbe(url: string, overrides?: DownloadOverrides, extractFlat?: ProbeRequest['extractFlat']) {

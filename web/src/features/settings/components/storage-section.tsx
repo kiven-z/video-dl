@@ -36,6 +36,7 @@ function StorageSection({ form }: StorageSectionProps) {
                 kind="directory"
                 label={t('settings.storage.saveDir')}
                 value={field.value}
+                onBlur={field.onBlur}
                 onChange={field.onChange}
               />
             )}
@@ -50,6 +51,7 @@ function StorageSection({ form }: StorageSectionProps) {
                 kind="directory"
                 label={t('settings.storage.tempDir')}
                 value={field.value}
+                onBlur={field.onBlur}
                 onChange={field.onChange}
               />
             )}

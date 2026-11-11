@@ -1,4 +1,4 @@
-import { api } from '@/api/client.ts';
+import { api } from '@/lib/api/client.ts';
 
 /**
  * 获取所有可用的提取器
