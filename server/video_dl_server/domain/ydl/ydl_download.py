@@ -5,16 +5,6 @@ from pydantic import Field, field_validator
 from video_dl_server.domain.api.response import ApiModel
 
 
-class ProbeRequest(ApiModel):
-    url: str = Field(min_length=1)
-    extract_flat: Literal["in_playlist", "discard_in_playlist"] | None = None
-    username: str | None = None
-    password: str | None = None
-    cookie_file: str | None = None
-    cookies_from_browser: Literal["chrome", "firefox", "edge"] | None = None
-    video_password: str | None = None
-
-
 class DownloadOverrides(ApiModel):
     """单次下载的覆盖项，只传要改的字段。字段与 Settings 里可覆盖的那一段对齐。"""
 
