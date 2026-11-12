@@ -1,5 +1,6 @@
 import type { ProbeResult } from '@/features/download/types/probe';
 
+import { ViewIcon } from 'lucide-react';
 import { useState } from 'react';
 
 import Chapters from './chapters';
@@ -157,34 +158,40 @@ function PlaylistProbeView({ result }: PlaylistProbeViewProps) {
               <ul className="flex flex-col gap-1 p-3">
                 {entries.map((entry, index) => {
                   return (
-                    <li key={`${entry.id ?? entry.url}:${index}`}>
-                      <Button
-                        aria-pressed={index === previewIndex}
+                    <li key={`${entry.id ?? entry.url}:${index}`} className="relative">
+                      <div
                         className={cn(
-                          'h-auto w-full gap-2 px-3 py-2 text-left whitespace-normal',
+                          'flex items-start gap-2 rounded-md px-3 py-2',
                           index === previewIndex && 'bg-muted'
                         )}
-                        type="button"
-                        variant="ghost"
-                        onClick={() => setPreviewIndex(index)}
                       >
-                        <input
-                          checked={entry.url != null && selectedUrls.includes(entry.url)}
-                          className="size-4 shrink-0 accent-primary"
-                          disabled={entry.url == null}
-                          type="checkbox"
-                          onChange={() => {
-                            if (entry.url != null) {
-                              togglePlaylistEntry(entry.url);
-                            }
-                          }}
-                          onClick={(event) => event.stopPropagation()}
-                        />
-                        <span className="shrink-0 text-xs text-muted-foreground">{index + 1}</span>
-                        <span className="min-w-0 flex-1 wrap-break-word">
-                          {entry?._type === 'url' ? entry?.url : entry?.title}
-                        </span>
-                      </Button>
+                        {/* Checkbox + Label */}
+                        <label className="flex min-w-0 flex-1 items-center gap-2">
+                          <input
+                            checked={entry.url != null && selectedUrls.includes(entry.url)}
+                            className="mt-0.5 size-4 shrink-0 accent-primary"
+                            disabled={entry.url == null}
+                            type="checkbox"
+                            onChange={() => {
+                              if (entry.url != null) {
+                                togglePlaylistEntry(entry.url);
+                              }
+                            }}
+                          />
+                          <span className="shrink-0 text-xs text-muted-foreground">{index + 1}</span>
+                          <span
+                            className="line-clamp-2 flex-1 text-sm"
+                            title={entry?._type === 'url' ? entry?.url! : entry?.title!}
+                          >
+                            {entry?._type === 'url' ? entry?.url : entry?.title}
+                          </span>
+                        </label>
+
+                        {/* 预览按钮 */}
+                        <Button aria-label="预览" variant="ghost" onClick={() => setPreviewIndex(index)}>
+                          <ViewIcon />
+                        </Button>
+                      </div>
                     </li>
                   );
                 })}

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
-import loadingImage from '@/features/download/images/loading-image.jpeg';
+import loadingImage from '@/features/download/images/loading-image.jpg';
 import { formatDuration, formatTimestamp, formatUploadDate } from '@/lib/date';
 import { formatCount } from '@/lib/number';
 

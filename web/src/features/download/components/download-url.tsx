@@ -6,9 +6,10 @@ import { toast } from 'sonner';
 import { useProbeResultStore } from '../stores/probe-result';
 
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field, FieldError } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { ButtonGroup } from '@/components/ui/button-group.tsx';
 
 function DownloadUrl() {
   const { t } = useTranslation();
@@ -36,7 +37,8 @@ function DownloadUrl() {
           <CardTitle className="font-bold">{t('download.title')}</CardTitle>
           <CardDescription>{t('download.description')}</CardDescription>
         </CardHeader>
-        <CardContent>
+
+        <CardContent className="flex flex-col gap-2">
           <Field>
             <Input
               disabled={loading}
@@ -47,14 +49,14 @@ function DownloadUrl() {
             />
             <FieldError errors={[form.formState.errors.webpageUrl]} />
           </Field>
-        </CardContent>
 
-        <CardFooter className="flex gap-2">
-          <Button disabled={loading} type="button" onClick={onSubmit}>
-            {loading && <Loader2Icon className="animate-spin" />}
-            {t('download.url.probe')}
-          </Button>
-        </CardFooter>
+          <ButtonGroup>
+            <Button disabled={loading} type="button" onClick={onSubmit}>
+              {loading && <Loader2Icon className="animate-spin" />}
+              {t('download.url.probe')}
+            </Button>
+          </ButtonGroup>
+        </CardContent>
       </Card>
     </form>
   );

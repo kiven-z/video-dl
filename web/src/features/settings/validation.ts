@@ -37,4 +37,3 @@ type SettingsFormValues = z.infer<ReturnType<typeof createSettingsSchema>>;
 
 export { createSettingsSchema };
 export type { SettingsFormValues };
-
