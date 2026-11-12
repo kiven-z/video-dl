@@ -16,12 +16,6 @@ export const staticRoutes: AppRoute[] = [
     meta: { title: '任务', icon: 'ri:list-check' },
   },
   {
-    name: 'Library',
-    path: '/library',
-    component: '/library/index',
-    meta: { title: '文件', icon: 'ri:folder-line' },
-  },
-  {
     name: 'SupportedPlatforms',
     path: '/platforms',
     component: '/platforms/index',
