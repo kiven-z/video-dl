@@ -43,6 +43,7 @@ export default function TaskPage() {
   const clear = useTaskListStore((state) => state.clear);
   const pauseAll = useTaskListStore((state) => state.pauseAll);
   const startAll = useTaskListStore((state) => state.startAll);
+  const refresh = useTaskListStore((state) => state.refresh);
 
   const canPauseAll = total > 0 && (!query.status || query.status === 'queued' || query.status === 'running');
   const canStartAll = total > 0 && (!query.status || query.status === 'paused');
@@ -50,6 +51,18 @@ export default function TaskPage() {
   useEffect(() => {
     void search({});
   }, [search]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      if (document.hidden) {
+        return;
+      }
+
+      void refresh();
+    }, 1000);
+
+    return () => window.clearInterval(timer);
+  }, [refresh]);
 
   function confirmClear() {
     dialog.confirm({

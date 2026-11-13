@@ -32,17 +32,20 @@ interface TaskListState {
   retry: (ids: string[]) => Promise<void>;
   pauseAll: () => Promise<void>;
   startAll: () => Promise<void>;
+  refresh: () => Promise<void>;
 }
 
 let requestId = 0;
 
 const useTaskListStore = create<TaskListState>()(
   immer((set, get) => {
-    const load = async (query: TaskQuery) => {
+    const load = async (query: TaskQuery, silent = false) => {
       const current = ++requestId;
 
       set((state) => {
-        state.loading = true;
+        if (!silent) {
+          state.loading = true;
+        }
         state.query = query;
       });
 
@@ -60,7 +63,7 @@ const useTaskListStore = create<TaskListState>()(
           state.query.pageSize = page.pageSize;
         });
       } catch (error) {
-        if (current !== requestId) {
+        if (current !== requestId || silent) {
           return;
         }
 
@@ -70,7 +73,7 @@ const useTaskListStore = create<TaskListState>()(
           state.total = 0;
         });
       } finally {
-        if (current === requestId) {
+        if (!silent && current === requestId) {
           set((state) => {
             state.loading = false;
           });
@@ -191,6 +194,10 @@ const useTaskListStore = create<TaskListState>()(
         }
 
         await load({ ...get().query });
+      },
+
+      refresh: async () => {
+        await load({ ...get().query }, true);
       },
     };
   })
