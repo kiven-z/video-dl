@@ -7,18 +7,21 @@ from video_dl_server.domain.ydl.ydl_download import DownloadRequest
 from video_dl_server.lib.dict_utils import drop_empty
 from video_dl_server.store.settings_store import load_settings
 
-# 空配置表示启用该运行时，可执行文件从 PATH 查找。
-# drop_empty 会删掉空字典，所以只能在清理之后写入。
-JS_RUNTIMES: dict[str, dict[str, Any]] = {
-    "deno": {},
-    "node": {"path": "/home/bunny/.nvm/versions/node/v22.23.1/bin/node"},
-    "bun": {},
-    "quickjs": {},
-}
 
+def apply_js_runtimes(opts: dict[str, Any], settings: Settings) -> dict[str, Any]:
+    """写入 js_runtimes。空路径为 {}，表示启用并从 PATH 查找。
 
-def with_js_runtimes(opts: dict[str, Any]) -> dict[str, Any]:
-    opts["js_runtimes"] = {name: dict(config) for name, config in JS_RUNTIMES.items()}
+    在 drop_empty 之后调用。空字典会被 drop_empty 删掉。
+    """
+    opts["js_runtimes"] = {
+        name: {"path": path} if path else {}
+        for name, path in {
+            "deno": settings.deno_path,
+            "node": settings.node_path,
+            "bun": settings.bun_path,
+            "quickjs": settings.quickjs_path,
+        }.items()
+    }
     return opts
 
 
@@ -103,8 +106,8 @@ class YdlDownload:
             ),
         ]
 
-        # 合并所有选项
-        return with_js_runtimes(
+        # 合并所有选项。js_runtimes 含空字典，放在 drop_empty 之后。
+        return apply_js_runtimes(
             drop_empty(
                 {
                     **base_opts,
@@ -116,7 +119,8 @@ class YdlDownload:
                     **thumbnail_opts,
                     "postprocessors": postprocessors,
                 }
-            )
+            ),
+            s,
         )
 
     @classmethod

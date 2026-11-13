@@ -1,12 +1,12 @@
-import type { UseFormReturn } from 'react-hook-form';
-import type { SettingsFormValues } from '../validation';
-
 import { useEffect, useState } from 'react';
-import { Controller } from 'react-hook-form';
+import { Controller, UseFormReturn } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
 import { detectFfmpeg } from '../api';
+import { SettingsFormValues } from '../validation';
+
+import PathField from './path-field';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -61,6 +61,7 @@ function EngineSection({ form }: EngineSectionProps) {
                   value={field.value}
                   onChange={(event) => field.onChange(Number(event.target.value))}
                 />
+                <FieldDescription>{t('settings.engine.concurrentTasksHint')}</FieldDescription>
                 <FieldError errors={fieldState.error ? [fieldState.error] : []} />
               </Field>
             )}
@@ -119,6 +120,68 @@ function EngineSection({ form }: EngineSectionProps) {
                 : t('settings.engine.ffmpegMissing')}
             </FieldDescription>
           </Field>
+
+          <FieldDescription className="lg:col-span-2">{t('settings.engine.jsRuntimeHint')}</FieldDescription>
+
+          <Controller
+            control={form.control}
+            name="denoPath"
+            render={({ field }) => (
+              <PathField
+                id="deno-path"
+                kind="file"
+                label={t('settings.engine.denoPath')}
+                value={field.value}
+                onBlur={field.onBlur}
+                onChange={field.onChange}
+              />
+            )}
+          />
+
+          <Controller
+            control={form.control}
+            name="nodePath"
+            render={({ field }) => (
+              <PathField
+                id="node-path"
+                kind="file"
+                label={t('settings.engine.nodePath')}
+                value={field.value}
+                onBlur={field.onBlur}
+                onChange={field.onChange}
+              />
+            )}
+          />
+
+          <Controller
+            control={form.control}
+            name="bunPath"
+            render={({ field }) => (
+              <PathField
+                id="bun-path"
+                kind="file"
+                label={t('settings.engine.bunPath')}
+                value={field.value}
+                onBlur={field.onBlur}
+                onChange={field.onChange}
+              />
+            )}
+          />
+
+          <Controller
+            control={form.control}
+            name="quickjsPath"
+            render={({ field }) => (
+              <PathField
+                id="quickjs-path"
+                kind="file"
+                label={t('settings.engine.quickjsPath')}
+                value={field.value}
+                onBlur={field.onBlur}
+                onChange={field.onChange}
+              />
+            )}
+          />
         </FieldGroup>
       </CardContent>
     </Card>

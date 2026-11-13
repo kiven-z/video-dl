@@ -5,11 +5,13 @@ settings:
     title: 存储
     description: 下载文件的保存位置和文件名
     saveDir: 保存目录
+    saveDirHint: 文件下载完成后保存的目录
     tempDir: 临时目录
+    tempDirHint: 下载过程中的分片和临时文件放在这里，完成后成品在保存目录
     archiveFile: 归档文件
-    archiveHint: 已记录的链接再次解析时标为已下载
+    archiveHint: 记下已经下载过的视频，下次同一链接会跳过。留空表示不记录
     outputTemplate: 文件名模板
-    outputTemplateHint: 可用 %(title)s、%(id)s、%(uploader)s、%(upload_date)s、%(playlist_index)s、%(ext)s，站点没有的字段会输出 NA
+    outputTemplateHint: 填写方式参考 <doc>yt-dlp 输出模板</doc>。可用 %(title)s、%(id)s、%(uploader)s、%(upload_date)s、%(playlist_index)s、%(ext)s，站点没有的字段会输出 NA
   options:
     title: 默认下载
     description: 所有站点共用这一套画质、音频、字幕和元数据规则
@@ -33,22 +35,29 @@ settings:
     embedThumbnail: 嵌入封面
   engine:
     title: 下载引擎
-    description: 任务并发、分片、限速，以及 ffmpeg
+    description: 任务并发、分片、限速、ffmpeg，以及 JavaScript 运行时
     concurrentTasks: 同时任务数
+    concurrentTasksHint: 同时进行的下载任务数。一次提交里每个链接算一个任务
     concurrentFragments: 分片并发
-    concurrentFragmentsHint: m3u8 / mpd 同时拉取的分片数
+    concurrentFragmentsHint: 同一个视频里，可以同时下载的分片数
     rateLimit: 限速
     rateLimitHint: 单位 KiB/s，0 为不限速
     ffmpegPath: ffmpeg 路径
     ffmpegDetect: 检测
     ffmpegFound: 检测到版本：{{version}}
     ffmpegMissing: 未找到 ffmpeg
+    jsRuntimeHint: 留空则启用该运行时，并从 PATH 查找。填写后使用该可执行文件
+    denoPath: Deno 路径
+    nodePath: Node 路径
+    bunPath: Bun 路径
+    quickjsPath: QuickJS 路径
   network:
     title: 网络与登录
     description: 需要登录或走代理的站点用这些项
     cookieFile: Cookie 文件
-    cookieHint: Netscape cookies.txt，B 站高画质、YouTube 年龄限制用这个
+    cookieHint: 本机读不到浏览器 Cookie，或用 Docker 部署时填写。Netscape cookies.txt
     cookiesFromBrowser: 从浏览器读取 Cookie
+    cookiesFromBrowserHint: 不用 Docker 时，一般可以直接从本机浏览器读取
     cookiesFromBrowserUnset: 不使用
     proxy: 代理
     proxyPlaceholder: 例如：http://127.0.0.1:7890

@@ -50,6 +50,11 @@ class Settings(ApiModel):
     concurrent_fragments: int = Field(default=4, ge=1)
     # ffmpeg 可执行文件路径。空字符串表示从 PATH 查找。
     ffmpeg_path: str = ""
+    # JavaScript 运行时可执行文件。空字符串表示启用该运行时，并从 PATH 查找。
+    deno_path: str = ""
+    node_path: str = ""
+    bun_path: str = ""
+    quickjs_path: str = ""
     # 代理地址，例如 http://127.0.0.1:7890。空字符串表示不使用代理。
     proxy: str = ""
 

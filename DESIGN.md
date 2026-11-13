@@ -65,6 +65,10 @@ pydantic 模型内完成。
 | `concurrent_tasks`       | 同时进行的下载任务数                                         | `2`                             | 整数，≥ 1                                                      |
 | `concurrent_fragments`   | 单个任务同时拉取的分片数，用于 m3u8 / mpd                    | `4`                             | 整数，≥ 1                                                      |
 | `ffmpeg_path`            | ffmpeg 可执行文件路径。空字符串表示从 PATH 查找              | `""`                            | 字符串，允许空                                                 |
+| `deno_path`              | Deno 可执行文件。空字符串表示启用并从 PATH 查找              | `""`                            | 字符串，允许空                                                 |
+| `node_path`              | Node 可执行文件。空字符串表示启用并从 PATH 查找              | `""`                            | 字符串，允许空                                                 |
+| `bun_path`               | Bun 可执行文件。空字符串表示启用并从 PATH 查找               | `""`                            | 字符串，允许空                                                 |
+| `quickjs_path`           | QuickJS 可执行文件。空字符串表示启用并从 PATH 查找           | `""`                            | 字符串，允许空                                                 |
 | `proxy`                  | 代理地址。空字符串表示不使用代理                             | `""`                            | 字符串，允许空；非空时为代理 URL，例如 `http://127.0.0.1:7890` |
 | `save_dir`               | 成品保存目录                                                 | 由 `VIDEO_DL_DOWNLOAD_DIR` 注入 | 非空字符串                                                     |
 | `format`                 | 格式选择器，例如 `bv*+ba/b`                                  | `bv*+ba/b`                      | 非空字符串                                                     |

@@ -29,6 +29,10 @@ function createSettingsSchema(t: TFunction<'translation', undefined>) {
     concurrentTasks: z.number().int().min(1, t('settings.validation.concurrentTasksMin')),
     concurrentFragments: z.number().int().min(1, t('settings.validation.concurrentFragmentsMin')),
     ffmpegPath: z.string(),
+    denoPath: z.string(),
+    nodePath: z.string(),
+    bunPath: z.string(),
+    quickjsPath: z.string(),
     proxy: z.string(),
   });
 }

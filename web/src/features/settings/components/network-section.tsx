@@ -70,6 +70,7 @@ function NetworkSection({ form }: NetworkSectionProps) {
                     <SelectItem value="edge">Edge</SelectItem>
                   </SelectContent>
                 </Select>
+                <FieldDescription>{t('settings.network.cookiesFromBrowserHint')}</FieldDescription>
               </Field>
             )}
           />

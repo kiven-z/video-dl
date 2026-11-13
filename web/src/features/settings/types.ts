@@ -27,6 +27,10 @@ interface Settings {
   concurrentTasks: number;
   concurrentFragments: number;
   ffmpegPath: string;
+  denoPath: string;
+  nodePath: string;
+  bunPath: string;
+  quickjsPath: string;
   proxy: string;
 }
 

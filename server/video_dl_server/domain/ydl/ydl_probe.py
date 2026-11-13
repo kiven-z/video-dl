@@ -4,6 +4,7 @@ from pydantic import Field
 
 from video_dl_server.domain.api.response import ApiModel
 from video_dl_server.domain.settings import Settings
+from video_dl_server.domain.ydl.ydl_common import apply_js_runtimes
 from video_dl_server.lib.dict_utils import drop_empty
 
 
@@ -37,21 +38,16 @@ class YdlProbe(ApiModel):
             "proxy": settings.proxy or None,
         }
 
-        js_runtimes_opts = {
-            "deno": {"path": settings.deno_path} if settings.deno_path else None,
-            "node": {"path": settings.node_path} if settings.node_path else None,
-            "bun": {"path": settings.bun_path} if settings.bun_path else None,
-            "quickjs": {"path": settings.quickjs_path}
-            if settings.quickjs_path
-            else None,
-        }
-
-        return drop_empty(
+        opts = drop_empty(
             {
                 "quiet": True,
                 "extract_flat": data.get("extract_flat"),
                 **auth_opts,
                 **tool_opts,
-                **js_runtimes_opts,
             }
+        )
+
+        return apply_js_runtimes(
+            opts,
+            settings,
         )

@@ -5,11 +5,13 @@ settings:
     title: Storage
     description: Where files are saved and how they are named
     saveDir: Save folder
+    saveDirHint: Folder where finished downloads are saved
     tempDir: Temporary folder
+    tempDirHint: Fragments and temporary files go here while a download is in progress. The finished file is saved in the save folder
     archiveFile: Archive file
-    archiveHint: Links already recorded are marked as downloaded when parsed again
+    archiveHint: Records videos that have already been downloaded, and skips the same link next time. Leave empty to keep no record
     outputTemplate: Filename template
-    outputTemplateHint: Available %(title)s, %(id)s, %(uploader)s, %(upload_date)s, %(playlist_index)s, %(ext)s, and a field the site does not provide becomes NA
+    outputTemplateHint: See the <doc>yt-dlp output template</doc>. Available %(title)s, %(id)s, %(uploader)s, %(upload_date)s, %(playlist_index)s, %(ext)s, and a field the site does not provide becomes NA
   options:
     title: Download defaults
     description: One set of quality, audio, subtitle, and metadata rules for every site
@@ -33,22 +35,29 @@ settings:
     embedThumbnail: Embed thumbnail
   engine:
     title: Download engine
-    description: Task concurrency, fragments, rate limit, and ffmpeg
+    description: Task concurrency, fragments, rate limit, ffmpeg, and JavaScript runtimes
     concurrentTasks: Concurrent tasks
+    concurrentTasksHint: How many downloads run at once. Each link in one submit counts as one task
     concurrentFragments: Fragment concurrency
-    concurrentFragmentsHint: Number of fragments fetched at once for m3u8 / mpd
+    concurrentFragmentsHint: How many fragments of the same video download at once
     rateLimit: Rate limit
     rateLimitHint: KiB/s, 0 means unlimited
     ffmpegPath: ffmpeg path
     ffmpegDetect: Check
     ffmpegFound: 'Detected version: {{version}}'
     ffmpegMissing: ffmpeg was not found
+    jsRuntimeHint: Leave empty to enable the runtime and look it up on PATH. A filled path uses that executable
+    denoPath: Deno path
+    nodePath: Node path
+    bunPath: Bun path
+    quickjsPath: QuickJS path
   network:
     title: Network and sign-in
     description: Used by sites that need a login or a proxy
     cookieFile: Cookie file
-    cookieHint: Netscape cookies.txt, used for high-quality Bilibili and age-restricted YouTube
+    cookieHint: Fill this in when browser cookies cannot be read, or when running in Docker. Netscape cookies.txt
     cookiesFromBrowser: Read cookies from browser
+    cookiesFromBrowserHint: Without Docker, cookies are usually read from the local browser
     cookiesFromBrowserUnset: Do not use
     proxy: Proxy
     proxyPlaceholder: 'For example: http://127.0.0.1:7890'

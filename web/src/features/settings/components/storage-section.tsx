@@ -1,11 +1,13 @@
 import type { UseFormReturn } from 'react-hook-form';
 import type { SettingsFormValues } from '../validation';
 
+import { LinkIcon } from 'lucide-react';
 import { Controller } from 'react-hook-form';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 
 import PathField from './path-field';
 
+import ExternalLink from '@/components/link/external-link';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
@@ -31,6 +33,7 @@ function StorageSection({ form }: StorageSectionProps) {
             name="saveDir"
             render={({ field, fieldState }) => (
               <PathField
+                description={t('settings.storage.saveDirHint')}
                 errors={fieldState.error ? [fieldState.error] : []}
                 id="save-dir"
                 kind="directory"
@@ -47,6 +50,7 @@ function StorageSection({ form }: StorageSectionProps) {
             name="tempDir"
             render={({ field }) => (
               <PathField
+                description={t('settings.storage.tempDirHint')}
                 id="temp-dir"
                 kind="directory"
                 label={t('settings.storage.tempDir')}
@@ -64,7 +68,18 @@ function StorageSection({ form }: StorageSectionProps) {
               <Field data-invalid={fieldState.invalid || undefined}>
                 <FieldLabel htmlFor="output-template">{t('settings.storage.outputTemplate')}</FieldLabel>
                 <Input id="output-template" {...field} />
-                <FieldDescription>{t('settings.storage.outputTemplateHint')}</FieldDescription>
+                <FieldDescription>
+                  <Trans
+                    components={{
+                      doc: (
+                        <ExternalLink href="https://github.com/yt-dlp/yt-dlp#output-template">
+                          <LinkIcon className="h-4 w-4" />
+                        </ExternalLink>
+                      ),
+                    }}
+                    i18nKey="settings.storage.outputTemplateHint"
+                  />
+                </FieldDescription>
                 <FieldError errors={fieldState.error ? [fieldState.error] : []} />
               </Field>
             )}
