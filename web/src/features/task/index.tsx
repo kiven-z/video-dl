@@ -114,6 +114,7 @@ export default function TaskPage() {
                   <SelectItem value="">全部</SelectItem>
                   <SelectItem value="queued">排队中</SelectItem>
                   <SelectItem value="running">运行中</SelectItem>
+                  <SelectItem value="paused">已暂停</SelectItem>
                   <SelectItem value="success">成功</SelectItem>
                   <SelectItem value="failed">失败</SelectItem>
                 </SelectContent>

@@ -17,8 +17,7 @@ class DownloadRunner:
         self._store = store
         self._limit = 1
         self._inflight = 0
-        self._epoch = 0
-        self._cancelled: set[str] = set()
+        self._live: set[str] = set()
         self._pumping = False
         self._pump_again = False
         self._lock = threading.Lock()
@@ -41,24 +40,31 @@ class DownloadRunner:
 
     def delete(self, ids: list[str]) -> int:
         """删掉这些任务。已经开始的下载在下一次进度回调时停止。"""
-        with self._lock:
-            self._cancelled.update(ids)
         deleted = self._store.delete_tasks(ids)
         self._pump()
         return deleted
 
     def clear(self) -> int:
         """清空任务表。已经开始的下载在下一次进度回调时停止。"""
-        with self._lock:
-            self._epoch += 1
-            self._cancelled.clear()
         deleted = self._store.clear_tasks()
         self._pump()
         return deleted
 
-    def _stopped(self, task_id: str, epoch: int) -> bool:
-        with self._lock:
-            return epoch != self._epoch or task_id in self._cancelled
+    def pause(self, ids: list[str]) -> int:
+        """暂停排队或正在下载的任务。正在下载的线程在下一次进度回调时停止。"""
+        return self._store.pause_tasks(ids)
+
+    def start(self, ids: list[str]) -> int:
+        """把暂停的任务放回队列。"""
+        count = self._store.requeue(ids, ("paused",), clear_error=False)
+        self._pump()
+        return count
+
+    def retry(self, ids: list[str]) -> int:
+        """把失败的任务放回队列，并清掉错误。"""
+        count = self._store.requeue(ids, ("failed",), clear_error=True)
+        self._pump()
+        return count
 
     def _pump(self) -> None:
         with self._lock:
@@ -82,15 +88,15 @@ class DownloadRunner:
             raise
 
     def _fill(self) -> int:
-        """占住空位并启动下载。返回因取消而跳过的数量。"""
+        """占住空位并启动下载。返回领到后没有启动的数量。"""
         with self._lock:
-            epoch = self._epoch
             slots = self._limit - self._inflight
             if slots <= 0:
                 return 0
+            exclude = set(self._live)
             self._inflight += slots
         try:
-            claimed = self._store.claim(slots)
+            claimed = self._store.claim(slots, exclude)
         except Exception:
             with self._lock:
                 self._inflight -= slots
@@ -99,16 +105,24 @@ class DownloadRunner:
         started = 0
         skipped = 0
         for task, opts in claimed:
+            if not self._store.is_running(task.id):
+                skipped += 1
+                continue
             with self._lock:
-                if epoch != self._epoch or task.id in self._cancelled:
-                    self._cancelled.discard(task.id)
-                    skipped += 1
-                    continue
+                if task.id in self._live:
+                    occupied = True
+                else:
+                    self._live.add(task.id)
+                    occupied = False
+            if occupied:
+                self._store.requeue([task.id], ("running",), clear_error=False)
+                skipped += 1
+                continue
             opts = copy.deepcopy(opts)
-            opts["progress_hooks"] = [self._hook(task.id, epoch)]
+            opts["progress_hooks"] = [self._hook(task.id)]
             threading.Thread(
                 target=self._execute,
-                args=(task, opts, epoch),
+                args=(task, opts),
                 name=f"ydl-{task.id[:8]}",
                 daemon=True,
             ).start()
@@ -120,12 +134,12 @@ class DownloadRunner:
                 self._inflight -= unused
         return skipped
 
-    def _hook(self, task_id: str, epoch: int):
+    def _hook(self, task_id: str):
         last_write = 0.0
 
         def hook(data: dict[str, Any]) -> None:
             nonlocal last_write
-            if self._stopped(task_id, epoch):
+            if not self._store.is_running(task_id):
                 raise DownloadCancelled()
             now = time.monotonic()
             status = data.get("status")
@@ -149,23 +163,19 @@ class DownloadRunner:
 
         return hook
 
-    def _execute(self, task: DownloadTask, opts: dict[str, Any], epoch: int) -> None:
+    def _execute(self, task: DownloadTask, opts: dict[str, Any]) -> None:
         try:
             with YoutubeDL(opts) as ydl:
                 info = ydl.extract_info(task.url, download=True)
                 if not info:
                     raise RuntimeError(f"extract_info failed: {task.url}")
-            if self._stopped(task.id, epoch):
-                return
             self._store.mark_success(task.id, str(info.get("title") or ""))
         except DownloadCancelled:
             return
         except (DownloadError, RuntimeError) as error:
-            if self._stopped(task.id, epoch):
-                return
             self._store.mark_failed(task.id, str(error))
         finally:
             with self._lock:
                 self._inflight -= 1
-                self._cancelled.discard(task.id)
+                self._live.discard(task.id)
             self._pump()

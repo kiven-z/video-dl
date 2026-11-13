@@ -72,4 +72,22 @@ def create_download_router(config: Config) -> APIRouter:
     def clear_downloads() -> ApiResponse[int]:
         return ApiResponse(data=runner.clear())
 
+    @router.post("/downloads/pause")
+    def pause_downloads(
+        ids: Annotated[list[str], Field(min_length=1)],
+    ) -> ApiResponse[int]:
+        return ApiResponse(data=runner.pause(ids))
+
+    @router.post("/downloads/start")
+    def start_downloads(
+        ids: Annotated[list[str], Field(min_length=1)],
+    ) -> ApiResponse[int]:
+        return ApiResponse(data=runner.start(ids))
+
+    @router.post("/downloads/retry")
+    def retry_downloads(
+        ids: Annotated[list[str], Field(min_length=1)],
+    ) -> ApiResponse[int]:
+        return ApiResponse(data=runner.retry(ids))
+
     return router

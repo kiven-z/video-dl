@@ -1,6 +1,6 @@
 import type { DownloadTask } from '../types';
 
-import { PauseIcon, RotateCcwIcon, Trash2Icon } from 'lucide-react';
+import { PauseIcon, PlayIcon, RotateCcwIcon, Trash2Icon } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -15,6 +15,9 @@ interface TaskItemProps {
 
 function TaskItem({ task }: TaskItemProps) {
   const remove = useTaskListStore((state) => state.remove);
+  const pause = useTaskListStore((state) => state.pause);
+  const start = useTaskListStore((state) => state.start);
+  const retry = useTaskListStore((state) => state.retry);
 
   const percent = task.totalBytes > 0 ? Number(((task.downloadedBytes / task.totalBytes) * 100).toFixed(2)) : 0;
 
@@ -56,14 +59,44 @@ function TaskItem({ task }: TaskItemProps) {
       </ItemContent>
 
       <ItemActions className="flex flex-col gap-2">
-        {task.status === 'running' ? (
-          <Button size="icon-sm" title="暂停" type="button" variant="outline">
+        {task.status === 'queued' || task.status === 'running' ? (
+          <Button
+            size="icon-sm"
+            title="暂停"
+            type="button"
+            variant="outline"
+            onClick={() => {
+              pause([task.id]);
+            }}
+          >
             <PauseIcon />
           </Button>
         ) : null}
 
+        {task.status === 'paused' ? (
+          <Button
+            size="icon-sm"
+            title="开始"
+            type="button"
+            variant="outline"
+            onClick={() => {
+              start([task.id]);
+            }}
+          >
+            <PlayIcon />
+          </Button>
+        ) : null}
+
         {task.status === 'failed' ? (
-          <Button size="icon-sm" title="重试" type="button" variant="secondary">
+          <Button
+            size="icon-sm"
+            title="重试"
+            type="button"
+            variant="secondary"
+            onClick={() => {
+              retry([task.id]);
+            }}
+          >
             <RotateCcwIcon />
           </Button>
         ) : null}

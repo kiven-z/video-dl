@@ -184,10 +184,31 @@ class DownloadStore:
             page_size=query.page_size,
         )
 
-    def claim(self, slots: int) -> list[tuple[DownloadTask, dict[str, Any]]]:
-        """领取最多 slots 条排队任务，并标成 running。"""
+    def _update_in(self, ids: list[str], sql: str, params: tuple[Any, ...] = ()) -> int:
+        """按 500 条一批执行。sql 用 {ids} 表示 id 占位，params 写在 id 列表前面。"""
+        if not ids:
+            return 0
+        changed = 0
+        with self._lock:
+            for start in range(0, len(ids), 500):
+                chunk = ids[start : start + 500]
+                statement = sql.format(ids=",".join("?" * len(chunk)))
+                cursor = self._conn.execute(statement, (*params, *chunk))
+                changed += cursor.rowcount
+        return changed
+
+    def claim(
+        self, slots: int, exclude: set[str] | None = None
+    ) -> list[tuple[DownloadTask, dict[str, Any]]]:
+        """领取最多 slots 条排队任务，并标成 running。exclude 里的线程还在退出，先不领。"""
         if slots <= 0:
             return []
+        excluded = tuple(exclude or ())
+        exclude_sql = ""
+        params: list[object] = list(excluded)
+        if excluded:
+            exclude_sql = f"AND id NOT IN ({','.join('?' * len(excluded))})"
+        params.append(slots)
         claimed: list[tuple[DownloadTask, dict[str, Any]]] = []
         with self._immediate():
             rows = self._conn.execute(
@@ -195,10 +216,11 @@ class DownloadStore:
                 SELECT {_TASK_COLUMNS}, options_json
                 FROM download_task
                 WHERE status = 'queued'
+                {exclude_sql}
                 ORDER BY created_at, rowid
                 LIMIT ?
                 """,
-                (slots,),
+                params,
             ).fetchall()
             now = _now()
             self._conn.executemany(
@@ -227,7 +249,7 @@ class DownloadStore:
                 f"""
                 UPDATE download_task
                 SET {assignments}, updated_at = ?
-                WHERE id = ?
+                WHERE id = ? AND status = 'running'
                 """,
                 (*fields.values(), _now(), task_id),
             )
@@ -239,7 +261,7 @@ class DownloadStore:
                 UPDATE download_task
                 SET status = 'success', stage = '', title = ?,
                     speed = 0, eta = NULL, error = '', updated_at = ?
-                WHERE id = ?
+                WHERE id = ? AND status = 'running'
                 """,
                 (title, _now(), task_id),
             )
@@ -251,25 +273,56 @@ class DownloadStore:
                 UPDATE download_task
                 SET status = 'failed', stage = '', error = ?,
                     speed = 0, eta = NULL, updated_at = ?
-                WHERE id = ?
+                WHERE id = ? AND status = 'running'
                 """,
                 (error, _now(), task_id),
             )
 
-    def delete_tasks(self, ids: list[str]) -> int:
-        if not ids:
-            return 0
-        deleted = 0
+    def pause_tasks(self, ids: list[str]) -> int:
+        return self._update_in(
+            ids,
+            """
+            UPDATE download_task
+            SET status = 'paused', speed = 0, eta = NULL, updated_at = ?
+            WHERE status IN ('queued', 'running') AND id IN ({ids})
+            """,
+            (_now(),),
+        )
+
+    def requeue(
+        self,
+        ids: list[str],
+        allowed: tuple[str, ...],
+        *,
+        clear_error: bool,
+    ) -> int:
+        """把指定状态的任务放回 queued。进度数字保留。"""
+        error_sql = "error = ''" if clear_error else "error = error"
+        statuses = ",".join("?" * len(allowed))
+        return self._update_in(
+            ids,
+            f"""
+            UPDATE download_task
+            SET status = 'queued', stage = '', speed = 0, eta = NULL,
+                {error_sql}, updated_at = ?
+            WHERE status IN ({statuses}) AND id IN ({{ids}})
+            """,
+            (_now(), *allowed),
+        )
+
+    def is_running(self, task_id: str) -> bool:
         with self._lock:
-            for start in range(0, len(ids), 500):
-                chunk = ids[start : start + 500]
-                placeholders = ",".join("?" * len(chunk))
-                cursor = self._conn.execute(
-                    f"DELETE FROM download_task WHERE id IN ({placeholders})",
-                    chunk,
-                )
-                deleted += cursor.rowcount
-        return deleted
+            row = self._conn.execute(
+                "SELECT 1 FROM download_task WHERE id = ? AND status = 'running'",
+                (task_id,),
+            ).fetchone()
+        return row is not None
+
+    def delete_tasks(self, ids: list[str]) -> int:
+        return self._update_in(
+            ids,
+            "DELETE FROM download_task WHERE id IN ({ids})",
+        )
 
     def clear_tasks(self) -> int:
         with self._lock:

@@ -1,7 +1,7 @@
 interface DownloadTask {
   id: string;
   url: string;
-  status: 'queued' | 'running' | 'success' | 'failed';
+  status: 'queued' | 'running' | 'paused' | 'success' | 'failed';
   stage: string;
   error: string;
   title: string;

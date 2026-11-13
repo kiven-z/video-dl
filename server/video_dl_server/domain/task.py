@@ -4,7 +4,7 @@ from pydantic import model_validator
 
 from video_dl_server.domain.api.response import ApiModel, PageQuery
 
-DownloadStatus = Literal["queued", "running", "success", "failed"]
+DownloadStatus = Literal["queued", "running", "paused", "success", "failed"]
 
 
 class DownloadTask(ApiModel):

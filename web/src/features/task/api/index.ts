@@ -37,4 +37,44 @@ async function requestClearTasks() {
   return data.data;
 }
 
-export { requestClearTasks, requestDeleteTasks, requestTaskPage };
+/**
+ * 暂停排队或正在下载的任务
+ * @param ids 任务ID列表
+ * @returns 暂停的记录数
+ */
+async function requestPauseTasks(ids: string[]) {
+  const { data } = await api.post<ApiResponse<number>>('/downloads/pause', ids);
+
+  return data.data;
+}
+
+/**
+ * 把暂停的任务放回队列
+ * @param ids 任务ID列表
+ * @returns 开始的记录数
+ */
+async function requestStartTasks(ids: string[]) {
+  const { data } = await api.post<ApiResponse<number>>('/downloads/start', ids);
+
+  return data.data;
+}
+
+/**
+ * 把失败的任务放回队列
+ * @param ids 任务ID列表
+ * @returns 重试的记录数
+ */
+async function requestRetryTasks(ids: string[]) {
+  const { data } = await api.post<ApiResponse<number>>('/downloads/retry', ids);
+
+  return data.data;
+}
+
+export {
+  requestClearTasks,
+  requestDeleteTasks,
+  requestPauseTasks,
+  requestRetryTasks,
+  requestStartTasks,
+  requestTaskPage,
+};

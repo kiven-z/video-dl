@@ -4,7 +4,14 @@ import { toast } from 'sonner';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
-import { requestClearTasks, requestDeleteTasks, requestTaskPage } from '../api';
+import {
+  requestClearTasks,
+  requestDeleteTasks,
+  requestPauseTasks,
+  requestRetryTasks,
+  requestStartTasks,
+  requestTaskPage,
+} from '../api';
 
 interface TaskListState {
   loading: boolean;
@@ -16,6 +23,9 @@ interface TaskListState {
   setPageSize: (pageSize: number) => Promise<void>;
   remove: (ids: string[]) => Promise<void>;
   clear: () => Promise<void>;
+  pause: (ids: string[]) => Promise<void>;
+  start: (ids: string[]) => Promise<void>;
+  retry: (ids: string[]) => Promise<void>;
 }
 
 let requestId = 0;
@@ -111,6 +121,42 @@ const useTaskListStore = create<TaskListState>()(
         }
 
         await load({ ...get().query, pageIndex: 1 });
+      },
+
+      pause: async (ids) => {
+        try {
+          await requestPauseTasks(ids);
+        } catch (error) {
+          toast.error(error instanceof Error ? error.message : '暂停任务失败');
+
+          return;
+        }
+
+        await load({ ...get().query });
+      },
+
+      start: async (ids) => {
+        try {
+          await requestStartTasks(ids);
+        } catch (error) {
+          toast.error(error instanceof Error ? error.message : '开始任务失败');
+
+          return;
+        }
+
+        await load({ ...get().query });
+      },
+
+      retry: async (ids) => {
+        try {
+          await requestRetryTasks(ids);
+        } catch (error) {
+          toast.error(error instanceof Error ? error.message : '重试任务失败');
+
+          return;
+        }
+
+        await load({ ...get().query });
       },
     };
   })
