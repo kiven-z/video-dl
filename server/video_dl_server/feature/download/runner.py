@@ -6,7 +6,7 @@ from typing import Any
 from yt_dlp import YoutubeDL
 from yt_dlp.utils import DownloadCancelled, DownloadError
 
-from video_dl_server.domain.task import DownloadTask
+from video_dl_server.domain.task import DownloadTask, DownloadTaskQuery
 from video_dl_server.store.task_store import DownloadStore
 
 
@@ -63,6 +63,16 @@ class DownloadRunner:
     def retry(self, ids: list[str]) -> int:
         """把失败的任务放回队列，并清掉错误。"""
         count = self._store.requeue(ids, ("failed",), clear_error=True)
+        self._pump()
+        return count
+
+    def pause_matching(self, query: DownloadTaskQuery) -> int:
+        """暂停当前筛选里排队或正在下载的任务。"""
+        return self._store.pause_matching(query)
+
+    def start_matching(self, query: DownloadTaskQuery) -> int:
+        """把当前筛选里暂停的任务放回队列。"""
+        count = self._store.requeue_matching(query)
         self._pump()
         return count
 

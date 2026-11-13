@@ -41,6 +41,11 @@ export default function TaskPage() {
   const setPage = useTaskListStore((state) => state.setPage);
   const setPageSize = useTaskListStore((state) => state.setPageSize);
   const clear = useTaskListStore((state) => state.clear);
+  const pauseAll = useTaskListStore((state) => state.pauseAll);
+  const startAll = useTaskListStore((state) => state.startAll);
+
+  const canPauseAll = total > 0 && (!query.status || query.status === 'queued' || query.status === 'running');
+  const canStartAll = total > 0 && (!query.status || query.status === 'paused');
 
   useEffect(() => {
     void search({});
@@ -136,6 +141,12 @@ export default function TaskPage() {
             <Button type="submit">{t('task.action.query')}</Button>
             <Button type="reset" variant="outline">
               {t('task.action.reset')}
+            </Button>
+            <Button disabled={!canPauseAll} type="button" variant="outline" onClick={() => void pauseAll()}>
+              {t('task.action.pauseAll')}
+            </Button>
+            <Button disabled={!canStartAll} type="button" variant="outline" onClick={() => void startAll()}>
+              {t('task.action.startAll')}
             </Button>
             <Button disabled={total === 0} type="button" variant="destructive" onClick={confirmClear}>
               {t('task.action.clear')}

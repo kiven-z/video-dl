@@ -90,4 +90,12 @@ def create_download_router(config: Config) -> APIRouter:
     ) -> ApiResponse[int]:
         return ApiResponse(data=runner.retry(ids))
 
+    @router.post("/downloads/pause-all")
+    def pause_all(query: DownloadTaskQuery) -> ApiResponse[int]:
+        return ApiResponse(data=runner.pause_matching(query))
+
+    @router.post("/downloads/start-all")
+    def start_all(query: DownloadTaskQuery) -> ApiResponse[int]:
+        return ApiResponse(data=runner.start_matching(query))
+
     return router

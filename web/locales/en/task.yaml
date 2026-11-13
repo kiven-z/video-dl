@@ -18,7 +18,9 @@ task:
     query: Search
     reset: Reset
     pause: Pause
+    pauseAll: Pause all
     start: Start
+    startAll: Resume all
     retry: Retry
     delete: Delete
   confirmClear:

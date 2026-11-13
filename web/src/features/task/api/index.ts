@@ -49,12 +49,34 @@ async function requestPauseTasks(ids: string[]) {
 }
 
 /**
+ * 暂停当前筛选里排队或正在下载的任务，跨全部页
+ * @param query 已生效的筛选条件
+ * @returns 暂停的记录数
+ */
+async function requestPauseAll(query: Omit<TaskQuery, 'pageIndex' | 'pageSize'>) {
+  const { data } = await api.post<ApiResponse<number>>('/downloads/pause-all', query);
+
+  return data.data;
+}
+
+/**
  * 把暂停的任务放回队列
  * @param ids 任务ID列表
  * @returns 开始的记录数
  */
 async function requestStartTasks(ids: string[]) {
   const { data } = await api.post<ApiResponse<number>>('/downloads/start', ids);
+
+  return data.data;
+}
+
+/**
+ * 把当前筛选里暂停的任务放回队列，跨全部页
+ * @param query 已生效的筛选条件
+ * @returns 恢复的记录数
+ */
+async function requestStartAll(query: Omit<TaskQuery, 'pageIndex' | 'pageSize'>) {
+  const { data } = await api.post<ApiResponse<number>>('/downloads/start-all', query);
 
   return data.data;
 }
@@ -73,8 +95,10 @@ async function requestRetryTasks(ids: string[]) {
 export {
   requestClearTasks,
   requestDeleteTasks,
+  requestPauseAll,
   requestPauseTasks,
   requestRetryTasks,
+  requestStartAll,
   requestStartTasks,
   requestTaskPage,
 };

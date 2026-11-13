@@ -7,8 +7,10 @@ import { immer } from 'zustand/middleware/immer';
 import {
   requestClearTasks,
   requestDeleteTasks,
+  requestPauseAll,
   requestPauseTasks,
   requestRetryTasks,
+  requestStartAll,
   requestStartTasks,
   requestTaskPage,
 } from '../api';
@@ -28,6 +30,8 @@ interface TaskListState {
   pause: (ids: string[]) => Promise<void>;
   start: (ids: string[]) => Promise<void>;
   retry: (ids: string[]) => Promise<void>;
+  pauseAll: () => Promise<void>;
+  startAll: () => Promise<void>;
 }
 
 let requestId = 0;
@@ -154,6 +158,34 @@ const useTaskListStore = create<TaskListState>()(
           await requestRetryTasks(ids);
         } catch (error) {
           toast.error(error instanceof Error ? error.message : i18n.t('task.toast.retryFailed'));
+
+          return;
+        }
+
+        await load({ ...get().query });
+      },
+
+      pauseAll: async () => {
+        const { url, status, title, filename } = get().query;
+
+        try {
+          await requestPauseAll({ url, status, title, filename });
+        } catch (error) {
+          toast.error(error instanceof Error ? error.message : i18n.t('task.toast.pauseFailed'));
+
+          return;
+        }
+
+        await load({ ...get().query });
+      },
+
+      startAll: async () => {
+        const { url, status, title, filename } = get().query;
+
+        try {
+          await requestStartAll({ url, status, title, filename });
+        } catch (error) {
+          toast.error(error instanceof Error ? error.message : i18n.t('task.toast.startFailed'));
 
           return;
         }

@@ -141,36 +141,39 @@ class DownloadStore:
             ).fetchall()
         return [_task(row) for row in rows]
 
-    def list_tasks_page(self, query: DownloadTaskQuery) -> Page[DownloadTask]:
+    def _filter_sql(self, query: DownloadTaskQuery) -> tuple[str, list[object]]:
+        clauses: list[str] = []
         params: list[object] = []
         if query.url:
+            clauses.append("url = ?")
             params.append(query.url)
         if query.status:
+            clauses.append("status = ?")
             params.append(query.status)
         if query.title:
+            clauses.append("title = ?")
             params.append(query.title)
         if query.filename:
+            clauses.append("filename = ?")
             params.append(query.filename)
+        if not clauses:
+            return "", []
+        return "AND " + " AND ".join(clauses), params
 
-        where = f"""
-            WHERE 1 = 1
-            {"AND url = ?" if query.url else ""}
-            {"AND status = ?" if query.status else ""}
-            {"AND title = ?" if query.title else ""}
-            {"AND filename = ?" if query.filename else ""}
-        """
+    def list_tasks_page(self, query: DownloadTaskQuery) -> Page[DownloadTask]:
+        where, params = self._filter_sql(query)
         offset = (query.page_index - 1) * query.page_size
 
         with self._lock:
             total = self._conn.execute(
-                f"SELECT COUNT(*) FROM download_task {where}",
+                f"SELECT COUNT(*) FROM download_task WHERE 1 = 1 {where}",
                 params,
             ).fetchone()[0]
             rows = self._conn.execute(
                 f"""
                 SELECT {_TASK_COLUMNS}
                 FROM download_task
-                {where}
+                WHERE 1 = 1 {where}
                 ORDER BY created_at DESC, rowid ASC
                 LIMIT ? OFFSET ?
                 """,
@@ -277,6 +280,36 @@ class DownloadStore:
                 """,
                 (error, _now(), task_id),
             )
+
+    def pause_matching(self, query: DownloadTaskQuery) -> int:
+        """暂停筛选结果里排队或正在下载的任务。"""
+        where, params = self._filter_sql(query)
+        with self._lock:
+            cursor = self._conn.execute(
+                f"""
+                UPDATE download_task
+                SET status = 'paused', speed = 0, eta = NULL, updated_at = ?
+                WHERE status IN ('queued', 'running')
+                {where}
+                """,
+                (_now(), *params),
+            )
+        return cursor.rowcount
+
+    def requeue_matching(self, query: DownloadTaskQuery) -> int:
+        """把筛选结果里暂停的任务放回 queued。进度数字保留。"""
+        where, params = self._filter_sql(query)
+        with self._lock:
+            cursor = self._conn.execute(
+                f"""
+                UPDATE download_task
+                SET status = 'queued', stage = '', speed = 0, eta = NULL, updated_at = ?
+                WHERE status = 'paused'
+                {where}
+                """,
+                (_now(), *params),
+            )
+        return cursor.rowcount
 
     def pause_tasks(self, ids: list[str]) -> int:
         return self._update_in(
