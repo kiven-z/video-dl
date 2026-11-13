@@ -1,9 +1,12 @@
 import type { DownloadTask } from '../types';
 
+import { PauseIcon, RotateCcwIcon, Trash2Icon } from 'lucide-react';
+
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Item, ItemActions, ItemContent, ItemTitle } from '@/components/ui/item';
 import { Progress } from '@/components/ui/progress';
+import { useTaskListStore } from '@/features/task/store';
 import { formatBytes } from '@/lib/file';
 
 interface TaskItemProps {
@@ -11,6 +14,8 @@ interface TaskItemProps {
 }
 
 function TaskItem({ task }: TaskItemProps) {
+  const remove = useTaskListStore((state) => state.remove);
+
   const percent = task.totalBytes > 0 ? Number(((task.downloadedBytes / task.totalBytes) * 100).toFixed(2)) : 0;
 
   return (
@@ -51,15 +56,28 @@ function TaskItem({ task }: TaskItemProps) {
       </ItemContent>
 
       <ItemActions className="flex flex-col gap-2">
-        <Button size="sm">开始</Button>
-        <Button size="sm" variant="outline">
-          暂停
-        </Button>
-        <Button size="sm" variant="destructive">
-          删除
-        </Button>
-        <Button size="sm" variant="secondary">
-          重试
+        {task.status === 'running' ? (
+          <Button size="icon-sm" title="暂停" type="button" variant="outline">
+            <PauseIcon />
+          </Button>
+        ) : null}
+
+        {task.status === 'failed' ? (
+          <Button size="icon-sm" title="重试" type="button" variant="secondary">
+            <RotateCcwIcon />
+          </Button>
+        ) : null}
+
+        <Button
+          size="icon-sm"
+          title="删除"
+          type="button"
+          variant="destructive"
+          onClick={() => {
+            remove([task.id]);
+          }}
+        >
+          <Trash2Icon />
         </Button>
       </ItemActions>
     </Item>

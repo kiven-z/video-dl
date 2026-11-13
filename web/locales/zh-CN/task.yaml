@@ -1,3 +1,8 @@
 task:
   title: 任务
   description: 队列里的下载，看进度、暂停和重试。
+  action:
+    clear: 清除全部记录
+  confirmClear:
+    title: 清除全部记录
+    description: 清空全部任务记录，已下载的文件仍保留。

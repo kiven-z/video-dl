@@ -1,6 +1,7 @@
 from typing import Annotated, Any, cast
 
 from fastapi import APIRouter, HTTPException, Query
+from pydantic import Field
 from yt_dlp import YoutubeDL
 from yt_dlp.utils import DownloadError
 
@@ -16,9 +17,9 @@ from video_dl_server.store.task_store import DownloadStore
 
 def create_download_router(config: Config) -> APIRouter:
     router = APIRouter()
-    runner = DownloadRunner(DownloadStore(config.database_path))
-    runner.recover()
     store = DownloadStore(config.database_path)
+    runner = DownloadRunner(store)
+    runner.recover()
 
     @router.post("/probe")
     def probe_url(body: YdlProbe) -> ApiResponse[dict[str, Any]]:
@@ -60,5 +61,15 @@ def create_download_router(config: Config) -> APIRouter:
         query: Annotated[DownloadTaskQuery, Query()],
     ) -> ApiResponse[Page[DownloadTask]]:
         return ApiResponse(data=store.list_tasks_page(query))
+
+    @router.post("/downloads/delete")
+    def delete_downloads(
+        ids: Annotated[list[str], Field(min_length=1)],
+    ) -> ApiResponse[int]:
+        return ApiResponse(data=runner.delete(ids))
+
+    @router.delete("/downloads")
+    def clear_downloads() -> ApiResponse[int]:
+        return ApiResponse(data=runner.clear())
 
     return router

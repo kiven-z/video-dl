@@ -184,16 +184,12 @@ class DownloadStore:
             page_size=query.page_size,
         )
 
-    def claim(self, limit: int) -> list[tuple[DownloadTask, dict[str, Any]]]:
-        """把空出来的 queued 行标成 running，并返回这些行和选项。"""
+    def claim(self, slots: int) -> list[tuple[DownloadTask, dict[str, Any]]]:
+        """领取最多 slots 条排队任务，并标成 running。"""
+        if slots <= 0:
+            return []
         claimed: list[tuple[DownloadTask, dict[str, Any]]] = []
         with self._immediate():
-            running = self._conn.execute(
-                "SELECT COUNT(*) FROM download_task WHERE status = 'running'"
-            ).fetchone()[0]
-            slots = limit - int(running)
-            if slots <= 0:
-                return []
             rows = self._conn.execute(
                 f"""
                 SELECT {_TASK_COLUMNS}, options_json
@@ -259,6 +255,26 @@ class DownloadStore:
                 """,
                 (error, _now(), task_id),
             )
+
+    def delete_tasks(self, ids: list[str]) -> int:
+        if not ids:
+            return 0
+        deleted = 0
+        with self._lock:
+            for start in range(0, len(ids), 500):
+                chunk = ids[start : start + 500]
+                placeholders = ",".join("?" * len(chunk))
+                cursor = self._conn.execute(
+                    f"DELETE FROM download_task WHERE id IN ({placeholders})",
+                    chunk,
+                )
+                deleted += cursor.rowcount
+        return deleted
+
+    def clear_tasks(self) -> int:
+        with self._lock:
+            cursor = self._conn.execute("DELETE FROM download_task")
+            return cursor.rowcount
 
     def recover(self) -> None:
         """进程停掉时还在 running 的行改回 queued。"""

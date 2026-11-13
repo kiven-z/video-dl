@@ -4,7 +4,7 @@ import { toast } from 'sonner';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
-import { requestTaskPage } from '../api';
+import { requestClearTasks, requestDeleteTasks, requestTaskPage } from '../api';
 
 interface TaskListState {
   loading: boolean;
@@ -14,6 +14,8 @@ interface TaskListState {
   search: (filters: Omit<TaskQuery, 'pageIndex' | 'pageSize'>) => Promise<void>;
   setPage: (pageIndex: number) => Promise<void>;
   setPageSize: (pageSize: number) => Promise<void>;
+  remove: (ids: string[]) => Promise<void>;
+  clear: () => Promise<void>;
 }
 
 let requestId = 0;
@@ -85,6 +87,30 @@ const useTaskListStore = create<TaskListState>()(
 
       setPageSize: async (pageSize) => {
         await load({ ...get().query, pageIndex: 1, pageSize });
+      },
+
+      remove: async (ids) => {
+        try {
+          await requestDeleteTasks(ids);
+        } catch (error) {
+          toast.error(error instanceof Error ? error.message : '删除任务失败');
+
+          return;
+        }
+
+        await load({ ...get().query });
+      },
+
+      clear: async () => {
+        try {
+          await requestClearTasks();
+        } catch (error) {
+          toast.error(error instanceof Error ? error.message : '清除任务失败');
+
+          return;
+        }
+
+        await load({ ...get().query, pageIndex: 1 });
       },
     };
   })

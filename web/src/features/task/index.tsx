@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import TaskItem from './components/task-item';
 
+import { useDialog } from '@/components/dialog';
 import { DataTablePagination } from '@/components/table/data-table';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -29,6 +30,7 @@ const EMPTY_FILTERS: TaskFilters = {
 
 export default function TaskPage() {
   const { t } = useTranslation();
+  const dialog = useDialog();
 
   const [filters, setFilters] = useState<TaskFilters>(EMPTY_FILTERS);
 
@@ -38,10 +40,20 @@ export default function TaskPage() {
   const search = useTaskListStore((state) => state.search);
   const setPage = useTaskListStore((state) => state.setPage);
   const setPageSize = useTaskListStore((state) => state.setPageSize);
+  const clear = useTaskListStore((state) => state.clear);
 
   useEffect(() => {
     void search({});
   }, [search]);
+
+  function confirmClear() {
+    dialog.confirm({
+      title: t('task.confirmClear.title'),
+      content: t('task.confirmClear.description'),
+      okText: t('task.action.clear'),
+      onOk: clear,
+    });
+  }
 
   return (
     <Card>
@@ -119,12 +131,14 @@ export default function TaskPage() {
             </Field>
           </FieldGroup>
 
-          <div>
+          <div className="flex flex-wrap items-center gap-2">
             <Button type="submit">查询</Button>
             <Button type="reset" variant="outline">
               重置
             </Button>
-            <Button variant="destructive">清除全部记录</Button>
+            <Button disabled={total === 0} type="button" variant="destructive" onClick={confirmClear}>
+              {t('task.action.clear')}
+            </Button>
           </div>
         </form>
 

@@ -1,3 +1,8 @@
 task:
   title: Tasks
   description: Downloads in the queue, with progress, pause, and retry.
+  action:
+    clear: Clear all records
+  confirmClear:
+    title: Clear all records
+    description: Clear every task record. Downloaded files stay on disk.
