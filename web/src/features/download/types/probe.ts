@@ -4,7 +4,7 @@ interface ProbeRequest {
   username?: string;
   password?: string;
   cookieFile?: string;
-  cookiesFromBrowser?: 'chrome' | 'firefox' | 'edge';
+  cookiesFromBrowser?: '' | 'chrome' | 'firefox' | 'edge';
   videoPassword?: string;
 }
 

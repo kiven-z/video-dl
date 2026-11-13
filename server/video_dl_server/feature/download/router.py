@@ -6,16 +6,26 @@ from yt_dlp.utils import DownloadError
 
 from video_dl_server.config import Config
 from video_dl_server.domain.api.response import ApiResponse
+from video_dl_server.domain.settings import Settings
+from video_dl_server.domain.task import DownloadTask
 from video_dl_server.domain.ydl import DownloadRequest, YdlDownload, YdlProbe
+from video_dl_server.feature.download.runner import DownloadRunner
+from video_dl_server.store.settings_store import load_settings
+from video_dl_server.store.task_store import DownloadStore
 
 
 def create_download_router(config: Config) -> APIRouter:
     router = APIRouter()
+    runner = DownloadRunner(DownloadStore(config.database_path))
+    runner.recover()
 
     @router.post("/probe")
     def probe_url(body: YdlProbe) -> ApiResponse[dict[str, Any]]:
+        settings = load_settings(config.settings_path) or Settings.defaults(
+            config.download_dir
+        )
         try:
-            ydl_opts = body.to_ydl_opts()
+            ydl_opts = body.to_ydl_opts(settings)
 
             with YoutubeDL(cast(Any, ydl_opts)) as ydl:
                 info = ydl.extract_info(body.url, download=False)
@@ -31,20 +41,17 @@ def create_download_router(config: Config) -> APIRouter:
             raise HTTPException(status_code=502, detail=str(error)) from error
 
     @router.post("/download")
-    def download_url(body: DownloadRequest) -> ApiResponse[dict[str, Any]]:
-        ydl_opts = YdlDownload.from_request(config, body).to_dict()
+    def download_url(body: DownloadRequest) -> ApiResponse[list[DownloadTask]]:
+        built = YdlDownload.from_request(config, body)
+        tasks = runner.submit(
+            body.urls,
+            built.to_dict(),
+            built.settings.concurrent_tasks,
+        )
+        return ApiResponse(data=tasks)
 
-        results: list[dict[str, Any]] = []
-        for url in body.urls:
-            try:
-                with YoutubeDL(cast(Any, ydl_opts)) as ydl:
-                    info = ydl.extract_info(url, download=True)
-                    if not info:
-                        raise RuntimeError(f"extract_info failed: {url}")
-                results.append({"url": url, "status": "success"})
-            except (DownloadError, RuntimeError) as error:
-                results.append({"url": url, "status": "failed", "error": str(error)})
-
-        return ApiResponse(data={"results": results})
+    @router.get("/downloads")
+    def list_downloads() -> ApiResponse[list[DownloadTask]]:
+        return ApiResponse(data=runner.list_tasks())
 
     return router

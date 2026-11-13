@@ -74,7 +74,7 @@ function ItemProbeView({ result }: ItemProbeViewProps) {
 
       <CardContent className="flex h-176 flex-col gap-4 overflow-auto">
         <Tabs defaultValue="overview">
-          <TabsList className="sticky top-0 z-100 w-full bg-secondary">
+          <TabsList className="sticky top-0 z-10 w-full bg-secondary">
             <TabsTrigger value="overview">预览</TabsTrigger>
             <TabsTrigger value="formats">格式</TabsTrigger>
             <TabsTrigger value="subtitles">字幕</TabsTrigger>

@@ -14,4 +14,5 @@ class Config:
     data_dir: Path = DATA_DIR
     download_dir: Path = DATA_DIR / "downloads"
     settings_path: Path = DATA_DIR / "settings.json"
+    database_path: Path = DATA_DIR / "video-dl.sqlite"
     web_dist: Path = SERVER_ROOT.parent / "web" / "dist"

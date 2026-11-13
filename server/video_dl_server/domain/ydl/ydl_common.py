@@ -7,6 +7,20 @@ from video_dl_server.domain.ydl.ydl_download import DownloadRequest
 from video_dl_server.lib.dict_utils import drop_empty
 from video_dl_server.store.settings_store import load_settings
 
+# 空配置表示启用该运行时，可执行文件从 PATH 查找。
+# drop_empty 会删掉空字典，所以只能在清理之后写入。
+JS_RUNTIMES: dict[str, dict[str, Any]] = {
+    "deno": {},
+    "node": {"path": "/home/bunny/.nvm/versions/node/v22.23.1/bin/node"},
+    "bun": {},
+    "quickjs": {},
+}
+
+
+def with_js_runtimes(opts: dict[str, Any]) -> dict[str, Any]:
+    opts["js_runtimes"] = {name: dict(config) for name, config in JS_RUNTIMES.items()}
+    return opts
+
 
 class YdlDownload:
     """yt-dlp 下载选项构造器"""
@@ -90,17 +104,19 @@ class YdlDownload:
         ]
 
         # 合并所有选项
-        return drop_empty(
-            {
-                **base_opts,
-                **path_opts,
-                **auth_opts,
-                **download_opts,
-                **tool_opts,
-                **subtitle_opts,
-                **thumbnail_opts,
-                "postprocessors": postprocessors,
-            }
+        return with_js_runtimes(
+            drop_empty(
+                {
+                    **base_opts,
+                    **path_opts,
+                    **auth_opts,
+                    **download_opts,
+                    **tool_opts,
+                    **subtitle_opts,
+                    **thumbnail_opts,
+                    "postprocessors": postprocessors,
+                }
+            )
         )
 
     @classmethod

@@ -3,6 +3,8 @@ from typing import Any, Literal
 from pydantic import Field
 
 from video_dl_server.domain.api.response import ApiModel
+from video_dl_server.domain.settings import Settings
+from video_dl_server.domain.ydl.ydl_common import with_js_runtimes
 from video_dl_server.lib.dict_utils import drop_empty
 
 
@@ -14,22 +16,35 @@ class YdlProbe(ApiModel):
     username: str | None = None
     password: str | None = None
     cookie_file: str | None = None
-    cookies_from_browser: Literal["chrome", "firefox", "edge"] | None = None
+    cookies_from_browser: Literal["", "chrome", "firefox", "edge"] | None = None
     video_password: str | None = None
 
-    def to_ydl_opts(self) -> dict[str, Any]:
+    def to_ydl_opts(self, settings: Settings) -> dict[str, Any]:
         """转换为 yt-dlp 选项"""
         data = self.model_dump(exclude_none=True)
         browser = data.get("cookies_from_browser")
 
-        return drop_empty(
-            {
-                "quiet": True,
-                "extract_flat": data.get("extract_flat"),
-                "username": data.get("username"),
-                "password": data.get("password"),
-                "cookiefile": data.get("cookie_file"),
-                "videopassword": data.get("video_password"),
-                "cookiesfrombrowser": (browser,) if browser else None,
-            }
+        # 构建认证选项
+        auth_opts = {
+            "username": data.get("username"),
+            "password": data.get("password"),
+            "cookiefile": data.get("cookie_file"),
+            "videopassword": data.get("video_password"),
+            "cookiesfrombrowser": (browser,) if browser else None,
+        }
+
+        tool_opts = {
+            "ffmpeg_location": settings.ffmpeg_path or None,
+            "proxy": settings.proxy or None,
+        }
+
+        return with_js_runtimes(
+            drop_empty(
+                {
+                    "quiet": True,
+                    "extract_flat": data.get("extract_flat"),
+                    **auth_opts,
+                    **tool_opts,
+                }
+            )
         )
