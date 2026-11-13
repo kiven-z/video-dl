@@ -40,12 +40,15 @@ class Settings(ApiModel):
     # ---------- 全部站点共用字段 ----------
     # 下载过程中的临时目录。空字符串使用 yt-dlp 默认位置。
     temp_dir: str = ""
-    # 文件名模板，必须包含 %(ext)s，例如 %(title)s [%(id)s].%(ext)s。
-    output_template: str = Field(default="%(title)s [%(id)s].%(ext)s", min_length=1)
+    # 文件名模板，必须包含 %(ext)s。标题按字节截断，给格式号和 .part 留出空间。
+    output_template: str = Field(
+        default="%(playlist_index)02d %(title).80B [%(id)s].%(ext)s",
+        min_length=1,
+    )
     # 已下载记录文件。空字符串表示不记录。
     archive_file: str = ""
-    # 同时进行的下载任务数，至少为 1。
-    concurrent_tasks: int = Field(default=2, ge=1)
+    # 同时进行的下载任务数，至少为 1。每个任务都会再请求一次页面元数据。
+    concurrent_tasks: int = Field(default=1, ge=1)
     # 单个任务同时拉取的分片数，至少为 1。用于 m3u8 / mpd。
     concurrent_fragments: int = Field(default=4, ge=1)
     # ffmpeg 可执行文件路径。空字符串表示从 PATH 查找。

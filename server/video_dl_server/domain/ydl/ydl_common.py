@@ -71,6 +71,7 @@ class YdlDownload:
             "ratelimit": rate_limit_kbps * 1024 if rate_limit_kbps else None,
             "concurrent_fragment_downloads": s.concurrent_fragments,
             "download_archive": s.archive_file or None,
+            "sleep_interval_requests": 1,
         }
 
         # 构建工具选项

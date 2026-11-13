@@ -38,7 +38,7 @@ settings:
     title: 下载引擎
     description: 任务并发、分片、限速、ffmpeg，以及 JavaScript 运行时
     concurrentTasks: 同时任务数
-    concurrentTasksHint: 同时进行的下载任务数。一次提交里每个链接算一个任务
+    concurrentTasksHint: 同时进行的下载任务数。一次提交里每个链接算一个任务，每个任务都会再请求一次页面元数据
     concurrentFragments: 分片并发
     concurrentFragmentsHint: 同一个视频里，可以同时下载的分片数
     rateLimit: 限速

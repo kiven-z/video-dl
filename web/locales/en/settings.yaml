@@ -38,7 +38,7 @@ settings:
     title: Download engine
     description: Task concurrency, fragments, rate limit, ffmpeg, and JavaScript runtimes
     concurrentTasks: Concurrent tasks
-    concurrentTasksHint: How many downloads run at once. Each link in one submit counts as one task
+    concurrentTasksHint: How many downloads run at once. Each link in one submit counts as one task, and each task requests page metadata again
     concurrentFragments: Fragment concurrency
     concurrentFragmentsHint: How many fragments of the same video download at once
     rateLimit: Rate limit
