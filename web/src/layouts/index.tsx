@@ -2,7 +2,6 @@ import type { CSSProperties } from 'react';
 
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { PreferencesDrawerProvider } from '@/layouts/_shared/preferences-drawer';
-import { LayoutFooter } from '@/layouts/layout-footer';
 import { LayoutHeader } from '@/layouts/layout-header';
 import { LayoutMain } from '@/layouts/layout-main';
 import { LayoutSidebar } from '@/layouts/layout-sidebar';
@@ -33,7 +32,6 @@ export default function DefaultLayout() {
         <SidebarInset>
           <LayoutHeader />
           <LayoutMain />
-          <LayoutFooter />
         </SidebarInset>
       </SidebarProvider>
     </PreferencesDrawerProvider>
