@@ -32,7 +32,7 @@ _TASK_COLUMNS = """
 
 def _now() -> str:
     return datetime.now(UTC).isoformat()
- 
+
 
 def _jsonable(value: Any) -> Any:
     if isinstance(value, dict):
