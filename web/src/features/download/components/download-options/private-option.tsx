@@ -1,6 +1,7 @@
 import type { DownloadOverrides } from '@/features/download/types/download';
 
 import { FileText } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/button';
 import { CardContent } from '@/components/ui/card';
@@ -11,6 +12,7 @@ import { useProbeResultStore } from '@/features/download/stores/probe-result';
 import { pickFile } from '@/features/settings/api';
 
 function PrivateOption() {
+  const { t } = useTranslation();
   const overrides = useProbeResultStore((state) => state.overrides);
   const setOption = useProbeResultStore((state) => state.setOption);
 
@@ -26,27 +28,27 @@ function PrivateOption() {
     <CardContent>
       <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Field>
-          <FieldLabel>用户名</FieldLabel>
+          <FieldLabel>{t('download.override.username')}</FieldLabel>
           <Input
             autoComplete="off"
             type="text"
             value={overrides.username ?? ''}
             onChange={(event) => setOption('username', event.target.value)}
           />
-          <FieldDescription>留空使用全局配置</FieldDescription>
+          <FieldDescription>{t('download.override.useGlobal')}</FieldDescription>
         </Field>
         <Field>
-          <FieldLabel>密码</FieldLabel>
+          <FieldLabel>{t('download.override.password')}</FieldLabel>
           <Input
             autoComplete="new-password"
             type="password"
             value={overrides.password ?? ''}
             onChange={(event) => setOption('password', event.target.value)}
           />
-          <FieldDescription>留空使用全局配置</FieldDescription>
+          <FieldDescription>{t('download.override.useGlobal')}</FieldDescription>
         </Field>
         <Field>
-          <FieldLabel>Cookie 文件</FieldLabel>
+          <FieldLabel>{t('download.override.cookieFile')}</FieldLabel>
           <div className="flex gap-2">
             <Input
               className="flex-1"
@@ -54,14 +56,20 @@ function PrivateOption() {
               value={overrides.cookieFile ?? ''}
               onChange={(event) => setOption('cookieFile', event.target.value)}
             />
-            <Button size="icon" title="选择文件" type="button" variant="outline" onClick={handlePickCookieFile}>
+            <Button
+              size="icon"
+              title={t('download.override.pickFile')}
+              type="button"
+              variant="outline"
+              onClick={handlePickCookieFile}
+            >
               <FileText className="h-4 w-4" />
             </Button>
           </div>
-          <FieldDescription>留空使用全局配置</FieldDescription>
+          <FieldDescription>{t('download.override.useGlobal')}</FieldDescription>
         </Field>
         <Field>
-          <FieldLabel>从浏览器读取 Cookie</FieldLabel>
+          <FieldLabel>{t('download.override.cookiesFromBrowser')}</FieldLabel>
           <Select
             value={overrides.cookiesFromBrowser ?? ''}
             onValueChange={(value) =>
@@ -75,16 +83,16 @@ function PrivateOption() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">留空使用全局配置</SelectItem>
+              <SelectItem value="">{t('download.override.useGlobal')}</SelectItem>
               <SelectItem value="chrome">Chrome</SelectItem>
               <SelectItem value="firefox">Firefox</SelectItem>
               <SelectItem value="edge">Edge</SelectItem>
             </SelectContent>
           </Select>
-          <FieldDescription>留空使用全局配置</FieldDescription>
+          <FieldDescription>{t('download.override.useGlobal')}</FieldDescription>
         </Field>
         <Field>
-          <FieldLabel>单视频密码</FieldLabel>
+          <FieldLabel>{t('download.override.videoPassword')}</FieldLabel>
           <Input
             autoComplete="new-password"
             type="password"

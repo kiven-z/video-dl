@@ -81,7 +81,7 @@ export default function TaskPage() {
         >
           <FieldGroup className="grid grid-cols-1 items-center gap-x-4 gap-y-3 md:grid-cols-2 lg:grid-cols-4">
             <Field>
-              <FieldLabel>地址</FieldLabel>
+              <FieldLabel>{t('task.filter.url')}</FieldLabel>
               <Input
                 value={filters.url}
                 onChange={(event) => {
@@ -90,7 +90,7 @@ export default function TaskPage() {
               />
             </Field>
             <Field>
-              <FieldLabel>标题</FieldLabel>
+              <FieldLabel>{t('task.filter.title')}</FieldLabel>
               <Input
                 value={filters.title}
                 onChange={(event) => {
@@ -100,7 +100,7 @@ export default function TaskPage() {
             </Field>
 
             <Field>
-              <FieldLabel>状态</FieldLabel>
+              <FieldLabel>{t('task.filter.status')}</FieldLabel>
               <Select
                 value={filters.status}
                 onValueChange={(status: TaskFilters['status']) => {
@@ -111,18 +111,18 @@ export default function TaskPage() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">全部</SelectItem>
-                  <SelectItem value="queued">排队中</SelectItem>
-                  <SelectItem value="running">运行中</SelectItem>
-                  <SelectItem value="paused">已暂停</SelectItem>
-                  <SelectItem value="success">成功</SelectItem>
-                  <SelectItem value="failed">失败</SelectItem>
+                  <SelectItem value="">{t('task.filter.all')}</SelectItem>
+                  <SelectItem value="queued">{t('task.status.queued')}</SelectItem>
+                  <SelectItem value="running">{t('task.status.running')}</SelectItem>
+                  <SelectItem value="paused">{t('task.status.paused')}</SelectItem>
+                  <SelectItem value="success">{t('task.status.success')}</SelectItem>
+                  <SelectItem value="failed">{t('task.status.failed')}</SelectItem>
                 </SelectContent>
               </Select>
             </Field>
 
             <Field>
-              <FieldLabel>文件名</FieldLabel>
+              <FieldLabel>{t('task.filter.filename')}</FieldLabel>
               <Input
                 value={filters.filename}
                 onChange={(event) => {
@@ -133,9 +133,9 @@ export default function TaskPage() {
           </FieldGroup>
 
           <div className="flex flex-wrap items-center gap-2">
-            <Button type="submit">查询</Button>
+            <Button type="submit">{t('task.action.query')}</Button>
             <Button type="reset" variant="outline">
-              重置
+              {t('task.action.reset')}
             </Button>
             <Button disabled={total === 0} type="button" variant="destructive" onClick={confirmClear}>
               {t('task.action.clear')}

@@ -31,7 +31,11 @@ function PlatformsPage() {
         <CardTitle className="text-xl font-bold">{t('platforms.title')}</CardTitle>
         <CardDescription>{t('platforms.description')}</CardDescription>
         <Field>
-          <Input placeholder="输入平台" value={keyword} onChange={(e) => handleSearch(e.target.value)} />
+          <Input
+            placeholder={t('platforms.searchPlaceholder')}
+            value={keyword}
+            onChange={(e) => handleSearch(e.target.value)}
+          />
         </Field>
       </CardHeader>
 

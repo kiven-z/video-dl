@@ -13,7 +13,6 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from '@/components/ui/sidebar';
-import { APP_CONFIG } from '@/config/app-config';
 import { usePreferencesDrawer } from '@/layouts/_shared/preferences-drawer';
 import { LayoutSidebarNavMain } from '@/layouts/layout-sidebar/components/nav-main';
 import { useDirectionPreferencesStore } from '@/store/preferences/direction-preferences';
@@ -36,7 +35,7 @@ export function LayoutSidebar() {
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild size="lg" tooltip={{ children: APP_CONFIG.name, side: tooltipSide }}>
+            <SidebarMenuButton asChild size="lg" tooltip={{ children: t('app.name'), side: tooltipSide }}>
               <Link to="/">
                 <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
                   <span
@@ -45,8 +44,8 @@ export function LayoutSidebar() {
                   />
                 </div>
                 <div className="grid flex-1 text-start text-sm leading-tight">
-                  <span className="truncate font-medium">{APP_CONFIG.name}</span>
-                  <span className="truncate text-xs">{APP_CONFIG.description}</span>
+                  <span className="truncate font-medium">{t('app.name')}</span>
+                  <span className="truncate text-xs">{t('app.description')}</span>
                 </div>
               </Link>
             </SidebarMenuButton>

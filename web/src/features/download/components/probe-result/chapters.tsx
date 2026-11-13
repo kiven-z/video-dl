@@ -1,5 +1,7 @@
 import type { ProbeChapter } from '@/features/download/types/probe';
 
+import { useTranslation } from 'react-i18next';
+
 import NoData from '@/components/empty/no-data';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -10,15 +12,22 @@ interface ChaptersProps {
 }
 
 function Chapters({ chapters }: ChaptersProps) {
+  const { t } = useTranslation();
+
   if (!chapters?.length) {
-    return <NoData description="暂无章节信息" title="暂无章节" />;
+    return (
+      <NoData
+        description={t('download.result.chapters.emptyDescription')}
+        title={t('download.result.chapters.emptyTitle')}
+      />
+    );
   }
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>章节</CardTitle>
-        <CardDescription>共 {chapters.length} 个章节</CardDescription>
+        <CardTitle>{t('download.result.chapters.title')}</CardTitle>
+        <CardDescription>{t('download.result.chapters.count', { count: chapters.length })}</CardDescription>
       </CardHeader>
       <CardContent>
         <ScrollArea className="h-72">
@@ -36,7 +45,9 @@ function Chapters({ chapters }: ChaptersProps) {
                 <div className="min-w-0 flex-1">
                   <p className="font-medium">{chapter.title}</p>
                   <p className="text-xs text-muted-foreground">
-                    时长: {formatDuration(chapter.end_time - chapter.start_time)}
+                    {t('download.result.chapters.duration', {
+                      duration: formatDuration(chapter.end_time - chapter.start_time),
+                    })}
                   </p>
                 </div>
               </div>

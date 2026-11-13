@@ -2,8 +2,6 @@ import LayoutOffcanvas from '@/assets/layout/layout-horizontal.svg?react';
 import LayoutIcon from '@/assets/layout/layout-vertical.svg?react';
 
 const APP_CONFIG = {
-  name: '视频下载',
-  description: '本地视频下载',
   defaultColorScheme: 'system',
   themes: [
     { id: 'light', icon: 'ri:sun-line' },

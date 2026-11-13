@@ -1,4 +1,5 @@
 settings:
+  nav: Settings
   title: Download settings
   description: These defaults apply to every site, and new downloads use them after you save
   storage:

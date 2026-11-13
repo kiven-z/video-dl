@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { InboxIcon } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '../ui/empty';
 
@@ -12,19 +13,15 @@ interface NoDataProps {
   className?: string;
 }
 
-function NoData({
-  title = '暂无数据',
-  description = '这里还没有任何内容，完成操作后会显示在此处。',
-  icon = <InboxIcon />,
-  action,
-  className,
-}: NoDataProps) {
+function NoData({ title, description, icon = <InboxIcon />, action, className }: NoDataProps) {
+  const { t } = useTranslation();
+
   return (
     <Empty className={className}>
       <EmptyHeader>
         <EmptyMedia variant="icon">{icon}</EmptyMedia>
-        <EmptyTitle>{title}</EmptyTitle>
-        <EmptyDescription>{description}</EmptyDescription>
+        <EmptyTitle>{title ?? t('empty.title')}</EmptyTitle>
+        <EmptyDescription>{description ?? t('empty.description')}</EmptyDescription>
       </EmptyHeader>
       {action != null ? <EmptyContent className="flex-row justify-center gap-2">{action}</EmptyContent> : null}
     </Empty>

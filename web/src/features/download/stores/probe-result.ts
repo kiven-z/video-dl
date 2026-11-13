@@ -6,6 +6,7 @@ import { requestProbe } from '../api';
 import { DownloadOverrides } from '../types/download';
 import { ProbeResult } from '../types/probe';
 
+import { i18n } from '@/app/i18n';
 import { getSettings } from '@/features/settings/api';
 import { useSettingsStore } from '@/features/settings/stores';
 import { chunk, sleep } from '@/lib/async';
@@ -63,7 +64,7 @@ const useProbeResultStore = create<ProbeResultState>()(
           state.overrides = { ...draftSettings };
         });
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : '加载设置失败');
+        toast.error(error instanceof Error ? error.message : i18n.t('action.loadFailed'));
       }
     },
 

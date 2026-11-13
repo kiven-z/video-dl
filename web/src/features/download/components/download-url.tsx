@@ -24,9 +24,9 @@ function DownloadUrl() {
   const onSubmit = form.handleSubmit(async ({ webpageUrl }) => {
     try {
       await probe(webpageUrl);
-      toast.success('解析成功');
+      toast.success(t('download.toast.probeOk'));
     } catch (error: unknown) {
-      toast.error(error instanceof Error ? error.message : '解析失败');
+      toast.error(error instanceof Error ? error.message : t('download.toast.probeFailed'));
     }
   });
 
@@ -45,7 +45,7 @@ function DownloadUrl() {
               id="download-url"
               placeholder="https://www.example.com/video"
               type="url"
-              {...form.register('webpageUrl', { required: '请输入地址' })}
+              {...form.register('webpageUrl', { required: t('download.url.required') })}
             />
             <FieldError errors={[form.formState.errors.webpageUrl]} />
           </Field>

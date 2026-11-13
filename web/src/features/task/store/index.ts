@@ -13,6 +13,8 @@ import {
   requestTaskPage,
 } from '../api';
 
+import { i18n } from '@/app/i18n';
+
 interface TaskListState {
   loading: boolean;
   tasks: DownloadTask[];
@@ -58,7 +60,7 @@ const useTaskListStore = create<TaskListState>()(
           return;
         }
 
-        toast.error(error instanceof Error ? error.message : '加载任务失败');
+        toast.error(error instanceof Error ? error.message : i18n.t('task.toast.loadFailed'));
         set((state) => {
           state.tasks = [];
           state.total = 0;
@@ -103,7 +105,7 @@ const useTaskListStore = create<TaskListState>()(
         try {
           await requestDeleteTasks(ids);
         } catch (error) {
-          toast.error(error instanceof Error ? error.message : '删除任务失败');
+          toast.error(error instanceof Error ? error.message : i18n.t('task.toast.deleteFailed'));
 
           return;
         }
@@ -115,7 +117,7 @@ const useTaskListStore = create<TaskListState>()(
         try {
           await requestClearTasks();
         } catch (error) {
-          toast.error(error instanceof Error ? error.message : '清除任务失败');
+          toast.error(error instanceof Error ? error.message : i18n.t('task.toast.clearFailed'));
 
           return;
         }
@@ -127,7 +129,7 @@ const useTaskListStore = create<TaskListState>()(
         try {
           await requestPauseTasks(ids);
         } catch (error) {
-          toast.error(error instanceof Error ? error.message : '暂停任务失败');
+          toast.error(error instanceof Error ? error.message : i18n.t('task.toast.pauseFailed'));
 
           return;
         }
@@ -139,7 +141,7 @@ const useTaskListStore = create<TaskListState>()(
         try {
           await requestStartTasks(ids);
         } catch (error) {
-          toast.error(error instanceof Error ? error.message : '开始任务失败');
+          toast.error(error instanceof Error ? error.message : i18n.t('task.toast.startFailed'));
 
           return;
         }
@@ -151,7 +153,7 @@ const useTaskListStore = create<TaskListState>()(
         try {
           await requestRetryTasks(ids);
         } catch (error) {
-          toast.error(error instanceof Error ? error.message : '重试任务失败');
+          toast.error(error instanceof Error ? error.message : i18n.t('task.toast.retryFailed'));
 
           return;
         }

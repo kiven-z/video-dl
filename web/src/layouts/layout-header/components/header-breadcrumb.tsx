@@ -1,6 +1,7 @@
 import type { RouteHandle } from '@/router/access/types';
 
 import { Fragment } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, useMatches } from 'react-router-dom';
 
 import {
@@ -13,17 +14,20 @@ import {
 } from '@/components/ui/breadcrumb';
 
 function CrumbContent({ crumb, current }: { crumb: RouteHandle; current: boolean }) {
+  const { t } = useTranslation();
+  const title = t(crumb.title);
+
   if (current) {
-    return <BreadcrumbPage>{crumb.title}</BreadcrumbPage>;
+    return <BreadcrumbPage>{title}</BreadcrumbPage>;
   }
 
   if (!crumb.path) {
-    return crumb.title;
+    return title;
   }
 
   return (
     <BreadcrumbLink asChild>
-      <Link to={crumb.path}>{crumb.title}</Link>
+      <Link to={crumb.path}>{title}</Link>
     </BreadcrumbLink>
   );
 }

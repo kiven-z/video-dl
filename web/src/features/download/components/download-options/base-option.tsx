@@ -1,6 +1,7 @@
 import type { DownloadOverrides } from '@/features/download/types/download';
 
 import { FolderOpen } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/button';
 import { CardContent } from '@/components/ui/card';
@@ -13,6 +14,7 @@ import { pickDirectory } from '@/features/settings/api';
 import { MERGE_OUTPUT_FORMATS } from '@/features/settings/constants';
 
 function BaseOption() {
+  const { t } = useTranslation();
   const overrides = useProbeResultStore((state) => state.overrides);
   const setOption = useProbeResultStore((state) => state.setOption);
 
@@ -28,16 +30,16 @@ function BaseOption() {
     <CardContent>
       <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Field>
-          <FieldLabel>格式选择器</FieldLabel>
+          <FieldLabel>{t('download.override.format')}</FieldLabel>
           <Input
             type="text"
             value={overrides.format ?? ''}
             onChange={(event) => setOption('format', event.target.value)}
           />
-          <FieldDescription>留空使用全局配置</FieldDescription>
+          <FieldDescription>{t('download.override.useGlobal')}</FieldDescription>
         </Field>
         <Field>
-          <FieldLabel>输出文件格式</FieldLabel>
+          <FieldLabel>{t('download.override.mergeOutputFormat')}</FieldLabel>
           <Select
             value={overrides.mergeOutputFormat}
             onValueChange={(value) => setOption('mergeOutputFormat', value as DownloadOverrides['mergeOutputFormat'])}
@@ -55,7 +57,7 @@ function BaseOption() {
           </Select>
         </Field>
         <Field>
-          <FieldLabel>保存路径</FieldLabel>
+          <FieldLabel>{t('download.override.saveDir')}</FieldLabel>
           <div className="flex gap-2">
             <Input
               className="flex-1"
@@ -63,14 +65,20 @@ function BaseOption() {
               value={overrides.saveDir ?? ''}
               onChange={(event) => setOption('saveDir', event.target.value)}
             />
-            <Button size="icon" title="选择目录" type="button" variant="outline" onClick={handlePickSaveDir}>
+            <Button
+              size="icon"
+              title={t('download.override.pickDirectory')}
+              type="button"
+              variant="outline"
+              onClick={handlePickSaveDir}
+            >
               <FolderOpen className="h-4 w-4" />
             </Button>
           </div>
-          <FieldDescription>留空使用全局配置</FieldDescription>
+          <FieldDescription>{t('download.override.useGlobal')}</FieldDescription>
         </Field>
         <Field>
-          <FieldLabel>限速</FieldLabel>
+          <FieldLabel>{t('download.override.rateLimit')}</FieldLabel>
           <Input
             min={0}
             type="number"
@@ -79,19 +87,19 @@ function BaseOption() {
               setOption('rateLimitKbps', event.target.value === '' ? undefined : Number(event.target.value))
             }
           />
-          <FieldDescription>单位 KiB/s，0 为不限速。留空使用全局配置</FieldDescription>
+          <FieldDescription>{t('download.override.rateLimitHint')}</FieldDescription>
         </Field>
         <Field>
-          <FieldLabel>字幕语言</FieldLabel>
+          <FieldLabel>{t('download.override.subtitleLangs')}</FieldLabel>
           <Input
             type="text"
             value={overrides.subtitleLangs ?? ''}
             onChange={(event) => setOption('subtitleLangs', event.target.value)}
           />
-          <FieldDescription>逗号分隔，如 zh-Hans,en</FieldDescription>
+          <FieldDescription>{t('download.override.subtitleHint')}</FieldDescription>
         </Field>
         <Field>
-          <FieldLabel>音频编码器</FieldLabel>
+          <FieldLabel>{t('download.override.audioCodec')}</FieldLabel>
           <Select
             value={overrides.audioCodec}
             onValueChange={(value) => setOption('audioCodec', value as DownloadOverrides['audioCodec'])}
@@ -100,7 +108,7 @@ function BaseOption() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">不使用</SelectItem>
+              <SelectItem value="">{t('download.override.audioCodecUnset')}</SelectItem>
               <SelectItem value="m4a">M4A</SelectItem>
               <SelectItem value="mp3">MP3</SelectItem>
               <SelectItem value="opus">OPUS</SelectItem>
@@ -113,21 +121,21 @@ function BaseOption() {
             checked={overrides.includeAutoSubtitles ?? false}
             onCheckedChange={(checked) => setOption('includeAutoSubtitles', checked)}
           />
-          <FieldLabel>包含自动字幕</FieldLabel>
+          <FieldLabel>{t('download.override.includeAutoSubtitles')}</FieldLabel>
         </Field>
         <Field orientation="horizontal">
           <Switch
             checked={overrides.embedSubtitles ?? false}
             onCheckedChange={(checked) => setOption('embedSubtitles', checked)}
           />
-          <FieldLabel>嵌入字幕</FieldLabel>
+          <FieldLabel>{t('download.override.embedSubtitles')}</FieldLabel>
         </Field>
         <Field orientation="horizontal">
           <Switch
             checked={overrides.embedThumbnail ?? false}
             onCheckedChange={(checked) => setOption('embedThumbnail', checked)}
           />
-          <FieldLabel>嵌入封面</FieldLabel>
+          <FieldLabel>{t('download.override.embedThumbnail')}</FieldLabel>
         </Field>
       </FieldGroup>
     </CardContent>

@@ -1,4 +1,5 @@
 settings:
+  nav: 设置
   title: 下载设置
   description: 这些默认值对所有站点生效，保存后，新建下载使用这里的值
   storage:

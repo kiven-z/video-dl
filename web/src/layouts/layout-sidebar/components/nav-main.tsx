@@ -1,6 +1,7 @@
 import type { MenuGroup } from '@/router/access/menu';
 
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { NavLink, useLocation } from 'react-router-dom';
 
 import ArrowRightSLine from '~icons/ri/arrow-right-s-line';
@@ -32,6 +33,7 @@ function NavGroup({
   tooltipSide: 'left' | 'right';
   onNavigate: () => void;
 }) {
+  const { t } = useTranslation();
   const routeOpen = item.children.some((sub) => isNavHrefActive(pathname, sub.path));
   const [open, setOpen] = useState(routeOpen);
   const [trackedPath, setTrackedPath] = useState(pathname);
@@ -47,9 +49,9 @@ function NavGroup({
     <Collapsible asChild className="group/collapsible" open={open} onOpenChange={setOpen}>
       <SidebarMenuItem>
         <CollapsibleTrigger asChild>
-          <SidebarMenuButton isActive={routeOpen} tooltip={{ children: item.title, side: tooltipSide }}>
+          <SidebarMenuButton isActive={routeOpen} tooltip={{ children: t(item.title), side: tooltipSide }}>
             {item.icon ? <Icon name={item.icon} /> : null}
-            <span>{item.title}</span>
+            <span>{t(item.title)}</span>
             <ArrowRightSLine className="ms-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90 rtl:rotate-180 rtl:group-data-[state=open]/collapsible:rotate-90" />
           </SidebarMenuButton>
         </CollapsibleTrigger>
@@ -59,7 +61,7 @@ function NavGroup({
               <SidebarMenuSubItem key={subItem.path}>
                 <SidebarMenuSubButton asChild isActive={isNavHrefActive(pathname, subItem.path)}>
                   <NavLink end={subItem.path === '/'} to={subItem.path} onClick={onNavigate}>
-                    <span>{subItem.title}</span>
+                    <span>{t(subItem.title)}</span>
                   </NavLink>
                 </SidebarMenuSubButton>
               </SidebarMenuSubItem>
@@ -72,6 +74,7 @@ function NavGroup({
 }
 
 export function LayoutSidebarNavMain() {
+  const { t } = useTranslation();
   const pathname = useLocation().pathname;
   const { setOpenMobile } = useSidebar();
   const direction = useDirectionPreferencesStore((state) => state.direction);
@@ -98,11 +101,11 @@ export function LayoutSidebarNavMain() {
               <SidebarMenuButton
                 asChild
                 isActive={isNavHrefActive(pathname, item.path)}
-                tooltip={{ children: item.title, side: tooltipSide }}
+                tooltip={{ children: t(item.title), side: tooltipSide }}
               >
                 <NavLink end={item.path === '/'} to={item.path} onClick={() => setOpenMobile(false)}>
                   {item.icon ? <Icon name={item.icon} /> : null}
-                  <span>{item.title}</span>
+                  <span>{t(item.title)}</span>
                 </NavLink>
               </SidebarMenuButton>
             </SidebarMenuItem>

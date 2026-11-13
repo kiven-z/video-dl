@@ -33,7 +33,9 @@ export const useLocalePreferencesStore = create<LocalePreferencesState>()(
       applyToDom: () => {
         const { locale } = get();
 
-        void i18n.changeLanguage(locale);
+        void i18n.changeLanguage(locale).then(() => {
+          document.title = i18n.t('app.name');
+        });
         document.documentElement.lang = locale;
       },
     }),

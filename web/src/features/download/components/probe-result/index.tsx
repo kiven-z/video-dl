@@ -2,6 +2,7 @@ import type { ProbeResult } from '@/features/download/types/probe';
 
 import { ViewIcon } from 'lucide-react';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import Chapters from './chapters';
 import Formats from './formats';
@@ -28,13 +29,14 @@ interface ItemProbeViewProps {
 }
 
 function ProbeResultPage() {
+  const { t } = useTranslation();
   const result = useProbeResultStore((state) => state.result);
 
   if (result == null) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="font-bold">探测结果</CardTitle>
+          <CardTitle className="font-bold">{t('download.result.title')}</CardTitle>
         </CardHeader>
 
         <CardContent>
@@ -52,11 +54,13 @@ function ProbeResultPage() {
 }
 
 function ItemProbeView({ result }: ItemProbeViewProps) {
+  const { t } = useTranslation();
+
   if (result == null) {
     return (
       <Card className="h-220">
         <CardContent className="flex h-full items-center justify-center">
-          <NoData description="请等待条目详情加载完成" title="加载中" />
+          <NoData description={t('download.result.loadingDescription')} title={t('download.result.loadingTitle')} />
         </CardContent>
       </Card>
     );
@@ -65,7 +69,7 @@ function ItemProbeView({ result }: ItemProbeViewProps) {
   return (
     <Card className="h-220">
       <CardHeader>
-        <CardTitle className="font-bold">探测结果</CardTitle>
+        <CardTitle className="font-bold">{t('download.result.title')}</CardTitle>
         <CardDescription className="flex gap-2">
           <Badge>version: {result._version?.version}</Badge>
           <Badge>repository: {result._version?.repository}</Badge>
@@ -75,11 +79,11 @@ function ItemProbeView({ result }: ItemProbeViewProps) {
       <CardContent className="flex h-176 flex-col gap-4 overflow-auto">
         <Tabs defaultValue="overview">
           <TabsList className="sticky top-0 z-10 w-full bg-secondary">
-            <TabsTrigger value="overview">预览</TabsTrigger>
-            <TabsTrigger value="formats">格式</TabsTrigger>
-            <TabsTrigger value="subtitles">字幕</TabsTrigger>
-            <TabsTrigger value="chapters">章节</TabsTrigger>
-            <TabsTrigger value="source">来源</TabsTrigger>
+            <TabsTrigger value="overview">{t('download.result.tabs.overview')}</TabsTrigger>
+            <TabsTrigger value="formats">{t('download.result.tabs.formats')}</TabsTrigger>
+            <TabsTrigger value="subtitles">{t('download.result.tabs.subtitles')}</TabsTrigger>
+            <TabsTrigger value="chapters">{t('download.result.tabs.chapters')}</TabsTrigger>
+            <TabsTrigger value="source">{t('download.result.tabs.source')}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="overview">
@@ -104,6 +108,7 @@ function ItemProbeView({ result }: ItemProbeViewProps) {
 }
 
 function PlaylistProbeView({ result }: PlaylistProbeViewProps) {
+  const { t } = useTranslation();
   const entries = (result.entries ?? []).filter((entry) => entry != null);
 
   const [previewIndex, setPreviewIndex] = useState(0);
@@ -119,7 +124,12 @@ function PlaylistProbeView({ result }: PlaylistProbeViewProps) {
   const invertPlaylistSelection = useProbeResultStore((state) => state.invertPlaylistSelection);
 
   if (entries.length === 0) {
-    return <NoData description="该播放列表没有可用条目。" title="暂无条目" />;
+    return (
+      <NoData
+        description={t('download.result.emptyEntriesDescription')}
+        title={t('download.result.emptyEntriesTitle')}
+      />
+    );
   }
 
   return (
@@ -128,24 +138,24 @@ function PlaylistProbeView({ result }: PlaylistProbeViewProps) {
       <div className="flex items-center justify-between">
         <p className="flex gap-2">
           <Badge variant="secondary">
-            {entries.length} 个条目 / 已选 {selectedUrls.length} 个
+            {t('download.result.entrySummary', { count: entries.length, selected: selectedUrls.length })}
           </Badge>
           <Badge variant="outline">{result.extractor}</Badge>
           <Badge variant="outline">
-            已解析 {parsedCount} / {entries.length}
+            {t('download.result.parsedSummary', { parsed: parsedCount, total: entries.length })}
           </Badge>
-          <Badge variant="destructive">解析失败 {failedEntryUrls.length}</Badge>
+          <Badge variant="destructive">{t('download.result.failedSummary', { count: failedEntryUrls.length })}</Badge>
         </p>
 
         <ButtonGroup>
           <Button disabled={entries.length === 0} variant="secondary" onClick={selectAllPlaylistEntries}>
-            全选
+            {t('download.result.selectAll')}
           </Button>
           <Button disabled={entries.length === 0} variant="secondary" onClick={clearPlaylistSelection}>
-            全不选
+            {t('download.result.selectNone')}
           </Button>
           <Button disabled={entries.length === 0} variant="secondary" onClick={invertPlaylistSelection}>
-            反选
+            {t('download.result.invert')}
           </Button>
         </ButtonGroup>
       </div>
@@ -188,7 +198,11 @@ function PlaylistProbeView({ result }: PlaylistProbeViewProps) {
                         </label>
 
                         {/* 预览按钮 */}
-                        <Button aria-label="预览" variant="ghost" onClick={() => setPreviewIndex(index)}>
+                        <Button
+                          aria-label={t('download.result.preview')}
+                          variant="ghost"
+                          onClick={() => setPreviewIndex(index)}
+                        >
                           <ViewIcon />
                         </Button>
                       </div>

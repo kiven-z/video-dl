@@ -1,6 +1,7 @@
 import type { DownloadTask } from '../types';
 
 import { PauseIcon, PlayIcon, RotateCcwIcon, Trash2Icon } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -14,6 +15,7 @@ interface TaskItemProps {
 }
 
 function TaskItem({ task }: TaskItemProps) {
+  const { t } = useTranslation();
   const remove = useTaskListStore((state) => state.remove);
   const pause = useTaskListStore((state) => state.pause);
   const start = useTaskListStore((state) => state.start);
@@ -30,7 +32,7 @@ function TaskItem({ task }: TaskItemProps) {
         <p className="max-w-[80%] text-sm wrap-break-word text-muted-foreground">{task.filename}</p>
 
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-          <Badge>{task.status}</Badge>
+          <Badge>{t(`task.status.${task.status}`)}</Badge>
           <span>{task.stage}</span>
 
           <span className="flex min-w-40 flex-1 items-center gap-2">
@@ -62,7 +64,7 @@ function TaskItem({ task }: TaskItemProps) {
         {task.status === 'queued' || task.status === 'running' ? (
           <Button
             size="icon-sm"
-            title="暂停"
+            title={t('task.action.pause')}
             type="button"
             variant="outline"
             onClick={() => {
@@ -76,7 +78,7 @@ function TaskItem({ task }: TaskItemProps) {
         {task.status === 'paused' ? (
           <Button
             size="icon-sm"
-            title="开始"
+            title={t('task.action.start')}
             type="button"
             variant="outline"
             onClick={() => {
@@ -90,7 +92,7 @@ function TaskItem({ task }: TaskItemProps) {
         {task.status === 'failed' ? (
           <Button
             size="icon-sm"
-            title="重试"
+            title={t('task.action.retry')}
             type="button"
             variant="secondary"
             onClick={() => {
@@ -103,7 +105,7 @@ function TaskItem({ task }: TaskItemProps) {
 
         <Button
           size="icon-sm"
-          title="删除"
+          title={t('task.action.delete')}
           type="button"
           variant="destructive"
           onClick={() => {

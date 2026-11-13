@@ -7,25 +7,25 @@ export const staticRoutes: AppRoute[] = [
     name: 'Download',
     path: '/',
     component: '/download/index',
-    meta: { title: '下载', icon: 'ri:download-line' },
+    meta: { title: 'download.title', icon: 'ri:download-line' },
   },
   {
     name: 'Task',
     path: '/tasks',
     component: '/task/index',
-    meta: { title: '任务', icon: 'ri:list-check' },
+    meta: { title: 'task.title', icon: 'ri:list-check' },
   },
   {
     name: 'SupportedPlatforms',
     path: '/platforms',
     component: '/platforms/index',
-    meta: { title: '支持平台', icon: 'ri:global-line' },
+    meta: { title: 'platforms.title', icon: 'ri:global-line' },
   },
   {
     name: 'Settings',
     path: '/settings',
     component: '/settings/index',
-    meta: { title: '设置', icon: 'ri:settings-3-line' },
+    meta: { title: 'settings.nav', icon: 'ri:settings-3-line' },
   },
 ];
 

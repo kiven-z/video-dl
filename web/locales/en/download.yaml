@@ -2,11 +2,102 @@ download:
   title: Download
   description: Paste a video or playlist link, parse it, then add it to the queue
   url:
-    title: Link
-    description: One address
     probe: Parse
+    required: Enter a URL
+  toast:
+    probeOk: Parsed
+    probeFailed: Failed to parse
+    selectEntry: Select at least one playlist entry
+    probeFirst: Parse a URL first
+    enqueueOk: Download requested
+    enqueueFailed: Failed to request the download
+  duplicate:
+    title: Duplicate URLs
+    description: This playlist contains duplicate URLs, which may download the same video more than once
+  action:
+    clearOverrides: Clear overrides
+    download: Download
+  override:
+    title: Override local settings
+    description: These values override the global settings for this download only
+    base: General
+    private: Privacy
+    useGlobal: Leave empty to use the global settings
+    format: Format selector
+    mergeOutputFormat: Output format
+    saveDir: Save path
+    pickDirectory: Choose folder
+    rateLimit: Rate limit
+    rateLimitHint: KiB/s. 0 means unlimited. Leave empty to use the global settings
+    subtitleLangs: Subtitle languages
+    subtitleHint: Comma-separated, for example zh-Hans,en
+    audioCodec: Audio codec
+    audioCodecUnset: Do not use
+    includeAutoSubtitles: Include automatic subtitles
+    embedSubtitles: Embed subtitles
+    embedThumbnail: Embed thumbnail
+    username: Username
+    password: Password
+    cookieFile: Cookie file
+    pickFile: Choose file
+    cookiesFromBrowser: Read cookies from browser
+    videoPassword: Video password
   result:
+    title: Probe result
+    loadingTitle: Loading
+    loadingDescription: Wait until the entry details finish loading
+    emptyEntriesTitle: No entries
+    emptyEntriesDescription: This playlist has no entries.
+    entrySummary: '{{count}} entries / {{selected}} selected'
+    parsedSummary: 'Parsed {{parsed}} / {{total}}'
+    failedSummary: 'Failed {{count}}'
+    selectAll: Select all
+    selectNone: Select none
+    invert: Invert
+    preview: Preview
+    tabs:
+      overview: Overview
+      formats: Formats
+      subtitles: Subtitles
+      chapters: Chapters
+      source: Source
     defaultFormat: Default format
+    overview:
+      extractor: Extractor
+      format: Format
+      uploader: Uploader
+      uploaderId: Account
+      duration: Duration
+      uploadedAt: Uploaded at
+      uploadDate: Upload date
+      views: Views
+      likes: Likes
+      comments: Comments
+      tags: Tags
+      description: Description
+    chapters:
+      emptyTitle: No chapters
+      emptyDescription: No chapter information
+      title: Chapters
+      count: '{{count}} chapters'
+      duration: 'Duration: {{duration}}'
+    source:
+      type: Type
+      id: Id
+      displayId: Display id
+      extractor: Extractor
+      extractorKey: Extractor key
+      domain: Domain
+      urlBasename: URL basename
+      playlist: Playlist
+      playlistIndex: Playlist index
+      timestamp: Timestamp
+      webpageUrl: Webpage URL
+      originalUrl: Original URL
+      formatId: Format id
+      ext: Extension
+      ytdlpVersion: yt-dlp version
+      ytdlpRepository: yt-dlp repository
     formats:
       overview: Overview
       av: Audio & video
@@ -34,7 +125,3 @@ download:
       language: Language code
       name: Name
       ext: Format
-  options:
-    title: Options for this download
-    description: Starts from your settings. Changes here apply only to this submission
-    enqueue: Add to queue
