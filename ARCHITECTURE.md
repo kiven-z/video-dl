@@ -86,15 +86,15 @@ flowchart LR
 
 ### 分层约束
 
-| 层                   | 职责                   | 禁止                             |
-| ------------------- | -------------------- | ------------------------------ |
-| `app`               | 建 app、挂载、生命周期        | 业务逻辑、直接读写文件                    |
-| `feature/*/router`  | 解析参数、调用 service、返回响应 | 写 yt-dlp 选项、直接读写 JSON          |
-| `feature/*/service` | 业务编排                 | 直接 import 其它 feature           |
-| `domain`            | 契约与校验                | import fastapi / yt_dlp / 内部模块 |
-| `lib`               | 无状态工具                | 出现领域模型、读写数据目录                  |
-| `store`             | 原子读写 JSON            | 定义模型、做校验、抛 HTTP 语义             |
-| `task/scheduler`    | 调度与线程                | 直接构造 yt-dlp 选项                 |
+| 层                  | 职责                             | 禁止                               |
+|---------------------|----------------------------------|------------------------------------|
+| `app`               | 建 app、挂载、生命周期           | 业务逻辑、直接读写文件             |
+| `feature/*/router`  | 解析参数、调用 service、返回响应 | 写 yt-dlp 选项、直接读写 JSON      |
+| `feature/*/service` | 业务编排                         | 直接 import 其它 feature           |
+| `domain`            | 契约与校验                       | import fastapi / yt_dlp / 内部模块 |
+| `lib`               | 无状态工具                       | 出现领域模型、读写数据目录         |
+| `store`             | 原子读写 JSON                    | 定义模型、做校验、抛 HTTP 语义     |
+| `task/scheduler`    | 调度与线程                       | 直接构造 yt-dlp 选项               |
 
 ## 接口规范
 
@@ -105,24 +105,33 @@ flowchart LR
 - 不使用查询参数传复杂结构；列表过滤只允许简单标量。
 - 时间统一为 ISO 8601 UTC 字符串，例如 `2026-01-01T00:00:00Z`。
 
-| 方法    | 路径                       | 说明              |
-| ----- | ------------------------ | --------------- |
-| `GET` | `/api/health`            | 服务状态与 yt-dlp 版本 |
+| 方法  | 路径          | 说明                   |
+|-------|---------------|------------------------|
+| `GET` | `/api/health` | 服务状态与 yt-dlp 版本 |
 
 ### 全局异常处理
 
-后端需要添加全局异常处理，定义一个业务异常基类，再按错误码写子类，业务代码里 `raise`，在 `app.py` 里统一捕获。异常放 `domain/errors.py`，只有 router / app 才能碰 FastAPI。
+后端需要添加全局异常处理，定义一个业务异常基类，再按错误码写子类，业务代码里 `raise`，在 `app.py` 里统一捕获。异常放
+`domain/errors.py`，只有 router / app 才能碰 FastAPI。
+
+### 字段校验处理
+
+后端做字段校验处理，Python返回格式如下：
+
+```
+错误类型“literal_error”，“msg”`合成就是“错误类型：literal_error，Input should be 'm4a', 'mp3', 'opus' or 'flac”
+```
 
 ### 成功与错误
 
 响应体固定为四个字段，成功与失败结构一致：
 
-| 字段 | 类型 | 说明 |
-| --- | --- | --- |
-| `success` | `boolean` | 业务结果，与 HTTP 状态码一致 |
-| `code` | `string` | 成功为 `SUCCESS`，失败取值见《错误码》|
-| `message` | `string` | 失败时可直接展示 |
-| `data` | `any` | 成功时为业务数据；失败时为 `null` |
+| 字段      | 类型      | 说明                                   |
+|-----------|-----------|----------------------------------------|
+| `success` | `boolean` | 业务结果，与 HTTP 状态码一致           |
+| `code`    | `string`  | 成功为 `SUCCESS`，失败取值见《错误码》 |
+| `message` | `string`  | 失败时可直接展示                       |
+| `data`    | `any`     | 成功时为业务数据；失败时为 `null`      |
 
 - 不使用 HTTP `200` 包裹业务失败。
 - 成功固定 `success: true`，HTTP `200` / `201` / `202`。
@@ -160,13 +169,13 @@ flowchart LR
 
 ### 错误码
 
-| code | 状态码 | 场景 |
-| --- | --- | --- |
-| `SUCCESS` | `200` / `201` / `202` | 成功 |
-| `VALIDATION_FAILED` | `422` | 请求体不符合契约 |
-| `SETTINGS_INVALID` | `422` | 设置跨字段校验失败 |
-| `NOT_FOUND` | `404` | 资源或路径不存在 |
-| `TOOL_MISSING` | `500` | ffmpeg / 文件选择器不可用 |
-| `UPSTREAM_FAILED` | `502` | yt-dlp 提取或下载失败 |
-| `TASK_NOT_CANCELABLE` | `409` | 任务已进入终态 |
-| `INTERNAL` | `500` | 未分类的服务端错误 |
+| code                  | 状态码                | 场景                      |
+|-----------------------|-----------------------|---------------------------|
+| `SUCCESS`             | `200` / `201` / `202` | 成功                      |
+| `VALIDATION_FAILED`   | `422`                 | 请求体不符合契约          |
+| `SETTINGS_INVALID`    | `422`                 | 设置跨字段校验失败        |
+| `NOT_FOUND`           | `404`                 | 资源或路径不存在          |
+| `TOOL_MISSING`        | `500`                 | ffmpeg / 文件选择器不可用 |
+| `UPSTREAM_FAILED`     | `502`                 | yt-dlp 提取或下载失败     |
+| `TASK_NOT_CANCELABLE` | `409`                 | 任务已进入终态            |
+| `INTERNAL`            | `500`                 | 未分类的服务端错误        |

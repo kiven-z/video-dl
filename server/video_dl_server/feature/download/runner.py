@@ -34,9 +34,6 @@ class DownloadRunner:
         self._pump()
         return tasks
 
-    def list_tasks(self) -> list[DownloadTask]:
-        return self._store.list_tasks()
-
     def _pump(self) -> None:
         with self._lock:
             limit = self._limit

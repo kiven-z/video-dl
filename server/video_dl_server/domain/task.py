@@ -1,6 +1,6 @@
 from typing import Literal
 
-from video_dl_server.domain.api.response import ApiModel
+from video_dl_server.domain.api.response import ApiModel, PageQuery
 
 DownloadStatus = Literal["queued", "running", "success", "failed"]
 
@@ -21,3 +21,10 @@ class DownloadTask(ApiModel):
     fragment_count: int | None = None
     created_at: str
     updated_at: str
+
+
+class DownloadTaskQuery(PageQuery):
+    url: str | None = None
+    status: DownloadStatus | None = None
+    title: str | None = None
+    filename: str | None = None

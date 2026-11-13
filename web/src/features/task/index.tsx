@@ -1,14 +1,155 @@
+import type { DownloadTask } from '@/features/task/types';
+
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import TaskItem from './components/task-item';
+
+import { DataTablePagination } from '@/components/table/data-table';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useTaskListStore } from '@/features/task/store';
+
+interface TaskFilters {
+  url: string;
+  title: string;
+  filename: string;
+  status: '' | DownloadTask['status'];
+}
+
+const EMPTY_FILTERS: TaskFilters = {
+  url: '',
+  title: '',
+  filename: '',
+  status: '',
+};
 
 export default function TaskPage() {
   const { t } = useTranslation();
 
+  const [filters, setFilters] = useState<TaskFilters>(EMPTY_FILTERS);
+
+  const tasks = useTaskListStore((state) => state.tasks);
+  const total = useTaskListStore((state) => state.total);
+  const query = useTaskListStore((state) => state.query);
+  const search = useTaskListStore((state) => state.search);
+  const setPage = useTaskListStore((state) => state.setPage);
+  const setPageSize = useTaskListStore((state) => state.setPageSize);
+
+  useEffect(() => {
+    void search({});
+  }, [search]);
+
   return (
-    <section className="flex flex-col gap-4">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold">{t('task.title')}</h1>
-        <p className="text-sm text-muted-foreground">{t('task.description')}</p>
-      </div>
-    </section>
+    <Card>
+      <CardHeader>
+        <CardTitle> {t('task.title')}</CardTitle>
+        <CardDescription>{t('task.description')} </CardDescription>
+      </CardHeader>
+
+      <CardContent>
+        <form
+          className="mb-4 flex flex-col gap-3"
+          onReset={() => {
+            setFilters(EMPTY_FILTERS);
+            void search({});
+          }}
+          onSubmit={(event) => {
+            event.preventDefault();
+            void search({
+              url: filters.url,
+              title: filters.title,
+              filename: filters.filename,
+              status: filters.status || undefined,
+            });
+          }}
+        >
+          <FieldGroup className="grid grid-cols-1 items-center gap-x-4 gap-y-3 md:grid-cols-2 lg:grid-cols-4">
+            <Field>
+              <FieldLabel>地址</FieldLabel>
+              <Input
+                value={filters.url}
+                onChange={(event) => {
+                  setFilters((current) => ({ ...current, url: event.target.value }));
+                }}
+              />
+            </Field>
+            <Field>
+              <FieldLabel>标题</FieldLabel>
+              <Input
+                value={filters.title}
+                onChange={(event) => {
+                  setFilters((current) => ({ ...current, title: event.target.value }));
+                }}
+              />
+            </Field>
+
+            <Field>
+              <FieldLabel>状态</FieldLabel>
+              <Select
+                value={filters.status}
+                onValueChange={(status: TaskFilters['status']) => {
+                  setFilters((current) => ({ ...current, status }));
+                }}
+              >
+                <SelectTrigger className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="">全部</SelectItem>
+                  <SelectItem value="queued">排队中</SelectItem>
+                  <SelectItem value="running">运行中</SelectItem>
+                  <SelectItem value="success">成功</SelectItem>
+                  <SelectItem value="failed">失败</SelectItem>
+                </SelectContent>
+              </Select>
+            </Field>
+
+            <Field>
+              <FieldLabel>文件名</FieldLabel>
+              <Input
+                value={filters.filename}
+                onChange={(event) => {
+                  setFilters((current) => ({ ...current, filename: event.target.value }));
+                }}
+              />
+            </Field>
+          </FieldGroup>
+
+          <div>
+            <Button type="submit">查询</Button>
+            <Button type="reset" variant="outline">
+              重置
+            </Button>
+            <Button variant="destructive">清除全部记录</Button>
+          </div>
+        </form>
+
+        <div className="h-[52vh] overflow-auto">
+          {tasks.map((item) => (
+            <TaskItem key={item.id} task={item} />
+          ))}
+        </div>
+      </CardContent>
+
+      <CardFooter>
+        <DataTablePagination
+          pagination={{
+            total,
+            pageSize: query.pageSize,
+            currentPage: query.pageIndex,
+          }}
+          onPageCurrentChange={(pageIndex) => {
+            void setPage(pageIndex);
+          }}
+          onPageSizeChange={(pageSize) => {
+            void setPageSize(pageSize);
+          }}
+        />
+      </CardFooter>
+    </Card>
   );
 }

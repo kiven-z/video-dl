@@ -1,13 +1,13 @@
-from typing import Any, cast
+from typing import Annotated, Any, cast
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 from yt_dlp import YoutubeDL
 from yt_dlp.utils import DownloadError
 
 from video_dl_server.config import Config
-from video_dl_server.domain.api.response import ApiResponse
+from video_dl_server.domain.api.response import ApiResponse, Page, PageQuery
 from video_dl_server.domain.settings import Settings
-from video_dl_server.domain.task import DownloadTask
+from video_dl_server.domain.task import DownloadTask, DownloadTaskQuery
 from video_dl_server.domain.ydl import DownloadRequest, YdlDownload, YdlProbe
 from video_dl_server.feature.download.runner import DownloadRunner
 from video_dl_server.store.settings_store import load_settings
@@ -18,6 +18,7 @@ def create_download_router(config: Config) -> APIRouter:
     router = APIRouter()
     runner = DownloadRunner(DownloadStore(config.database_path))
     runner.recover()
+    store = DownloadStore(config.database_path)
 
     @router.post("/probe")
     def probe_url(body: YdlProbe) -> ApiResponse[dict[str, Any]]:
@@ -52,6 +53,12 @@ def create_download_router(config: Config) -> APIRouter:
 
     @router.get("/downloads")
     def list_downloads() -> ApiResponse[list[DownloadTask]]:
-        return ApiResponse(data=runner.list_tasks())
+        return ApiResponse(data=store.list_tasks())
+
+    @router.get("/downloads/page")
+    def list_downloads_page(
+        query: Annotated[DownloadTaskQuery, Query()],
+    ) -> ApiResponse[Page[DownloadTask]]:
+        return ApiResponse(data=store.list_tasks_page(query))
 
     return router

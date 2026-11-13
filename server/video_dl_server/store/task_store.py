@@ -8,7 +8,8 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
-from video_dl_server.domain.task import DownloadTask
+from video_dl_server.domain.api.response import Page
+from video_dl_server.domain.task import DownloadTask, DownloadTaskQuery
 
 _PROGRESS_COLUMNS = frozenset(
     {
@@ -139,6 +140,49 @@ class DownloadStore:
                 """
             ).fetchall()
         return [_task(row) for row in rows]
+
+    def list_tasks_page(self, query: DownloadTaskQuery) -> Page[DownloadTask]:
+        params: list[object] = []
+        if query.url:
+            params.append(query.url)
+        if query.status:
+            params.append(query.status)
+        if query.title:
+            params.append(query.title)
+        if query.filename:
+            params.append(query.filename)
+
+        where = f"""
+            WHERE 1 = 1
+            {"AND url = ?" if query.url else ""}
+            {"AND status = ?" if query.status else ""}
+            {"AND title = ?" if query.title else ""}
+            {"AND filename = ?" if query.filename else ""}
+        """
+        offset = (query.page_index - 1) * query.page_size
+
+        with self._lock:
+            total = self._conn.execute(
+                f"SELECT COUNT(*) FROM download_task {where}",
+                params,
+            ).fetchone()[0]
+            rows = self._conn.execute(
+                f"""
+                SELECT {_TASK_COLUMNS}
+                FROM download_task
+                {where}
+                ORDER BY created_at DESC, rowid ASC
+                LIMIT ? OFFSET ?
+                """,
+                (*params, query.page_size, offset),
+            ).fetchall()
+
+        return Page(
+            list=[_task(row) for row in rows],
+            total=int(total),
+            page_no=query.page_index,
+            page_size=query.page_size,
+        )
 
     def claim(self, limit: int) -> list[tuple[DownloadTask, dict[str, Any]]]:
         """把空出来的 queued 行标成 running，并返回这些行和选项。"""

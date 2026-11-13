@@ -1,0 +1,93 @@
+import type { DownloadTask, TaskQuery } from '../types';
+
+import { toast } from 'sonner';
+import { create } from 'zustand';
+import { immer } from 'zustand/middleware/immer';
+
+import { requestTaskPage } from '../api';
+
+interface TaskListState {
+  loading: boolean;
+  tasks: DownloadTask[];
+  total: number;
+  query: TaskQuery;
+  search: (filters: Omit<TaskQuery, 'pageIndex' | 'pageSize'>) => Promise<void>;
+  setPage: (pageIndex: number) => Promise<void>;
+  setPageSize: (pageSize: number) => Promise<void>;
+}
+
+let requestId = 0;
+
+const useTaskListStore = create<TaskListState>()(
+  immer((set, get) => {
+    const load = async (query: TaskQuery) => {
+      const current = ++requestId;
+
+      set((state) => {
+        state.loading = true;
+        state.query = query;
+      });
+
+      try {
+        const page = await requestTaskPage(query);
+
+        if (current !== requestId) {
+          return;
+        }
+
+        set((state) => {
+          state.tasks = page.list;
+          state.total = page.total;
+          state.query.pageIndex = page.pageNo;
+          state.query.pageSize = page.pageSize;
+        });
+      } catch (error) {
+        if (current !== requestId) {
+          return;
+        }
+
+        toast.error(error instanceof Error ? error.message : '加载任务失败');
+        set((state) => {
+          state.tasks = [];
+          state.total = 0;
+        });
+      } finally {
+        if (current === requestId) {
+          set((state) => {
+            state.loading = false;
+          });
+        }
+      }
+    };
+
+    return {
+      loading: false,
+      tasks: [],
+      total: 0,
+      query: {
+        url: undefined,
+        title: undefined,
+        filename: undefined,
+        status: undefined,
+        pageIndex: 1,
+        pageSize: 10,
+      },
+
+      search: async (filters) => {
+        const { pageSize } = get().query;
+
+        await load({ ...filters, pageIndex: 1, pageSize });
+      },
+
+      setPage: async (pageIndex) => {
+        await load({ ...get().query, pageIndex });
+      },
+
+      setPageSize: async (pageSize) => {
+        await load({ ...get().query, pageIndex: 1, pageSize });
+      },
+    };
+  })
+);
+
+export { useTaskListStore };
