@@ -2,7 +2,7 @@ from typing import Literal
 
 from pydantic import Field, field_validator
 
-from video_dl_server.domain.api.response import ApiModel, PageQuery
+from video_dl_server.domain.api.response import ApiModel
 
 
 class DownloadOverrides(ApiModel):
@@ -31,9 +31,7 @@ class DownloadRequest(ApiModel):
     @field_validator("urls")
     @classmethod
     def _require_urls(cls, value: list[str]) -> list[str]:
-        urls = [url.strip() for url in value if url.strip()]
+        urls = [url for url in value if url]
         if not urls:
             raise ValueError("urls 不能为空")
         return urls
-
-    

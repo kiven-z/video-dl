@@ -37,7 +37,7 @@ function DownloadPage() {
 
       urls = selectedUrls;
     } else {
-      const url = (result?.webpage_url ?? result?.url)?.trim();
+      const url = result?.webpage_url ?? result?.url;
 
       if (!url) {
         toast.error('请先解析下载地址');

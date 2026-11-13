@@ -5,7 +5,7 @@ from yt_dlp import YoutubeDL
 from yt_dlp.utils import DownloadError
 
 from video_dl_server.config import Config
-from video_dl_server.domain.api.response import ApiResponse, Page, PageQuery
+from video_dl_server.domain.api.response import ApiResponse, Page
 from video_dl_server.domain.settings import Settings
 from video_dl_server.domain.task import DownloadTask, DownloadTaskQuery
 from video_dl_server.domain.ydl import DownloadRequest, YdlDownload, YdlProbe

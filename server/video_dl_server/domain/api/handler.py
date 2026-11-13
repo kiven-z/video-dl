@@ -22,7 +22,19 @@ def install_exception_handlers(app: FastAPI) -> None:
     async def validation_error(
         request: Request, exc: RequestValidationError
     ) -> JSONResponse:
-        return _error(422, "请求参数不合法")
+        body = ApiResponse[list[str]](
+            code=422,
+            message="请求参数不合法",
+            data=[
+                f"错误类型{index}：{item['type']}，{item['msg']}"
+                for index, item in enumerate(exc.errors(), start=1)
+            ],
+            success=False,
+        )
+        return JSONResponse(
+            status_code=422,
+            content=body.model_dump(by_alias=True, mode="json"),
+        )
 
     @app.exception_handler(HTTPException)
     async def http_error(request: Request, exc: HTTPException) -> JSONResponse:

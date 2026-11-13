@@ -7,7 +7,11 @@ T = TypeVar("T")
 
 
 class ApiModel(BaseModel):
-    model_config = ConfigDict(alias_generator=to_camel, populate_by_name=True)
+    model_config = ConfigDict(
+        alias_generator=to_camel,
+        populate_by_name=True,
+        str_strip_whitespace=True,
+    )
 
 
 class ApiResponse(ApiModel, Generic[T]):
@@ -15,6 +19,7 @@ class ApiResponse(ApiModel, Generic[T]):
     message: str = ""
     data: T
     success: bool = True
+
 
 class PageQuery(ApiModel):
     page_index: int = Field(default=1, ge=1)
