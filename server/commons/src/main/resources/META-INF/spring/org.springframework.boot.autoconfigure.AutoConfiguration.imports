@@ -1,2 +1,2 @@
-com.auth.common.web.autoconfigure.CommonWebAutoConfiguration
-com.auth.common.webdoc.OpenApiDocConfig
+com.dlp.common.web.autoconfigure.CommonWebAutoConfiguration
+com.dlp.common.webdoc.OpenApiDocConfig

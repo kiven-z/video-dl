@@ -1,6 +1,12 @@
 spring:
   application:
     name: video-dl
+  datasource:
+    url: jdbc:sqlite:${VIDEO_DL_DATABASE:${VIDEO_DL_DATA_DIR}?journal_mode=WAL&busy_timeout=5000
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      pool-name: video-dl
+      maximum-pool-size: 1
   jackson:
     time-zone: UTC
     serialization:
@@ -9,13 +15,8 @@ spring:
 server:
   port: 8787
 
-# 进程路径。环境变量覆盖默认值，供本机和容器使用同一套配置
-# 数据库、设置文件、下载目录、临时目录留空时，落在 data-dir 下面
-# 同时下载数、分片并发、代理和画质在设置文件里，不写在这里
 video-dl:
-  data-dir: ${VIDEO_DL_DATA_DIR:./data}
-  database: ${VIDEO_DL_DATABASE:}
-  settings: ${VIDEO_DL_SETTINGS:}
-  download-dir: ${VIDEO_DL_DOWNLOAD_DIR:}
-  temp-dir: ${VIDEO_DL_TEMP_DIR:}
+  database: ${VIDEO_DL_DATABASE:./data/video-dl.sqlite}
+  download-dir: ${VIDEO_DL_DOWNLOAD_DIR:./data/download}
+  temp-dir: ${VIDEO_DL_TEMP_DIR:./data/temp}
   yt-dlp: ${YT_DLP_PATH:yt-dlp}

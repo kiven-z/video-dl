@@ -11,9 +11,7 @@ run() {
 }
 
 echo "==> server"
-cd "${root}/server"
-run uvx ruff format .
-run uvx ruff check --fix .
+run "${root}/server/spring-format.sh"
 
 echo "==> web"
 cd "${root}/web"
