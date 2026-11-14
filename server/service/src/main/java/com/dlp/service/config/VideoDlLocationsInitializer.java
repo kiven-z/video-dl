@@ -1,11 +1,10 @@
 package com.dlp.service.config;
 
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.io.FileUtils;
-import org.springframework.boot.ApplicationArguments;
-import org.springframework.boot.ApplicationRunner;
-import org.springframework.context.annotation.Configuration;
+import org.jetbrains.annotations.NotNull;
+import org.springframework.context.ApplicationContextInitializer;
+import org.springframework.context.ConfigurableApplicationContext;
 
 import java.io.File;
 import java.io.IOException;
@@ -15,25 +14,28 @@ import java.io.IOException;
  *
  * @author Bunny
  */
-@RequiredArgsConstructor
 @Slf4j
-@Configuration
-public class VideoDlLocationsInitializer implements ApplicationRunner {
+public class VideoDlLocationsInitializer
+		implements ApplicationContextInitializer<@NotNull ConfigurableApplicationContext> {
 
-	private final com.dlp.service.config.VideoDlProperties videoDlProperties;
+	private static String require(String value, String name) {
+		if (value == null || value.isBlank()) {
+			throw new IllegalStateException("Missing property: " + name);
+		}
+		return value;
+	}
 
 	@Override
-	public void run(ApplicationArguments args) {
-		File database = new File(videoDlProperties.getDatabase());
-		File downloadDir = new File(videoDlProperties.getDownloadDir());
-		File tempDir = new File(videoDlProperties.getTempDir());
+	public void initialize(ConfigurableApplicationContext context) {
+		var env = context.getEnvironment();
+		File database = new File(require(env.getProperty("video-dl.database"), "video-dl.database"));
+		File downloadDir = new File(require(env.getProperty("video-dl.download-dir"), "video-dl.download-dir"));
+		File tempDir = new File(require(env.getProperty("video-dl.temp-dir"), "video-dl.temp-dir"));
 
 		try {
-			// Create the database file
 			FileUtils.touch(database);
 			log.info("Created database file: {}", database);
 
-			// Create directories
 			FileUtils.forceMkdir(downloadDir);
 			log.info("Created download directory: {}", downloadDir);
 
@@ -41,8 +43,7 @@ public class VideoDlLocationsInitializer implements ApplicationRunner {
 			log.info("Created temp directory: {}", tempDir);
 		}
 		catch (IOException e) {
-			log.error("Failed to initialize paths: {}", e.getMessage());
-			throw new RuntimeException(e);
+			throw new IllegalStateException("Failed to initialize paths", e);
 		}
 	}
 

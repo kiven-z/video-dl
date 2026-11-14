@@ -1,5 +1,6 @@
 package com.dlp.service;
 
+import com.dlp.service.config.VideoDlLocationsInitializer;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.scheduling.annotation.EnableAsync;
@@ -9,7 +10,10 @@ import org.springframework.scheduling.annotation.EnableAsync;
 public class DlServerApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(DlServerApplication.class, args);
+		SpringApplication application = new SpringApplication(DlServerApplication.class);
+		application.addInitializers(new VideoDlLocationsInitializer());
+
+		application.run(args);
 	}
 
 }

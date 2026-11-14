@@ -51,8 +51,8 @@ public class ControllerStringParamTrimConfig {
 	 */
 	@Bean
 	public JsonMapperBuilderCustomizer stringTrimJacksonCustomizer() {
-		return builder -> builder.addModule(
-				new SimpleModule().addDeserializer(String.class, new TrimmingStringDeserializer()));
+		return builder -> builder
+			.addModule(new SimpleModule().addDeserializer(String.class, new TrimmingStringDeserializer()));
 	}
 
 }
