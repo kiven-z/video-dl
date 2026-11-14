@@ -1,19 +1,22 @@
 package com.dlp.common.core.utils;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.*;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import lombok.experimental.UtilityClass;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.JavaType;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.cfg.DateTimeFeature;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.time.ZoneOffset;
 import java.util.TimeZone;
 
 /**
- * 基于 {@link ObjectMapper} 的 JSON 辅助工具
+ * 基于 {@link JsonMapper} 的 JSON 辅助工具
  *
  * <p>
- * 类内维护默认 ObjectMapper 供无参重载使用，其配置与 Spring HTTP 层的 ObjectMapper 并不完全一致；Spring 服务应优先传入注入的
- * ObjectMapper
+ * 类内维护默认 JsonMapper 供无参重载使用，其配置与 Spring HTTP 层的 JsonMapper 并不完全一致；Spring 服务应优先传入注入的
+ * JsonMapper
  *
  * @author Bunny
  */
@@ -21,21 +24,20 @@ import java.util.TimeZone;
 public class JsonSupport {
 
 	/**
-	 * 无参重载使用的默认 {@link ObjectMapper}，仅包含基础序列化配置
+	 * 无参重载使用的默认 {@link JsonMapper}，仅包含基础序列化配置
 	 */
-	private static final ObjectMapper DEFAULT_MAPPER = createDefaultMapper();
+	private static final JsonMapper DEFAULT_MAPPER = createDefaultMapper();
 
-	private static ObjectMapper createDefaultMapper() {
-		ObjectMapper mapper = new ObjectMapper();
-		mapper.registerModule(new JavaTimeModule());
-		mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
-		mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
-		mapper.setTimeZone(TimeZone.getTimeZone(ZoneOffset.UTC));
-		return mapper;
+	private static JsonMapper createDefaultMapper() {
+		return JsonMapper.builder()
+			.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
+			.configure(DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS, false)
+			.defaultTimeZone(TimeZone.getTimeZone(ZoneOffset.UTC))
+			.build();
 	}
 
 	/**
-	 * 将对象序列化为 JSON 字符串（使用默认 {@link ObjectMapper}）
+	 * 将对象序列化为 JSON 字符串（使用默认 {@link JsonMapper}）
 	 * @param value 待序列化的值
 	 * @return JSON 字符串
 	 */
@@ -44,7 +46,7 @@ public class JsonSupport {
 	}
 
 	/**
-	 * 将 JSON 字符串反序列化为指定类型（使用默认 {@link ObjectMapper}）
+	 * 将 JSON 字符串反序列化为指定类型（使用默认 {@link JsonMapper}）
 	 * @param json JSON 字符串
 	 * @param type 目标类型
 	 * @param <T> 目标类型
@@ -55,7 +57,7 @@ public class JsonSupport {
 	}
 
 	/**
-	 * 将 JSON 字符串解析为 {@link JsonNode}（使用默认 {@link ObjectMapper}）
+	 * 将 JSON 字符串解析为 {@link JsonNode}（使用默认 {@link JsonMapper}）
 	 * @param json JSON 字符串
 	 * @return 解析后的节点
 	 */
@@ -64,7 +66,7 @@ public class JsonSupport {
 	}
 
 	/**
-	 * 将 JSON 字符串解析为对象型 {@link JsonNode}（使用默认 {@link ObjectMapper}）
+	 * 将 JSON 字符串解析为对象型 {@link JsonNode}（使用默认 {@link JsonMapper}）
 	 * @param json JSON 字符串
 	 * @return 对象节点
 	 */
@@ -74,32 +76,32 @@ public class JsonSupport {
 
 	/**
 	 * 将对象序列化为 JSON 字符串
-	 * @param mapper ObjectMapper
+	 * @param mapper JsonMapper
 	 * @param value 待序列化的值
 	 * @return JSON 字符串
 	 */
-	public static String toJson(ObjectMapper mapper, Object value) {
+	public static String toJson(JsonMapper mapper, Object value) {
 		try {
 			return mapper.writeValueAsString(value);
 		}
-		catch (JsonProcessingException ex) {
+		catch (JacksonException ex) {
 			throw new IllegalArgumentException("Failed to serialize value to JSON", ex);
 		}
 	}
 
 	/**
 	 * 将 JSON 字符串反序列化为指定类型
-	 * @param mapper ObjectMapper
+	 * @param mapper JsonMapper
 	 * @param json JSON 字符串
 	 * @param type 目标类型
 	 * @param <T> 目标类型
 	 * @return 反序列化后的对象
 	 */
-	public static <T> T fromJson(ObjectMapper mapper, String json, Class<T> type) {
+	public static <T> T fromJson(JsonMapper mapper, String json, Class<T> type) {
 		try {
 			return mapper.readValue(json, type);
 		}
-		catch (JsonProcessingException ex) {
+		catch (JacksonException ex) {
 			throw new IllegalArgumentException("Failed to deserialize JSON to " + type.getSimpleName(), ex);
 		}
 	}
@@ -117,7 +119,7 @@ public class JsonSupport {
 		try {
 			return DEFAULT_MAPPER.readValue(json, javaType);
 		}
-		catch (JsonProcessingException ex) {
+		catch (JacksonException ex) {
 			throw new IllegalArgumentException("Failed to deserialize JSON to " + rawType.getSimpleName() + "<"
 					+ typeParameter.getSimpleName() + ">", ex);
 		}
@@ -125,26 +127,26 @@ public class JsonSupport {
 
 	/**
 	 * 将 JSON 字符串解析为 {@link JsonNode}
-	 * @param mapper ObjectMapper
+	 * @param mapper JsonMapper
 	 * @param json JSON 字符串
 	 * @return 解析后的节点
 	 */
-	public static JsonNode readTree(ObjectMapper mapper, String json) {
+	public static JsonNode readTree(JsonMapper mapper, String json) {
 		try {
 			return mapper.readTree(json);
 		}
-		catch (JsonProcessingException ex) {
+		catch (JacksonException ex) {
 			throw new IllegalArgumentException("Failed to parse JSON", ex);
 		}
 	}
 
 	/**
 	 * 将 JSON 字符串解析为对象型 {@link JsonNode}
-	 * @param mapper ObjectMapper
+	 * @param mapper JsonMapper
 	 * @param json JSON 字符串
 	 * @return 对象节点
 	 */
-	public static JsonNode readObjectTree(ObjectMapper mapper, String json) {
+	public static JsonNode readObjectTree(JsonMapper mapper, String json) {
 		JsonNode node = readTree(mapper, json);
 		if (!node.isObject()) {
 			throw new IllegalArgumentException("JSON value must be an object");

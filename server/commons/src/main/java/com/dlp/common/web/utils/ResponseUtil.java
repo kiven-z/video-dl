@@ -2,11 +2,11 @@ package com.dlp.common.web.utils;
 
 import com.dlp.common.core.model.response.Result;
 import com.dlp.common.web.exception.ResponseWriteException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.experimental.UtilityClass;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.cfg.DateTimeFeature;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
 import java.time.ZoneOffset;
@@ -22,10 +22,10 @@ public class ResponseUtil {
 
 	public static void out(HttpServletResponse response, Result<?> result) {
 		try {
-			ObjectMapper mapper = new ObjectMapper();
-			mapper.registerModule(new JavaTimeModule());
-			mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
-			mapper.setTimeZone(TimeZone.getTimeZone(ZoneOffset.UTC));
+			JsonMapper mapper = JsonMapper.builder()
+				.configure(DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS, false)
+				.defaultTimeZone(TimeZone.getTimeZone(ZoneOffset.UTC))
+				.build();
 
 			// 设置成UTF-8 否则多语言会显示不出来，多语言是UTF-8格式
 			response.setContentType("application/json;charset=UTF-8");
@@ -34,6 +34,13 @@ public class ResponseUtil {
 			response.setStatus(status);
 
 			mapper.writeValue(response.getWriter(), result);
+		}
+		catch (JacksonException ex) {
+			Throwable cause = ex.getCause();
+			if (cause instanceof IOException ioException) {
+				throw new ResponseWriteException("Failed to write response.", ioException);
+			}
+			throw new ResponseWriteException("Failed to write response.", ex);
 		}
 		catch (IOException e) {
 			throw new ResponseWriteException("Failed to write response.", e);

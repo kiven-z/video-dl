@@ -9,8 +9,9 @@ spring:
       maximum-pool-size: 1
   jackson:
     time-zone: UTC
-    serialization:
-      write-dates-as-timestamps: false
+    datatype:
+      datetime:
+        write-dates-as-timestamps: false
 
 server:
   port: 8787

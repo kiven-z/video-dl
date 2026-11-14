@@ -3,11 +3,12 @@ package com.dlp.common.web.config;
 import com.dlp.common.web.jackson.TrimmingStringDeserializer;
 import org.springframework.beans.propertyeditors.StringTrimmerEditor;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
-import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
+import org.springframework.boot.jackson.autoconfigure.JsonMapperBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.InitBinder;
+import tools.jackson.databind.module.SimpleModule;
 
 /**
  * Trims bound string inputs for web layer where Spring MVC / Jackson apply.
@@ -17,7 +18,7 @@ import org.springframework.web.bind.annotation.InitBinder;
  * <ul>
  * <li>@RequestParam、@ModelAttribute、表单字段等走 {@link WebDataBinder} 的
  * String（{@link StringTrimmerEditor}，与 Spring 一致，基于 trim 语义）</li>
- * <li>@RequestBody 中 JSON 的字符串标量：通过全局 ObjectMapper 注册的
+ * <li>@RequestBody 中 JSON 的字符串标量：通过全局 JsonMapper 注册的
  * {@link TrimmingStringDeserializer}（{@link String#strip()}，含常见 Unicode 空白）</li>
  * </ul>
  * <p>
@@ -45,14 +46,13 @@ public class ControllerStringParamTrimConfig {
 	}
 
 	/**
-	 * 为应用主 ObjectMapper 注册 JSON 字符串反序列化修剪；若需完全自定义 ObjectMapper，可提供同名能力的
-	 * {@link Jackson2ObjectMapperBuilderCustomizer} 或自行注册
-	 * {@link TrimmingStringDeserializer}
+	 * 为应用主 JsonMapper 注册 JSON 字符串反序列化修剪；若需完全自定义 JsonMapper，可提供同名能力的
+	 * {@link JsonMapperBuilderCustomizer} 或自行注册 {@link TrimmingStringDeserializer}
 	 */
 	@Bean
-	public Jackson2ObjectMapperBuilderCustomizer stringTrimJacksonCustomizer() {
-		return jacksonObjectMapperBuilder -> jacksonObjectMapperBuilder.deserializerByType(String.class,
-				new TrimmingStringDeserializer());
+	public JsonMapperBuilderCustomizer stringTrimJacksonCustomizer() {
+		return builder -> builder.addModule(
+				new SimpleModule().addDeserializer(String.class, new TrimmingStringDeserializer()));
 	}
 
 }

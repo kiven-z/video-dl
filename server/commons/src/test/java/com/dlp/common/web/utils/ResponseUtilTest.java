@@ -142,13 +142,12 @@ class ResponseUtilTest {
 	}
 
 	/**
-	 * 测试ObjectMapper配置（JavaTimeModule注册）
+	 * 测试 JsonMapper 写出响应
 	 * <p>
-	 * Test ObjectMapper configuration (JavaTimeModule registration)
+	 * Test JsonMapper response writing
 	 */
 	@Test
 	void testOut_ObjectMapperConfiguration() throws Exception {
-		// 这个测试验证ObjectMapper是否正确配置了JavaTimeModule
 		when(mockResponse.getWriter()).thenReturn(printWriter);
 		when(mockResponse.getStatus()).thenReturn(200);
 

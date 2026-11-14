@@ -1,9 +1,9 @@
 package com.dlp.common.core.utils;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.util.Map;
 
@@ -18,7 +18,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 @DisplayName("JsonSupport JSON 辅助")
 class JsonSupportTest {
 
-	private final ObjectMapper objectMapper = new ObjectMapper();
+	private final JsonMapper objectMapper = JsonMapper.builder().build();
 
 	@Test
 	@DisplayName("toJson(mapper)：将 Map 序列化为 JSON 字符串")
@@ -29,7 +29,7 @@ class JsonSupportTest {
 	}
 
 	@Test
-	@DisplayName("toJson()：使用默认 ObjectMapper 序列化")
+	@DisplayName("toJson()：使用默认 JsonMapper 序列化")
 	void toJson_defaultMapper_serializesValue() {
 		String json = JsonSupport.toJson(Map.of("locale", "zh"));
 
@@ -46,7 +46,7 @@ class JsonSupportTest {
 	}
 
 	@Test
-	@DisplayName("fromJson()：使用默认 ObjectMapper 反序列化")
+	@DisplayName("fromJson()：使用默认 JsonMapper 反序列化")
 	void fromJson_defaultMapper_deserializesValue() {
 		@SuppressWarnings("unchecked")
 		Map<String, String> value = JsonSupport.fromJson("{\"locale\":\"zh\"}", Map.class);
@@ -64,7 +64,7 @@ class JsonSupportTest {
 	}
 
 	@Test
-	@DisplayName("readTree()：使用默认 ObjectMapper 解析合法 JSON")
+	@DisplayName("readTree()：使用默认 JsonMapper 解析合法 JSON")
 	void readTree_defaultMapper_parsesValidJson() {
 		JsonNode node = JsonSupport.readTree("{\"locale\":\"zh\"}");
 
@@ -97,7 +97,7 @@ class JsonSupportTest {
 	}
 
 	@Test
-	@DisplayName("readObjectTree()：使用默认 ObjectMapper 接受 JSON 对象")
+	@DisplayName("readObjectTree()：使用默认 JsonMapper 接受 JSON 对象")
 	void readObjectTree_defaultMapper_acceptsObject() {
 		JsonNode node = JsonSupport.readObjectTree("{\"locale\":\"zh\"}");
 

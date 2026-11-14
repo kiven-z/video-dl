@@ -1,9 +1,9 @@
 package com.dlp.common.web.jackson;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.module.SimpleModule;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.module.SimpleModule;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -13,8 +13,9 @@ import static org.junit.jupiter.api.Assertions.assertNull;
  */
 class TrimmingStringDeserializerTest {
 
-	private final ObjectMapper mapper = new ObjectMapper()
-		.registerModule(new SimpleModule().addDeserializer(String.class, new TrimmingStringDeserializer()));
+	private final JsonMapper mapper = JsonMapper.builder()
+		.addModule(new SimpleModule().addDeserializer(String.class, new TrimmingStringDeserializer()))
+		.build();
 
 	@Test
 	@DisplayName("JSON string values are stripped of leading and trailing whitespace (strip semantics)")
