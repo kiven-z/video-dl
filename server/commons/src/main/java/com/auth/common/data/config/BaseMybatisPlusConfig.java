@@ -18,28 +18,29 @@ import org.springframework.context.annotation.Bean;
  */
 public interface BaseMybatisPlusConfig extends MetaObjectHandler {
 
-	/**
-	 * 配置并注入 MyBatis Plus 拦截器（全应用仅此一处注册外层插件）
-	 * @param extraInnerInterceptors 各模块贡献的 InnerInterceptor
-	 * @return 拦截器
-	 */
-	@Bean
-	default MybatisPlusInterceptor mybatisPlusInterceptor(ObjectProvider<InnerInterceptor> extraInnerInterceptors) {
-		MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();
+    /**
+     * 配置并注入 MyBatis Plus 拦截器（全应用仅此一处注册外层插件）
+     *
+     * @param extraInnerInterceptors 各模块贡献的 InnerInterceptor
+     * @return 拦截器
+     */
+    @Bean
+    default MybatisPlusInterceptor mybatisPlusInterceptor(ObjectProvider<InnerInterceptor> extraInnerInterceptors) {
+        MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();
 
-		// 扩展先挂（数据权限等），保证 count/page SQL 都带范围条件
-		extraInnerInterceptors.orderedStream().forEach(interceptor::addInnerInterceptor);
+        // 扩展先挂（数据权限等），保证 count/page SQL 都带范围条件
+        extraInnerInterceptors.orderedStream().forEach(interceptor::addInnerInterceptor);
 
-		PaginationInnerInterceptor paginationInnerInterceptor = new PaginationInnerInterceptor();
-		paginationInnerInterceptor.setDbType(DbType.MYSQL);
-		paginationInnerInterceptor.setOptimizeJoin(false);
-		paginationInnerInterceptor.setMaxLimit((long) BatchSizes.SIZE_1000);
-		paginationInnerInterceptor.setOverflow(true);
-		interceptor.addInnerInterceptor(paginationInnerInterceptor);
+        PaginationInnerInterceptor paginationInnerInterceptor = new PaginationInnerInterceptor();
+        paginationInnerInterceptor.setDbType(DbType.SQLITE);
+        paginationInnerInterceptor.setOptimizeJoin(false);
+        paginationInnerInterceptor.setMaxLimit((long) BatchSizes.SIZE_1000);
+        paginationInnerInterceptor.setOverflow(true);
+        interceptor.addInnerInterceptor(paginationInnerInterceptor);
 
-		interceptor.addInnerInterceptor(new OptimisticLockerInnerInterceptor());
-		interceptor.addInnerInterceptor(new BlockAttackInnerInterceptor());
-		return interceptor;
-	}
+        interceptor.addInnerInterceptor(new OptimisticLockerInnerInterceptor());
+        interceptor.addInnerInterceptor(new BlockAttackInnerInterceptor());
+        return interceptor;
+    }
 
 }

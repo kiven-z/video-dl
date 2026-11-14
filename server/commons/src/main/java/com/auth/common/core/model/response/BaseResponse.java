@@ -17,45 +17,23 @@ import java.time.Instant;
 @Setter
 public class BaseResponse implements Serializable {
 
-	@Serial
-	private static final long serialVersionUID = 1L;
+    @Serial
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * 唯一标识
-	 */
-	@JsonStringFormat
-	private Long id;
+    /**
+     * 唯一标识
+     */
+    @JsonStringFormat
+    private Long id;
 
-	/**
-	 * 创建时间
-	 */
-	private Instant createdAt;
+    /**
+     * 创建时间
+     */
+    private Instant createdAt;
 
-	/**
-	 * 更新时间
-	 */
-	private Instant updatedAt;
-
-	/**
-	 * 创建用户ID
-	 */
-	@JsonStringFormat
-	private Long createdBy;
-
-	/**
-	 * 更新用户ID
-	 */
-	@JsonStringFormat
-	private Long updatedBy;
-
-	/**
-	 * 创建用户名
-	 */
-	private String createdByName;
-
-	/**
-	 * 更新用户名
-	 */
-	private String updatedByName;
+    /**
+     * 更新时间
+     */
+    private Instant updatedAt;
 
 }

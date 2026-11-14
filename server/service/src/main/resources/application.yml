@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: video-dl
+  jackson:
+    time-zone: UTC
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8787
+
+# 进程路径。环境变量覆盖默认值，供本机和容器使用同一套配置
+# 数据库、设置文件、下载目录、临时目录留空时，落在 data-dir 下面
+# 同时下载数、分片并发、代理和画质在设置文件里，不写在这里
+video-dl:
+  data-dir: ${VIDEO_DL_DATA_DIR:./data}
+  database: ${VIDEO_DL_DATABASE:}
+  settings: ${VIDEO_DL_SETTINGS:}
+  download-dir: ${VIDEO_DL_DOWNLOAD_DIR:}
+  temp-dir: ${VIDEO_DL_TEMP_DIR:}
+  yt-dlp: ${YT_DLP_PATH:yt-dlp}
