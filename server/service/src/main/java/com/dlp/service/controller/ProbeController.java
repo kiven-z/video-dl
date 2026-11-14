@@ -4,6 +4,7 @@ import com.dlp.common.core.model.response.Result;
 import com.dlp.service.model.ProbeRequest;
 import com.dlp.service.service.ProbeService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,6 +18,7 @@ import tools.jackson.databind.JsonNode;
  *
  * @author Bunny
  */
+@Tag(name = "Probe", description = "Probe the URL and return the metadata of the video")
 @RequiredArgsConstructor
 @RequestMapping("/api/probe")
 @RestController

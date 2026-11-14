@@ -2,6 +2,7 @@ package com.dlp.service.controller;
 
 import com.dlp.common.core.model.response.Result;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * @author Bunny
  */
+@Tag(name = "Health", description = "Health check for the service and API")
 @RequestMapping()
 @RestController
 public class HealthController {
