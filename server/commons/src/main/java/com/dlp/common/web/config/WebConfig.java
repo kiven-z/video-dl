@@ -12,7 +12,7 @@ import org.springframework.web.servlet.i18n.LocaleChangeInterceptor;
 /**
  * Web 配置
  *
- * @author Bunny
+ * @author Kiven
  */
 @Configuration
 public class WebConfig implements WebMvcConfigurer {

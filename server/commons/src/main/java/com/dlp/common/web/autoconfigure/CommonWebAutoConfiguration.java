@@ -20,7 +20,7 @@ import org.springframework.context.annotation.Import;
 /**
  * 通用Web 自动装配
  *
- * @author Bunny
+ * @author Kiven
  */
 @Slf4j
 @AutoConfiguration(before = { WebMvcAutoConfiguration.class })

@@ -24,7 +24,7 @@ import java.util.stream.Collectors;
 /**
  * 验证 / 请求体相关异常处理 此处理器必须具有最高优先级，以避免被通用回退吞噬
  *
- * @author Bunny
+ * @author Kiven
  */
 @Slf4j
 @Order(Ordered.HIGHEST_PRECEDENCE)

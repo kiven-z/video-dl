@@ -1,15 +1,35 @@
 package com.dlp.service.controller;
 
+import com.dlp.common.core.model.response.Result;
+import com.dlp.service.model.download.DownloadRequest;
+import com.dlp.service.service.DownloadService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import lombok.RequiredArgsConstructor;
-
 /**
  * 下载接口
+ *
+ * @author Kiven
  */
-@RestController
-@RequestMapping("/api/download")
+@Tag(name = "下载", description = "提交下载任务")
 @RequiredArgsConstructor
+@RequestMapping("/api/download")
+@RestController
 public class DownloadController {
+
+	private final DownloadService downloadService;
+
+	@Operation(summary = "提交下载", description = "按 URL 创建下载任务后立即返回")
+	@PostMapping
+	public Result<Void> submit(@RequestBody @Valid DownloadRequest request) {
+		downloadService.submit(request);
+		return Result.success();
+	}
+
 }

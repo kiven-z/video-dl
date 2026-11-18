@@ -1,8 +1,8 @@
 package com.dlp.service.controller;
 
 import com.dlp.common.core.model.response.Result;
-import com.dlp.service.model.SettingsEntity;
-import com.dlp.service.model.SettingsRequest;
+import com.dlp.service.model.settings.SettingsEntity;
+import com.dlp.service.model.settings.SettingsRequest;
 import com.dlp.service.service.SettingsService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -13,42 +13,42 @@ import org.springframework.web.bind.annotation.*;
 /**
  * 设置接口
  *
- * @author Bunny
+ * @author Kiven
  */
-@Tag(name = "Settings", description = "Settings for the service")
+@Tag(name = "设置", description = "服务设置")
 @RequiredArgsConstructor
 @RequestMapping("/api/settings")
 @RestController
 public class SettingsController {
 
-    private final SettingsService settingsService;
+	private final SettingsService settingsService;
 
-    @Operation(summary = "Get settings", description = "Get the settings of the service")
-    @GetMapping("/defaults")
-    public Result<SettingsEntity> getDefaultSettings() {
-        SettingsEntity defaultSettings = settingsService.defaultSettings();
-        return Result.success(defaultSettings);
-    }
+	@Operation(summary = "获取默认设置", description = "获取服务的默认设置")
+	@GetMapping("/defaults")
+	public Result<SettingsEntity> getDefaultSettings() {
+		SettingsEntity defaultSettings = settingsService.defaultSettings();
+		return Result.success(defaultSettings);
+	}
 
-    @Operation(summary = "Update default settings", description = "Update the default settings of the service")
-    @PutMapping("/defaults")
-    public Result<String> updateDefaultSettings() {
-        settingsService.updateDefaultSettings();
-        return Result.success();
-    }
+	@Operation(summary = "更新默认设置", description = "更新服务的默认设置")
+	@PutMapping("/defaults")
+	public Result<String> updateDefaultSettings() {
+		settingsService.updateDefaultSettings();
+		return Result.success();
+	}
 
-    @Operation(summary = "Update settings", description = "Update the settings of the service")
-    @PutMapping()
-    public Result<SettingsEntity> updateSettings(@Validated @RequestBody SettingsRequest settingsRequest) {
-        SettingsEntity settingsEntity = settingsService.updateSettings(settingsRequest);
-        return Result.success(settingsEntity);
-    }
+	@Operation(summary = "更新设置", description = "更新服务的设置")
+	@PutMapping()
+	public Result<SettingsEntity> updateSettings(@Validated @RequestBody SettingsRequest settingsRequest) {
+		SettingsEntity settingsEntity = settingsService.updateSettings(settingsRequest);
+		return Result.success(settingsEntity);
+	}
 
-    @Operation(summary = "Get settings", description = "Get the settings of the service")
-    @GetMapping
-    public Result<SettingsEntity> getSettings() {
-        SettingsEntity settings = settingsService.getSettings();
-        return Result.success(settings);
-    }
+	@Operation(summary = "获取设置", description = "获取服务的设置")
+	@GetMapping
+	public Result<SettingsEntity> getSettings() {
+		SettingsEntity settings = settingsService.getSettings();
+		return Result.success(settings);
+	}
 
 }

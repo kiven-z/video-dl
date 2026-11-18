@@ -18,7 +18,7 @@ import java.util.TimeZone;
  * 类内维护默认 JsonMapper 供无参重载使用，其配置与 Spring HTTP 层的 JsonMapper 并不完全一致；Spring 服务应优先传入注入的
  * JsonMapper
  *
- * @author Bunny
+ * @author Kiven
  */
 @UtilityClass
 public class JsonSupport {

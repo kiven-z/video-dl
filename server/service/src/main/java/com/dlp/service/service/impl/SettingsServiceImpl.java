@@ -2,8 +2,8 @@ package com.dlp.service.service.impl;
 
 import com.dlp.service.config.VideoDlProperties;
 import com.dlp.service.converter.SettingsConverter;
-import com.dlp.service.model.SettingsEntity;
-import com.dlp.service.model.SettingsRequest;
+import com.dlp.service.model.settings.SettingsEntity;
+import com.dlp.service.model.settings.SettingsRequest;
 import com.dlp.service.service.SettingsService;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.io.FileUtils;
@@ -19,7 +19,7 @@ import java.nio.file.StandardCopyOption;
 /**
  * 设置服务实现
  *
- * @author Bunny
+ * @author Kiven
  */
 @RequiredArgsConstructor
 @Service

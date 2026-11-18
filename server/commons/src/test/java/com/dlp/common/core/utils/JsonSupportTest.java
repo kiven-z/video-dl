@@ -13,7 +13,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 /**
  * {@link JsonSupport} 单元测试
  *
- * @author Bunny
+ * @author Kiven
  */
 @DisplayName("JsonSupport JSON 辅助")
 class JsonSupportTest {

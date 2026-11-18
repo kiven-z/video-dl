@@ -9,7 +9,7 @@ import lombok.experimental.UtilityClass;
  * 业务批量读写 / 清理 / 扫描优先从这两档选取；需要更小抢占或更小事务时在调用侧单独定义
  * </p>
  *
- * @author Bunny
+ * @author Kiven
  */
 @UtilityClass
 public class BatchSizes {

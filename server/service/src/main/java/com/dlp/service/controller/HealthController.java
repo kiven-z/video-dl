@@ -10,20 +10,20 @@ import org.springframework.web.bind.annotation.RestController;
 /**
  * 服务与接口的健康检查
  *
- * @author Bunny
+ * @author Kiven
  */
-@Tag(name = "Health", description = "Health check for the service and API")
+@Tag(name = "健康检查", description = "服务与接口的健康检查")
 @RequestMapping()
 @RestController
 public class HealthController {
 
-	@Operation(summary = "Health check", description = "Check if the service is running")
+	@Operation(summary = "健康检查", description = "检查服务是否运行")
 	@GetMapping("/health")
 	public String health() {
 		return "ok";
 	}
 
-	@Operation(summary = "API health check", description = "Check if the API is running")
+	@Operation(summary = "接口健康检查", description = "检查接口是否运行")
 	@GetMapping("/api/health")
 	public Result<String> apiHealth() {
 		return Result.success("ok");

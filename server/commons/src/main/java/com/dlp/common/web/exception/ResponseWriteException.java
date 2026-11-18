@@ -3,7 +3,7 @@ package com.dlp.common.web.exception;
 /**
  * 响应写入异常
  *
- * @author Bunny
+ * @author Kiven
  */
 public class ResponseWriteException extends RuntimeException {
 

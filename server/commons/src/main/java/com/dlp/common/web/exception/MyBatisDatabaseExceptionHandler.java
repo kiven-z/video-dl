@@ -20,7 +20,7 @@ import java.util.regex.Pattern;
 /**
  * MyBatis 特定持久化异常处理 此建议条件加载以避免与 MyBatis 的硬依赖
  *
- * @author Bunny
+ * @author Kiven
  */
 @Slf4j
 @ConditionalOnClass(name = "org.apache.ibatis.exceptions.PersistenceException")

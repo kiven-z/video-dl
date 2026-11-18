@@ -11,7 +11,7 @@ import org.springframework.context.annotation.Bean;
 /**
  * SpringDoc OpenAPI 自动配置
  *
- * @author Bunny
+ * @author Kiven
  */
 @AutoConfiguration
 public class OpenApiDocConfig {

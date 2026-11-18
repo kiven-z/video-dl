@@ -3,7 +3,7 @@ package com.dlp.service.exception;
 /**
  * 命令执行失败时抛出的异常
  *
- * @author Bunny
+ * @author Kiven
  */
 public class ExecuteCommandException extends RuntimeException {
 

@@ -1,12 +1,12 @@
 package com.dlp.service.service;
 
-import com.dlp.service.model.SettingsEntity;
-import com.dlp.service.model.SettingsRequest;
+import com.dlp.service.model.settings.SettingsEntity;
+import com.dlp.service.model.settings.SettingsRequest;
 
 /**
  * 设置服务
  *
- * @author Bunny
+ * @author Kiven
  */
 public interface SettingsService {
 

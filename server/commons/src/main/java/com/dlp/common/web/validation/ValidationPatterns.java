@@ -5,7 +5,7 @@ import lombok.experimental.UtilityClass;
 /**
  * 编译时正则表达式共享 用于在编译时检查正则表达式是否正确
  *
- * @author Bunny
+ * @author Kiven
  */
 @UtilityClass
 public class ValidationPatterns {

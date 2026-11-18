@@ -1,4 +1,4 @@
-package com.dlp.service.model;
+package com.dlp.service.model.settings;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Min;
@@ -8,115 +8,120 @@ import jakarta.validation.constraints.Pattern;
 import lombok.Getter;
 import lombok.Setter;
 
-@Schema(title = "Settings", description = "Download settings")
+/**
+ * 下载设置
+ *
+ * @author Kiven
+ */
+@Schema(title = "设置", description = "下载设置")
 @Getter
 @Setter
 public class SettingsEntity {
 
-	@Schema(title = "Save directory", description = "Directory for finished files")
+	@Schema(title = "保存目录", description = "完成后文件的保存目录")
 	@NotBlank
 	private String saveDir;
 
-	@Schema(title = "Format", description = "yt-dlp format selector")
+	@Schema(title = "格式", description = "yt-dlp 格式选择器")
 	@NotBlank
 	private String format;
 
-	@Schema(title = "Merge output format", description = "Container after merging audio and video")
+	@Schema(title = "合并输出格式", description = "音视频合并后的容器格式")
 	@Pattern(regexp = "mp4|mkv|webm")
 	@NotBlank
 	private String mergeOutputFormat;
 
-	@Schema(title = "Audio codec", description = "Transcode target. Empty means no transcode")
+	@Schema(title = "音频编码", description = "转码目标，空表示不转码")
 	@NotNull
 	@Pattern(regexp = "^$|m4a|mp3|opus|flac")
 	private String audioCodec;
 
-	@Schema(title = "Include auto subtitles", description = "Ignored when subtitleLangs is empty")
+	@Schema(title = "包含自动字幕", description = "subtitleLangs 为空时忽略")
 	@NotNull
 	private Boolean includeAutoSubtitles;
 
-	@Schema(title = "Embed subtitles")
+	@Schema(title = "嵌入字幕")
 	@NotNull
 	private Boolean embedSubtitles;
 
-	@Schema(title = "Embed thumbnail")
+	@Schema(title = "嵌入封面")
 	@NotNull
 	private Boolean embedThumbnail;
 
-	@Schema(title = "Subtitle languages", description = "Comma-separated. Empty means no subtitles")
+	@Schema(title = "字幕语言", description = "逗号分隔，空表示不下载字幕")
 	@NotNull
 	private String subtitleLangs;
 
-	@Schema(title = "Rate limit", description = "KiB/s. 0 means unlimited")
+	@Schema(title = "限速", description = "单位 KiB/s，0 表示不限速")
 	@Min(0)
 	@NotNull
 	private Integer rateLimitKbps;
 
-	@Schema(title = "Cookie file", description = "Netscape cookies.txt. Empty means unused")
+	@Schema(title = "Cookie 文件", description = "Netscape cookies.txt，空表示不使用")
 	@NotNull
 	private String cookieFile;
 
-	@Schema(title = "Cookies from browser", description = "Empty means unused")
+	@Schema(title = "从浏览器读取 Cookie", description = "空表示不使用")
 	@NotNull
 	@Pattern(regexp = "^$|chrome|firefox|edge")
 	private String cookiesFromBrowser;
 
-	@Schema(title = "Username", description = "Empty means no login")
+	@Schema(title = "用户名", description = "空表示不登录")
 	@NotNull
 	private String username;
 
-	@Schema(title = "Password", description = "Empty means no login")
+	@Schema(title = "密码", description = "空表示不登录")
 	@NotNull
 	private String password;
 
-	@Schema(title = "Video password", description = "Empty means no video password")
+	@Schema(title = "视频密码", description = "空表示不使用视频密码")
 	@NotNull
 	private String videoPassword;
 
-	@Schema(title = "Temp directory", description = "Empty means the yt-dlp default location")
+	@Schema(title = "临时目录", description = "空表示使用 yt-dlp 默认位置")
 	@NotNull
 	private String tempDir;
 
-	@Schema(title = "Output template", description = "Must contain %(ext)s")
+	@Schema(title = "输出模板", description = "必须包含 %(ext)s")
 	@Pattern(regexp = ".*%\\(ext\\)s.*")
 	@NotBlank
 	private String outputTemplate;
 
-	@Schema(title = "Archive file", description = "Empty means do not record downloaded items")
+	@Schema(title = "归档文件", description = "空表示不记录已下载项")
 	@NotNull
 	private String archiveFile;
 
-	@Schema(title = "Concurrent tasks")
+	@Schema(title = "并发任务数")
 	@Min(1)
 	@NotNull
 	private Integer concurrentTasks;
 
-	@Schema(title = "Concurrent fragments")
+	@Schema(title = "并发分片数")
 	@Min(1)
 	@NotNull
 	private Integer concurrentFragments;
 
-	@Schema(title = "FFmpeg path", description = "Empty means look up on PATH")
+	@Schema(title = "FFmpeg 路径", description = "空表示在 PATH 中查找")
 	@NotNull
 	private String ffmpegPath;
 
-	@Schema(title = "Deno path", description = "Empty means look up on PATH")
+	@Schema(title = "Deno 路径", description = "空表示在 PATH 中查找")
 	@NotNull
 	private String denoPath;
 
-	@Schema(title = "Node path", description = "Empty means look up on PATH")
+	@Schema(title = "Node 路径", description = "空表示在 PATH 中查找")
 	@NotNull
 	private String nodePath;
 
-	@Schema(title = "Bun path", description = "Empty means look up on PATH")
+	@Schema(title = "Bun 路径", description = "空表示在 PATH 中查找")
 	@NotNull
 	private String bunPath;
 
-	@Schema(title = "QuickJS path", description = "Empty means look up on PATH")
+	@Schema(title = "QuickJS 路径", description = "空表示在 PATH 中查找")
 	@NotNull
 	private String quickjsPath;
 
-	@Schema(title = "Proxy", description = "Empty means no proxy")
+	@Schema(title = "代理", description = "空表示不使用代理")
 	@NotNull
 	private String proxy;
 

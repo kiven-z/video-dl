@@ -9,7 +9,7 @@ import java.time.Instant;
 /**
  * 注册 SQLite 分页插件，并在插入、更新时填写时间
  *
- * @author Bunny
+ * @author Kiven
  */
 @Configuration
 public class ServiceMybatisConfig implements BaseMybatisPlusConfig {

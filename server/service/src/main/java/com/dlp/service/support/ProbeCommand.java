@@ -1,7 +1,7 @@
 package com.dlp.service.support;
 
 import com.dlp.service.config.VideoDlProperties;
-import com.dlp.service.model.ProbeRequest;
+import com.dlp.service.model.probe.ProbeRequest;
 import com.dlp.service.utils.Arguments;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

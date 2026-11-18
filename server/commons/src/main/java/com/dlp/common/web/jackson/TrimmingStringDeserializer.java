@@ -11,7 +11,7 @@ import tools.jackson.databind.deser.std.StdScalarDeserializer;
  * JSONnull保持为null（不修剪）注意：换行符（U+00A0）不被{@link String#strip()}视为空白（与{@link Character#isWhitespace(int)}相同）
  * </p>
  *
- * @author Bunny
+ * @author Kiven
  */
 public class TrimmingStringDeserializer extends StdScalarDeserializer<String> {
 

@@ -1,12 +1,12 @@
 package com.dlp.service.service;
 
-import com.dlp.service.model.ProbeRequest;
+import com.dlp.service.model.probe.ProbeRequest;
 import tools.jackson.databind.JsonNode;
 
 /**
  * 探测服务
  *
- * @author Bunny
+ * @author Kiven
  */
 public interface ProbeService {
 

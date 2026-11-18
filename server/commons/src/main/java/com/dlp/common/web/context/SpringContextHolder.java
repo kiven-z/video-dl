@@ -10,7 +10,7 @@ import java.util.Objects;
  * Spring上下文持有者 用于在非Spring管理的类中获取Spring容器中的Bean实例， 提供静态方法访问Spring
  * ApplicationContext和MessageSource功能
  *
- * @author Bunny
+ * @author Kiven
  */
 public final class SpringContextHolder {
 

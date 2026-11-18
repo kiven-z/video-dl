@@ -5,7 +5,7 @@ import lombok.experimental.UtilityClass;
 /**
  * common-starter-web 基础设施异常的稳定错误标识（写入 {@code Result.error}）
  *
- * @author Bunny
+ * @author Kiven
  */
 @UtilityClass
 public class CommonWebErrorCodes {

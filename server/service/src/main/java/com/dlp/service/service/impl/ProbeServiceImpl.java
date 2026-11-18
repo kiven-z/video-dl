@@ -1,7 +1,7 @@
 package com.dlp.service.service.impl;
 
 import com.dlp.common.core.utils.JsonSupport;
-import com.dlp.service.model.ProbeRequest;
+import com.dlp.service.model.probe.ProbeRequest;
 import com.dlp.service.service.ProbeService;
 import com.dlp.service.support.ProbeCommand;
 import com.dlp.service.utils.Arguments;
@@ -14,7 +14,7 @@ import java.util.List;
 /**
  * 探测服务实现
  *
- * @author Bunny
+ * @author Kiven
  */
 @RequiredArgsConstructor
 @Service

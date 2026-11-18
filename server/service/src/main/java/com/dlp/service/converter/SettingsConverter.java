@@ -1,7 +1,7 @@
 package com.dlp.service.converter;
 
-import com.dlp.service.model.SettingsEntity;
-import com.dlp.service.model.SettingsRequest;
+import com.dlp.service.model.settings.SettingsEntity;
+import com.dlp.service.model.settings.SettingsRequest;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 

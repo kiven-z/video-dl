@@ -11,7 +11,7 @@ import lombok.Setter;
 /**
  * 视频下载路径配置
  *
- * @author Bunny
+ * @author Kiven
  */
 @Getter
 @Setter

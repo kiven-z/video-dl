@@ -11,6 +11,7 @@ public class DlServerApplication {
 
 	public static void main(String[] args) {
 		SpringApplication application = new SpringApplication(DlServerApplication.class);
+		application.setHeadless(false);
 		application.addInitializers(new VideoDlLocationsInitializer());
 
 		application.run(args);

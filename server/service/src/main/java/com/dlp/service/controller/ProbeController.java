@@ -1,7 +1,7 @@
 package com.dlp.service.controller;
 
 import com.dlp.common.core.model.response.Result;
-import com.dlp.service.model.ProbeRequest;
+import com.dlp.service.model.probe.ProbeRequest;
 import com.dlp.service.service.ProbeService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -16,9 +16,9 @@ import tools.jackson.databind.JsonNode;
 /**
  * 探测 URL 并返回视频元数据
  *
- * @author Bunny
+ * @author Kiven
  */
-@Tag(name = "Probe", description = "Probe the URL and return the metadata of the video")
+@Tag(name = "探测", description = "探测 URL 并返回视频元数据")
 @RequiredArgsConstructor
 @RequestMapping("/api/probe")
 @RestController
@@ -26,8 +26,7 @@ public class ProbeController {
 
 	private final ProbeService probeService;
 
-	@Operation(summary = "Probe URL",
-			description = "Sync return yt-dlp metadata, whether the playlist only lists entries is determined by extractFlat")
+	@Operation(summary = "探测 URL", description = "同步返回 yt-dlp 元数据，播放列表是否只列出条目由 extractFlat 决定")
 	@PostMapping
 	public Result<JsonNode> probe(@RequestBody @Valid ProbeRequest request) {
 		JsonNode result = probeService.probe(request);

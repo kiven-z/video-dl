@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 /**
  * 处理命令执行失败异常
  *
- * @author Bunny
+ * @author Kiven
  */
 @RestControllerAdvice
 public class ExecuteCommandExceptionHandler extends BaseExceptionResponseBuilder {

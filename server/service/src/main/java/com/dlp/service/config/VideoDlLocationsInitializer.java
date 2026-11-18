@@ -12,7 +12,7 @@ import java.io.IOException;
 /**
  * 初始化视频下载相关目录
  *
- * @author Bunny
+ * @author Kiven
  */
 @Slf4j
 public class VideoDlLocationsInitializer

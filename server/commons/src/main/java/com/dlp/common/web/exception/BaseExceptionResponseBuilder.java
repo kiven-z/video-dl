@@ -11,7 +11,7 @@ import java.util.Objects;
 /**
  * 异常响应构建器基类 用于构建异常响应
  *
- * @author Bunny
+ * @author Kiven
  */
 @Slf4j
 public abstract class BaseExceptionResponseBuilder {

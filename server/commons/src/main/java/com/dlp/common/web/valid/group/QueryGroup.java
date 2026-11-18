@@ -8,7 +8,7 @@ package com.dlp.common.web.valid.group;
  *     更新组：{@link UpdateGroup}
  * </pre>
  *
- * @author Bunny
+ * @author Kiven
  */
 public interface QueryGroup {
 

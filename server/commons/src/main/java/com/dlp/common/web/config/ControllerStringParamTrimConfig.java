@@ -29,7 +29,7 @@ import tools.jackson.databind.module.SimpleModule;
  * 因此服务层对<strong>不可信外部边界</strong>仍可按需校验；本配置只是减少重复的前后端空格噪音
  * </p>
  *
- * @author Bunny
+ * @author Kiven
  */
 @ConditionalOnMissingBean(ControllerStringParamTrimConfig.class)
 @ControllerAdvice
