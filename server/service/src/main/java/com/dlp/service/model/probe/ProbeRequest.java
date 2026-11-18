@@ -34,7 +34,6 @@ public class ProbeRequest {
 	private String cookieFile;
 
 	@Schema(title = "从浏览器读取 Cookie", description = "探测视频时从浏览器读取 Cookie")
-	@Pattern(regexp = "chrome|firefox|edge")
 	private String cookiesFromBrowser;
 
 	@Schema(title = "视频密码", description = "探测视频使用的视频密码")

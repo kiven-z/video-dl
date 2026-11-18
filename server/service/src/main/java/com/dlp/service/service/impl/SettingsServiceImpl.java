@@ -5,8 +5,10 @@ import com.dlp.service.converter.SettingsConverter;
 import com.dlp.service.model.settings.SettingsEntity;
 import com.dlp.service.model.settings.SettingsRequest;
 import com.dlp.service.service.SettingsService;
+import com.dlp.service.support.DownloadExecutor;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.io.FileUtils;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.json.JsonMapper;
@@ -26,6 +28,8 @@ import java.nio.file.StandardCopyOption;
 public class SettingsServiceImpl implements SettingsService {
 
 	private final VideoDlProperties properties;
+
+	private final ApplicationEventPublisher eventPublisher;
 
 	private final JsonMapper jsonMapper;
 
@@ -84,6 +88,7 @@ public class SettingsServiceImpl implements SettingsService {
 			FileUtils.forceMkdirParent(path.toFile());
 			jsonMapper.writeValue(temporary.toFile(), settings);
 			Files.move(temporary, path, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+			eventPublisher.publishEvent(new DownloadExecutor.SettingsSaved(settings));
 		}
 		catch (IOException | JacksonException e) {
 			throw new IllegalStateException("Failed to write settings", e);

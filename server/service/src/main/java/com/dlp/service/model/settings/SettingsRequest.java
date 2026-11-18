@@ -27,13 +27,11 @@ public class SettingsRequest {
 	private String format;
 
 	@Schema(title = "合并输出格式", description = "音视频合并后的容器格式")
-	@Pattern(regexp = "mp4|mkv|webm")
 	@NotBlank
 	private String mergeOutputFormat;
 
 	@Schema(title = "音频编码", description = "转码目标，空表示不转码")
 	@NotNull
-	@Pattern(regexp = "^$|m4a|mp3|opus|flac")
 	private String audioCodec;
 
 	@Schema(title = "包含自动字幕", description = "subtitleLangs 为空时忽略")
@@ -63,7 +61,6 @@ public class SettingsRequest {
 
 	@Schema(title = "从浏览器读取 Cookie", description = "空表示不使用")
 	@NotNull
-	@Pattern(regexp = "^$|chrome|firefox|edge")
 	private String cookiesFromBrowser;
 
 	@Schema(title = "用户名", description = "空表示不登录")

@@ -1,5 +1,3 @@
-import type { DownloadOverrides } from '@/features/download/types/download';
-
 import { FileText } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -72,12 +70,7 @@ function PrivateOption() {
           <FieldLabel>{t('download.override.cookiesFromBrowser')}</FieldLabel>
           <Select
             value={overrides.cookiesFromBrowser ?? ''}
-            onValueChange={(value) =>
-              setOption(
-                'cookiesFromBrowser',
-                value === '' ? undefined : (value as DownloadOverrides['cookiesFromBrowser'])
-              )
-            }
+            onValueChange={(value) => setOption('cookiesFromBrowser', value)}
           >
             <SelectTrigger>
               <SelectValue />

@@ -1,5 +1,3 @@
-import type { DownloadOverrides } from '@/features/download/types/download';
-
 import { FolderOpen } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -40,10 +38,7 @@ function BaseOption() {
         </Field>
         <Field>
           <FieldLabel>{t('download.override.mergeOutputFormat')}</FieldLabel>
-          <Select
-            value={overrides.mergeOutputFormat}
-            onValueChange={(value) => setOption('mergeOutputFormat', value as DownloadOverrides['mergeOutputFormat'])}
-          >
+          <Select value={overrides.mergeOutputFormat} onValueChange={(value) => setOption('mergeOutputFormat', value)}>
             <SelectTrigger>
               <SelectValue />
             </SelectTrigger>
@@ -100,10 +95,7 @@ function BaseOption() {
         </Field>
         <Field>
           <FieldLabel>{t('download.override.audioCodec')}</FieldLabel>
-          <Select
-            value={overrides.audioCodec}
-            onValueChange={(value) => setOption('audioCodec', value as DownloadOverrides['audioCodec'])}
-          >
+          <Select value={overrides.audioCodec} onValueChange={(value) => setOption('audioCodec', value)}>
             <SelectTrigger>
               <SelectValue />
             </SelectTrigger>

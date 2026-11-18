@@ -7,15 +7,15 @@ interface Settings {
   // ---------- 单次下载可覆盖字段 ----------
   saveDir: string;
   format: string;
-  mergeOutputFormat: 'mp4' | 'mkv' | 'webm';
-  audioCodec: '' | 'm4a' | 'mp3' | 'opus' | 'flac';
+  mergeOutputFormat: string;
+  audioCodec: string;
   includeAutoSubtitles: boolean;
   embedSubtitles: boolean;
   embedThumbnail: boolean;
   subtitleLangs: string;
   rateLimitKbps: number;
   cookieFile: string;
-  cookiesFromBrowser: undefined | 'chrome' | 'firefox' | 'edge';
+  cookiesFromBrowser: string;
   username: string;
   password: string;
   videoPassword: string;
