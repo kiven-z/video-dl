@@ -4,15 +4,15 @@ import com.dlp.service.model.ProbeRequest;
 import tools.jackson.databind.JsonNode;
 
 /**
- * Service for probe API
+ * 探测服务
  *
  * @author Bunny
  */
 public interface ProbeService {
 
 	/**
-	 * Probe the API
-	 * @return the result
+	 * 探测 URL
+	 * @return 探测结果
 	 */
 	JsonNode probe(ProbeRequest request);
 

@@ -9,7 +9,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * Configuration for video download locations
+ * 视频下载路径配置
  *
  * @author Bunny
  */
@@ -21,34 +21,34 @@ import lombok.Setter;
 public class VideoDlProperties {
 
 	/**
-	 * SQLite database file
+	 * SQLite 数据库文件
 	 * <p>
-	 * Example: ./data/video-dl.sqlite
+	 * 示例：./data/video-dl.sqlite
 	 * </p>
 	 */
 	@NotBlank
 	private String database;
 
 	/**
-	 * Default save directory for downloaded videos
+	 * 下载视频的默认保存目录
 	 * <p>
-	 * Example: ./data/download
+	 * 示例：./data/download
 	 * </p>
 	 */
 	@NotBlank
 	private String downloadDir;
 
 	/**
-	 * Temporary directory for downloaded videos
+	 * 下载过程中的临时目录
 	 * <p>
-	 * Example: ./data/temp
+	 * 示例：./data/temp
 	 * </p>
 	 */
 	@NotBlank
 	private String tempDir;
 
 	/**
-	 * yt-dlp executable file. Default from PATH.
+	 * yt-dlp 可执行文件。默认从 PATH 查找。
 	 */
 	@NotBlank
 	private String ytDlp;

@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * Health check for the service and API
+ * 服务与接口的健康检查
  *
  * @author Bunny
  */

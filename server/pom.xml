@@ -32,11 +32,11 @@
         <!-- SonarQube 配置 -->
         <sonar.projectKey>${project.artifactId}</sonar.projectKey>
         <sonar.projectName>${project.name}</sonar.projectName>
-        <!-- Coverage should focus on business logic, not pure data/config classes (comma-separated for Sonar scanner) -->
+        <!-- 覆盖率只看业务逻辑，不含纯数据类和配置类（逗号分隔，供 Sonar 扫描器使用） -->
         <sonar.coverage.exclusions>
             **/config/**,**/*Config.*,**/*Configuration.*,**/*Properties.*,**/model/**,**/model/*,**/constants/**
         </sonar.coverage.exclusions>
-        <!-- CPD (duplications): exclude data carriers & boilerplate; coverage.exclusions does NOT apply here -->
+        <!-- 重复代码检测：排除数据载体和样板代码；覆盖率排除项在这里不生效 -->
         <sonar.cpd.exclusions>
             **/*VO.java,**/*DTO.java,**/*PO.java,**/*Form.java,**/*Entity.java,**/*PageRow*.java,**/model/**,**/api/dto/**,**/feign/dto/**,**/integration/**/dto/**,**/projection/**,**/config/**,**/*Config.*,**/*Configuration.*,**/*Properties.*,**/constants/**,**/common/exception/**,**/exception/**,**/excel/**
         </sonar.cpd.exclusions>
@@ -60,11 +60,11 @@
         <!-- 其他 -->
         <jetbrains-annotations.version>26.1.0</jetbrains-annotations.version>
 
-        <!-- Code format -->
+        <!-- 代码格式 -->
         <spring-javaformat.version>0.0.48</spring-javaformat.version>
         <spotless.version>2.44.5</spotless.version>
 
-        <!-- Architecture tests -->
+        <!-- 架构测试 -->
         <archunit.version>1.4.0</archunit.version>
         <!-- flatten：解析 ${revision} 后再 install/deploy -->
         <flatten-maven-plugin.version>1.8.0</flatten-maven-plugin.version>
@@ -242,7 +242,7 @@
                             <goal>report</goal>
                         </goals>
                         <configuration>
-                            <!-- SonarQube reads JaCoCo XML, so always generate it -->
+                            <!-- SonarQube 读取 JaCoCo 的 XML，因此始终生成 -->
                             <outputDirectory>${project.build.directory}/site/jacoco</outputDirectory>
                             <formats>
                                 <format>XML</format>

@@ -10,13 +10,13 @@ function isLayoutMode(value: string) {
 }
 
 interface LayoutPreferencesState {
-  /** How the sidebar collapses */
+  /** 侧栏收起方式 */
   layout: string;
-  /** Set how the sidebar collapses */
+  /** 设置侧栏收起方式 */
   setLayout: (value: string) => void;
 }
 
-/** Layout preference (ui.layout) */
+/** 布局偏好（ui.layout） */
 export const useLayoutPreferencesStore = create<LayoutPreferencesState>()(
   persist(
     (set) => ({

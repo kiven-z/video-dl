@@ -20,31 +20,31 @@ import { useLayoutPreferencesStore } from '@/store/preferences/layout-preference
 import { useLocalePreferencesStore } from '@/store/preferences/locale-preferences.ts';
 import { useThemePreferencesStore } from '@/store/preferences/theme-preferences';
 
-/** Preferences drawer body */
+/** 偏好抽屉内容 */
 export function PreferencesPanel() {
   const { t } = useTranslation();
 
-  /** Locale */
+  /** 语言 */
   const locale = useLocalePreferencesStore((state) => state.locale);
   const setLocale = useLocalePreferencesStore((state) => state.setLocale);
 
-  /** Document direction */
+  /** 文档方向 */
   const direction = useDirectionPreferencesStore((state) => state.direction);
   const setDirection = useDirectionPreferencesStore((state) => state.setDirection);
 
-  /** Layout */
+  /** 布局 */
   const layout = useLayoutPreferencesStore((state) => state.layout);
   const setLayout = useLayoutPreferencesStore((state) => state.setLayout);
 
-  /** Theme */
+  /** 主题 */
   const colorScheme = useThemePreferencesStore((state) => state.colorScheme);
   const setColorScheme = useThemePreferencesStore((state) => state.setColorScheme);
 
-  /** Grayscale and color-weak modes */
+  /** 灰色与色弱模式 */
   const grey = useDisplayPreferencesStore((state) => state.grey);
   const setGrey = useDisplayPreferencesStore((state) => state.setGrey);
 
-  /** Color-weak mode */
+  /** 色弱模式 */
   const weak = useDisplayPreferencesStore((state) => state.weak);
   const setWeak = useDisplayPreferencesStore((state) => state.setWeak);
 
@@ -102,7 +102,7 @@ export function PreferencesPanel() {
           onValueChange={setLayout}
         >
           {APP_CONFIG.layouts.map(({ id, icon: LayoutIcon }) => (
-            // h-auto! flex-1 flex-col gap-1.5 py-2 text-center whitespace-normal!
+            // 未采用的样式：h-auto! flex-1 flex-col gap-1.5 py-2 text-center whitespace-normal!
             <ToggleGroupItem
               key={id}
               className="flex h-auto flex-1 flex-col items-center justify-around gap-1.5 py-2"

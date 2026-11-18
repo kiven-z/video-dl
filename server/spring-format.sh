@@ -3,7 +3,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
-# IDE git hooks often run with a minimal PATH (no login shell).
+# IDE 的 git hook 常常带着精简的 PATH（没有登录 shell）。
 resolve_mvn() {
   if command -v mvn >/dev/null 2>&1; then
     command -v mvn

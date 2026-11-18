@@ -19,9 +19,7 @@ import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.*;
 
 /**
- * ResponseUtil单元测试类
- * <p>
- * Unit test class for ResponseUtil
+ * ResponseUtil 单元测试
  */
 @ExtendWith(MockitoExtension.class)
 class ResponseUtilTest {
@@ -41,23 +39,21 @@ class ResponseUtilTest {
 	}
 
 	/**
-	 * 测试正常响应写入功能
-	 * <p>
-	 * Test normal response writing functionality
+	 * 测试正常响应写入
 	 */
 	@Test
 	void testOut_NormalResponse_Success() throws Exception {
-		// Arrange
+		// 准备
 		when(mockResponse.getWriter()).thenReturn(printWriter);
 		when(mockResponse.getStatus()).thenReturn(200);
 
-		// 模拟一个简单的Result对象（这里假设Result有基本结构）
+		// 模拟一个简单的 Result 对象
 		Result<String> mockResult = createMockResult("test data");
 
-		// Act
+		// 执行
 		ResponseUtil.out(mockResponse, mockResult);
 
-		// Assert
+		// 断言
 		verify(mockResponse).setContentType("application/json;charset=UTF-8");
 		verify(mockResponse).getStatus();
 		verify(mockResponse).setStatus(200);
@@ -69,22 +65,20 @@ class ResponseUtilTest {
 
 	/**
 	 * 测试包含特殊字符（多语言）的响应
-	 * <p>
-	 * Test response with special characters (multi-language support)
 	 */
 	@Test
 	void testOut_MultiLanguageContent_UTF8Encoding() throws Exception {
-		// Arrange
+		// 准备
 		when(mockResponse.getWriter()).thenReturn(printWriter);
 		when(mockResponse.getStatus()).thenReturn(200);
 
 		String chineseContent = "你好世界";
 		Result<String> mockResult = createMockResult(chineseContent);
 
-		// Act
+		// 执行
 		ResponseUtil.out(mockResponse, mockResult);
 
-		// Assert
+		// 断言
 		verify(mockResponse).setContentType("application/json;charset=UTF-8");
 		printWriter.flush();
 		String actualOutput = stringWriter.toString();
@@ -92,30 +86,26 @@ class ResponseUtilTest {
 	}
 
 	/**
-	 * 测试不同HTTP状态码的处理
-	 * <p>
-	 * Test handling of different HTTP status codes
+	 * 测试不同 HTTP 状态码的处理
 	 */
 	@Test
 	void testOut_DifferentHttpStatusCodes() throws Exception {
-		// Arrange
+		// 准备
 		when(mockResponse.getWriter()).thenReturn(printWriter);
-		when(mockResponse.getStatus()).thenReturn(404); // 模拟404状态码
+		when(mockResponse.getStatus()).thenReturn(404); // 模拟 404 状态码
 
 		Result<String> mockResult = createMockResult("Not Found");
 
-		// Act
+		// 执行
 		ResponseUtil.out(mockResponse, mockResult);
 
-		// Assert
+		// 断言
 		verify(mockResponse).setStatus(404);
 		verify(mockResponse).getWriter();
 	}
 
 	/**
-	 * 测试IO异常处理
-	 * <p>
-	 * Test IO exception handling
+	 * 测试 IO 异常处理
 	 */
 	@Test
 	void testOut_IOException_ExceptionThrown() throws Exception {
@@ -131,7 +121,7 @@ class ResponseUtilTest {
 
 		Result<String> mockResult = createMockResult("test");
 
-		// Act & Assert
+		// 执行并断言
 		ResponseWriteException exception = assertThrows(ResponseWriteException.class,
 				() -> ResponseUtil.out(mockResponse, mockResult), "Expected ResponseWriteException to be thrown");
 
@@ -143,8 +133,6 @@ class ResponseUtilTest {
 
 	/**
 	 * 测试 JsonMapper 写出响应
-	 * <p>
-	 * Test JsonMapper response writing
 	 */
 	@Test
 	void testOut_ObjectMapperConfiguration() throws Exception {
@@ -153,17 +141,17 @@ class ResponseUtilTest {
 
 		Result<String> mockResult = createMockResult("test with time");
 
-		// Act
+		// 执行
 		ResponseUtil.out(mockResponse, mockResult);
 
-		// Verify that the response was written without errors
+		// 确认响应已写出且没有异常
 		verify(mockResponse).getWriter();
 		printWriter.flush();
 		assertFalse(stringWriter.toString().isEmpty(), "Response should not be empty");
 	}
 
 	/**
-	 * 创建模拟的Result对象 Create a mock Result object
+	 * 创建模拟的 Result 对象
 	 */
 	private Result<String> createMockResult(String data) {
 		Result<String> result = new Result<>();

@@ -7,15 +7,15 @@ import { APP_CONFIG } from '@/config/app-config';
 const LOCALE_SET = new Set<string>(APP_CONFIG.locales.map((item) => item.locale));
 
 interface LocalePreferencesState {
-  /** UI locale */
+  /** 界面语言 */
   locale: string;
-  /** Set the UI locale */
+  /** 设置界面语言 */
   setLocale: (value: string) => void;
-  /** Apply the locale to i18n and the DOM */
+  /** 把语言应用到 i18n 和 DOM */
   applyToDom: () => void;
 }
 
-/** Locale preference (ui.locale) */
+/** 语言偏好（ui.locale） */
 export const useLocalePreferencesStore = create<LocalePreferencesState>()(
   persist(
     (set, get) => ({

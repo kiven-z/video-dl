@@ -175,7 +175,7 @@ function PlaylistProbeView({ result }: PlaylistProbeViewProps) {
                           index === previewIndex && 'bg-muted'
                         )}
                       >
-                        {/* Checkbox + Label */}
+                        {/* 复选框与标题 */}
                         <label className="flex min-w-0 flex-1 items-center gap-2">
                           <input
                             checked={entry.url != null && selectedUrls.includes(entry.url)}

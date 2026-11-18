@@ -24,7 +24,7 @@ export function usePreferencesDrawer() {
   return context;
 }
 
-/** The layout owns the preferences drawer's `open`; the header and sidebar entries share the same Drawer */
+/** 布局持有偏好抽屉的 `open`；顶栏和侧栏入口共用同一个抽屉 */
 export function PreferencesDrawerProvider({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);

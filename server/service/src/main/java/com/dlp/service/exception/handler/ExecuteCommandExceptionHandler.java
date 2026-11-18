@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 /**
- * Handler for ExecuteCommandException
+ * 处理命令执行失败异常
  *
  * @author Bunny
  */

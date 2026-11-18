@@ -1,13 +1,13 @@
 import type { ColumnDef, RowData } from '@tanstack/react-table';
 import type { DataTableFeatures } from './features.ts';
 
-/** Row id / selection key */
+/** 行标识，也是勾选键 */
 export type DataTableRowKey = string | number;
 
-/** Row selection value */
+/** 行勾选值 */
 export type DataTableSelection = Set<DataTableRowKey>;
 
-/** Pagination object (read-only display; page changes go to the parent via callback) */
+/** 分页对象（只读展示；翻页通过回调交给父组件） */
 export interface DataTablePagination {
   total: number;
   pageSize: number;
@@ -15,14 +15,14 @@ export interface DataTablePagination {
   pageSizes?: number[];
 }
 
-/** L0 table: body + pagination */
+/** 基础表格：表体加分页 */
 export interface DataTableProps<T extends RowData> {
   columns: Array<ColumnDef<DataTableFeatures, T, any>>;
   data: T[];
   rowKey: keyof T | ((row: T) => string | number);
   'aria-label': string;
   className?: string;
-  /** Body fills a fixed-height parent; by default the body is capped and scrolls internally */
+  /** 表体撑满固定高度的父级；默认表体限高并在内部滚动 */
   fill?: boolean;
   loading?: boolean;
   pagination?: DataTablePagination | null;
@@ -33,7 +33,7 @@ export interface DataTableProps<T extends RowData> {
   onPageSizeChange?: (size: number) => void;
 }
 
-/** Paginated API response */
+/** 分页接口响应 */
 export interface PageResult<T> {
   list: T[];
   total: number;
@@ -41,13 +41,13 @@ export interface PageResult<T> {
   pageSize?: number;
 }
 
-/** Table fetch options */
+/** 表格请求选项 */
 export interface FetchTableDataOptions {
-  /** When true, do not toggle loading */
+  /** 为 true 时不切换加载状态 */
   silent?: boolean;
 }
 
-/** Paginated table state returned by {@link usePaginationState} */
+/** {@link usePaginationState} 返回的分页表格状态 */
 export interface PaginationTableState<T> {
   loading: boolean;
   tableData: T[];

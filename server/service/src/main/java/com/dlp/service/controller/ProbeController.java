@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 import tools.jackson.databind.JsonNode;
 
 /**
- * Probe the URL and return the metadata of the video
+ * 探测 URL 并返回视频元数据
  *
  * @author Bunny
  */

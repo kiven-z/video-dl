@@ -4,32 +4,32 @@ import com.dlp.service.model.SettingsEntity;
 import com.dlp.service.model.SettingsRequest;
 
 /**
- * Service for settings
+ * 设置服务
  *
  * @author Bunny
  */
 public interface SettingsService {
 
 	/**
-	 * Get the default settings
-	 * @return the default settings
+	 * 读取默认设置
+	 * @return 默认设置
 	 */
 	SettingsEntity defaultSettings();
 
 	/**
-	 * Update the default settings
+	 * 用默认设置覆盖已保存的设置
 	 */
 	void updateDefaultSettings();
 
 	/**
-	 * Update the settings
-	 * @param request the settings request
+	 * 按请求更新设置
+	 * @param request 设置请求
 	 */
 	SettingsEntity updateSettings(SettingsRequest request);
 
 	/**
-	 * Get the settings
-	 * @return the settings
+	 * 读取已保存的设置
+	 * @return 设置
 	 */
 	SettingsEntity getSettings();
 

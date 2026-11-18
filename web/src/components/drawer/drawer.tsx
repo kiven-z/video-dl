@@ -8,22 +8,22 @@ import { waitOverlayExitAnimations } from '@/components/overlay';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 
-/** Controlled Drawer open options, matching antd Drawer's `open` model */
+/** 受控抽屉的打开参数，对应 antd Drawer 的 `open` 模型 */
 interface DrawerProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title: string;
   children: ReactNode;
-  /** Edge the drawer slides from; default `right` */
+  /** 抽屉滑出的边；默认 `right` */
   placement?: 'right' | 'left' | 'top' | 'bottom';
   className?: string;
-  /** Hide the footer actions; default `false` */
+  /** 隐藏底部操作；默认 `false` */
   hideFooter?: boolean;
-  /** Close when the mask is clicked; default `true` */
+  /** 点击遮罩时关闭；默认 `true` */
   isDismissable?: boolean;
-  /** Disable closing on Escape; default `false` */
+  /** 禁止按 Esc 关闭；默认 `false` */
   isKeyboardDismissDisabled?: boolean;
-  /** Show the close button in the top-right corner; default `true` */
+  /** 显示右上角关闭按钮；默认 `true` */
   showClose?: boolean;
   confirmLoading?: boolean;
   onConfirm?: () => void;
@@ -31,7 +31,7 @@ interface DrawerProps {
 }
 
 /**
- * Controlled drawer: the caller owns `open`, and the body is passed as children in the same tree.
+ * 受控抽屉：调用方持有 `open`，内容以 children 放在同一棵树里。
  */
 export function Drawer({
   open,

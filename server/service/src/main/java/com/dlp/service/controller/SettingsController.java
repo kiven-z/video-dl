@@ -11,7 +11,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 /**
- * Controller for settings API
+ * 设置接口
  *
  * @author Bunny
  */

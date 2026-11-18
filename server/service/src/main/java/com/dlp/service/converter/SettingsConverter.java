@@ -11,9 +11,9 @@ public interface SettingsConverter {
 	SettingsConverter INSTANCE = Mappers.getMapper(SettingsConverter.class);
 
 	/**
-	 * Request → Entity
-	 * @param request the request
-	 * @return the entity
+	 * 请求转实体
+	 * @param request 请求
+	 * @return 实体
 	 */
 	SettingsEntity toEntity(SettingsRequest request);
 

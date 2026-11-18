@@ -11,9 +11,9 @@ import org.springframework.web.bind.annotation.InitBinder;
 import tools.jackson.databind.module.SimpleModule;
 
 /**
- * Trims bound string inputs for web layer where Spring MVC / Jackson apply.
+ * 修剪 Web 层里由 Spring MVC / Jackson 绑定的字符串。
  * <p>
- * <strong>Covered (typically)</strong>:
+ * <strong>通常会处理的范围</strong>：
  * </p>
  * <ul>
  * <li>@RequestParam、@ModelAttribute、表单字段等走 {@link WebDataBinder} 的
@@ -22,8 +22,7 @@ import tools.jackson.databind.module.SimpleModule;
  * {@link TrimmingStringDeserializer}（{@link String#strip()}，含常见 Unicode 空白）</li>
  * </ul>
  * <p>
- * <strong>Not a substitute for defensive coding
- * everywhere</strong>：不会处理请求头、消息队列、定时任务入参、手写 JDBC、其它进程内非 HTTP JSON
+ * <strong>不能代替各处的防御性校验</strong>：不会处理请求头、消息队列、定时任务入参、手写 JDBC、其它进程内非 HTTP JSON
  * 反序列化路径等；业务上若存在「必须保留首尾空白」的字段，应单独约定（例如专用 DTO 或不用 String 承载）
  * </p>
  * <p>

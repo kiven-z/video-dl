@@ -2,7 +2,7 @@ spring:
   application:
     name: video-dl
   datasource:
-    url: jdbc:sqlite:${VIDEO_DL_DATABASE:${VIDEO_DL_DATA_DIR}?journal_mode=WAL&busy_timeout=5000
+    url: jdbc:sqlite:${video-dl.database}?journal_mode=WAL&busy_timeout=5000
     driver-class-name: org.sqlite.JDBC
     hikari:
       pool-name: video-dl

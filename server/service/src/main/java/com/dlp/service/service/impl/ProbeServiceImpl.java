@@ -12,7 +12,7 @@ import tools.jackson.databind.JsonNode;
 import java.util.List;
 
 /**
- * Implementation of ProbeService
+ * 探测服务实现
  *
  * @author Bunny
  */

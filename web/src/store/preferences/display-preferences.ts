@@ -2,19 +2,19 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 interface DisplayPreferencesState {
-  /** Grayscale mode */
+  /** 灰色模式 */
   grey: boolean;
-  /** Color-weak mode */
+  /** 色弱模式 */
   weak: boolean;
-  /** Set grayscale mode */
+  /** 设置灰色模式 */
   setGrey: (value: boolean) => void;
-  /** Set color-weak mode */
+  /** 设置色弱模式 */
   setWeak: (value: boolean) => void;
-  /** Apply grayscale / color-weak mode to the DOM */
+  /** 把灰色 / 色弱模式应用到 DOM */
   applyToDom: () => void;
 }
 
-/** Display preference (ui.display) */
+/** 显示偏好（ui.display） */
 export const useDisplayPreferencesStore = create<DisplayPreferencesState>()(
   persist(
     (set, get) => ({

@@ -17,7 +17,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 
 /**
- * Implementation of SettingsService
+ * 设置服务实现
  *
  * @author Bunny
  */
@@ -30,7 +30,7 @@ public class SettingsServiceImpl implements SettingsService {
 	private final JsonMapper jsonMapper;
 
 	/**
-	 * {inheritDoc}
+	 * {@inheritDoc}
 	 */
 	@Override
 	public SettingsEntity defaultSettings() {
@@ -38,7 +38,7 @@ public class SettingsServiceImpl implements SettingsService {
 	}
 
 	/**
-	 * {inheritDoc}
+	 * {@inheritDoc}
 	 */
 	@Override
 	public void updateDefaultSettings() {
@@ -47,7 +47,7 @@ public class SettingsServiceImpl implements SettingsService {
 	}
 
 	/**
-	 * {inheritDoc}
+	 * {@inheritDoc}
 	 */
 	@Override
 	public SettingsEntity updateSettings(SettingsRequest request) {
@@ -57,7 +57,7 @@ public class SettingsServiceImpl implements SettingsService {
 	}
 
 	/**
-	 * {inheritDoc}
+	 * {@inheritDoc}
 	 */
 	@Override
 	public SettingsEntity getSettings() {
@@ -74,8 +74,8 @@ public class SettingsServiceImpl implements SettingsService {
 	}
 
 	/**
-	 * Write the settings to the file
-	 * @param settings the settings
+	 * 把设置写入文件
+	 * @param settings 设置
 	 */
 	private void write(SettingsEntity settings) {
 		Path path = settingsPath();
@@ -91,8 +91,8 @@ public class SettingsServiceImpl implements SettingsService {
 	}
 
 	/**
-	 * Get the settings path
-	 * @return the settings path
+	 * 读取设置文件路径
+	 * @return 设置文件路径
 	 */
 	private Path settingsPath() {
 		Path database = Path.of(properties.getDatabase());

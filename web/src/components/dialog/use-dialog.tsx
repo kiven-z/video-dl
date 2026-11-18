@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useMemo, useState } from 'react
 
 import { Dialog } from './dialog';
 
-/** Open options for imperative confirm / warning, matching antd `modal.confirm` */
+/** 命令式确认 / 警告的打开参数，对应 antd 的 `modal.confirm` */
 interface DialogConfirmConfig {
   title: string;
   content?: ReactNode;
@@ -15,7 +15,7 @@ interface DialogConfirmConfig {
   cancelText?: string;
 }
 
-/** Instance returned by `confirm` / `warning` */
+/** `confirm` / `warning` 返回的实例 */
 interface DialogConfirmInstance {
   destroy: () => void;
   update: (patch: Partial<DialogConfirmConfig>) => void;
@@ -37,7 +37,7 @@ interface ConfirmItem {
 const DialogApiContext = createContext<DialogApi | null>(null);
 
 /**
- * Imperative confirm dialog. Must be used inside `DialogProvider`, matching antd `App.useApp().modal`.
+ * 命令式确认框。必须在 `DialogProvider` 内使用，对应 antd 的 `App.useApp().modal`。
  */
 export function useDialog(): DialogApi {
   const api = useContext(DialogApiContext);
@@ -50,8 +50,8 @@ export function useDialog(): DialogApi {
 }
 
 /**
- * Mount the confirm host at the root so `useDialog().confirm` / `warning` can see i18n and the theme.
- * Only one layer at a time: opening again replaces the current item.
+ * 在根上挂载确认框宿主，让 `useDialog().confirm` / `warning` 能读到文案和主题。
+ * 同时只保留一层：再次打开会替换当前项。
  */
 export function DialogProvider({ children }: { children: ReactNode }) {
   const [item, setItem] = useState<ConfirmItem | null>(null);
@@ -86,12 +86,12 @@ export function DialogProvider({ children }: { children: ReactNode }) {
   );
 
   /**
-   * Close the current confirm dialog on cancel.
+   * 取消时关闭当前确认框。
    *
-   * Return immediately when the current item is not open.
-   * Call `onCancel` from the config.
-   * Set `open` to false and clear `confirmLoading`, starting the close animation.
-   * Keep the current item until the close animation finishes, then unmount it.
+   * 当前项未打开时直接返回。
+   * 调用配置里的 `onCancel`。
+   * 把 `open` 设为 false 并清掉 `confirmLoading`，开始关闭动画。
+   * 关闭动画结束前保留当前项，结束后再卸载。
    */
   function requestClose() {
     if (!item?.open) {
@@ -103,12 +103,12 @@ export function DialogProvider({ children }: { children: ReactNode }) {
   }
 
   /**
-   * Handle the confirm button.
+   * 处理确认按钮。
    *
-   * Return immediately when the current item is not open or a confirm is already in progress.
-   * Set `open` to false immediately when `onOk` is not provided.
-   * Set `confirmLoading` to true first when `onOk` is provided.
-   * On success, close and clear loading; on failure, clear loading and stay open.
+   * 当前项未打开，或确认已在进行中时，直接返回。
+   * 没有 `onOk` 时立刻把 `open` 设为 false。
+   * 有 `onOk` 时先把 `confirmLoading` 设为 true。
+   * 成功则关闭并清掉加载；失败则清掉加载并保持打开。
    */
   function handleConfirm() {
     if (!item?.open || item.confirmLoading) {
@@ -137,11 +137,11 @@ export function DialogProvider({ children }: { children: ReactNode }) {
   }
 
   /**
-   * Clean up after the close animation finishes.
+   * 关闭动画结束后清理。
    *
-   * Return immediately when there is no current item.
-   * Call `afterClose` from the config.
-   * Unmount the current item from the host.
+   * 没有当前项时直接返回。
+   * 调用配置里的 `afterClose`。
+   * 从宿主上卸载当前项。
    */
   function handleAfterClose() {
     const closed = item;

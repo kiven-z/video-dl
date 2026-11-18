@@ -25,7 +25,7 @@ function waitHydrated(store: PersistHydrationApi): Promise<void> {
 }
 
 /**
- * After the preference stores have hydrated, apply UI preferences to the DOM (cold-start entry)
+ * 偏好存储完成水合后，把界面偏好应用到 DOM
  */
 export async function applyHydratedUiPreferences(): Promise<void> {
   await Promise.all([

@@ -10,7 +10,7 @@ import java.io.File;
 import java.io.IOException;
 
 /**
- * Initialize the video download locations
+ * 初始化视频下载相关目录
  *
  * @author Bunny
  */

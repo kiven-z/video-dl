@@ -8,19 +8,19 @@ const COLOR_SCHEMES = new Set(APP_CONFIG.themes.map((item) => item.id));
 let stopSystemThemeWatch: (() => void) | null = null;
 
 interface ThemePreferencesState {
-  /** Color scheme: light / dark / follow the system */
+  /** 配色：浅色 / 深色 / 跟随系统 */
   colorScheme: string;
-  /** Whether the OS prefers dark (runtime signal, not persisted) */
+  /** 系统是否偏好深色 */
   osPrefersDark: boolean;
-  /** Set the color scheme */
+  /** 设置配色 */
   setColorScheme: (value: string) => void;
-  /** Apply the theme to the DOM */
+  /** 把主题应用到 DOM */
   applyToDom: () => void;
-  /** Listen to prefers-color-scheme (idempotent) */
+  /** 监听 prefers-color-scheme */
   startSystemThemeWatch: () => () => void;
 }
 
-/** Theme preference (ui.theme) */
+/** 主题偏好（ui.theme） */
 export const useThemePreferencesStore = create<ThemePreferencesState>()(
   persist(
     (set, get) => ({

@@ -1,7 +1,7 @@
 package com.dlp.service.exception;
 
 /**
- * Exception thrown when a command fails to execute
+ * 命令执行失败时抛出的异常
  *
  * @author Bunny
  */
