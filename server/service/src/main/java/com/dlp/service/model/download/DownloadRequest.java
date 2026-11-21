@@ -5,6 +5,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
 import lombok.Getter;
 import lombok.Setter;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -18,12 +19,13 @@ import java.util.List;
 @Setter
 public class DownloadRequest {
 
-	@Schema(title = "URL 列表", description = "要下载的视频 URL")
-	@NotEmpty
-	private List<String> urls;
+    @Schema(title = "URL 列表", description = "要下载的视频 URL")
+    @NotEmpty
+    private List<String> urls;
 
-	@Schema(title = "覆盖项", description = "单次下载设置，未传的字段使用已保存的设置")
-	@Valid
-	private DownloadOverrides overrides;
+    @Schema(title = "覆盖项", description = "单次下载设置，未传的字段使用已保存的设置")
+    @Valid
+    @NotNull
+    private DownloadOverrides overrides;
 
 }

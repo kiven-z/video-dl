@@ -1,6 +1,10 @@
 spring:
   application:
     name: video-dl
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
   datasource:
     url: jdbc:sqlite:${video-dl.database}?journal_mode=WAL&busy_timeout=5000
     driver-class-name: org.sqlite.JDBC
