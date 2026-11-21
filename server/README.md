@@ -32,7 +32,7 @@ auth-server
 
 ## 环境要求
 
-- JDK 17+
+- JDK 25
 - Maven 3.9+
 - MySQL 9.x、Redis、Nacos
 - MinIO/Aliyun OSS,

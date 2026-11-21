@@ -25,9 +25,9 @@
         <!-- CI-friendly 版本：发版改此处，或 -Drevision=1.0.0 -->
         <revision>0.1.0-alpha</revision>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
-        <java.version>17</java.version>
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
+        <java.version>25</java.version>
 
         <!-- SonarQube 配置 -->
         <sonar.projectKey>${project.artifactId}</sonar.projectKey>
@@ -290,7 +290,7 @@
                 <configuration>
                     <!-- 与 JaCoCo 集成 -->
                     <argLine>@{argLine} -Dfile.encoding=UTF-8 -Djdk.net.URLClassPath.disableClassPathURLCheck=true
-                        -XX:+EnableDynamicAgentLoading
+                        -XX:+EnableDynamicAgentLoading --enable-native-access=ALL-UNNAMED
                     </argLine>
                     <!-- 取消跳过测试 -->
                     <skip>false</skip>
