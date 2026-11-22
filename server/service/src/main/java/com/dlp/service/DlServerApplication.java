@@ -14,12 +14,12 @@ import org.springframework.scheduling.annotation.EnableAsync;
 @EnableAsync
 public class DlServerApplication {
 
-    static void main(String[] args) {
-        SpringApplication application = new SpringApplication(DlServerApplication.class);
-        application.setHeadless(false);
-        application.addInitializers(new VideoDlLocationsInitializer());
+	static void main(String[] args) {
+		SpringApplication application = new SpringApplication(DlServerApplication.class);
+		application.setHeadless(false);
+		application.addInitializers(new VideoDlLocationsInitializer());
 
-        application.run(args);
-    }
+		application.run(args);
+	}
 
 }

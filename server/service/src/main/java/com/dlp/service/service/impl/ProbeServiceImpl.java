@@ -20,17 +20,17 @@ import java.util.List;
 @Service
 public class ProbeServiceImpl implements ProbeService {
 
-    private final DlpProbe dlpProbe;
+	private final DlpProbe dlpProbe;
 
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public JsonNode probe(ProbeRequest request) {
-        List<String> arguments = dlpProbe.arguments(request);
-        String output = Arguments.execute(arguments);
+	/**
+	 * {@inheritDoc}
+	 */
+	@Override
+	public JsonNode probe(ProbeRequest request) {
+		List<String> arguments = dlpProbe.arguments(request);
+		String output = Arguments.execute(arguments);
 
-        return JsonSupport.readTree(output);
-    }
+		return JsonSupport.readTree(output);
+	}
 
 }

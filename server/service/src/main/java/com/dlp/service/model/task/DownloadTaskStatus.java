@@ -7,28 +7,29 @@ package com.dlp.service.model.task;
  */
 public enum DownloadTaskStatus {
 
-    /**
-     * 排队等待
-     */
-    QUEUED,
+	/**
+	 * 排队等待
+	 */
+	QUEUED,
 
-    /**
-     * 正在下载
-     */
-    RUNNING,
+	/**
+	 * 正在下载
+	 */
+	RUNNING,
 
-    /**
-     * 已暂停
-     */
-    PAUSED,
+	/**
+	 * 已暂停
+	 */
+	PAUSED,
 
-    /**
-     * 失败，原因记在任务的 error
-     */
-    FAILED,
+	/**
+	 * 失败，原因记在任务的 error
+	 */
+	FAILED,
 
-    /**
-     * 成功，进度校正为 100%
-     */
-    SUCCEEDED,
+	/**
+	 * 成功，进度校正为 100%
+	 */
+	SUCCEEDED,
+
 }

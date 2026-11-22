@@ -27,85 +27,85 @@ import java.nio.file.StandardCopyOption;
 @Service
 public class SettingsServiceImpl implements SettingsService {
 
-    private final VideoDlProperties properties;
+	private final VideoDlProperties properties;
 
-    private final ApplicationEventPublisher eventPublisher;
+	private final ApplicationEventPublisher eventPublisher;
 
-    private final JsonMapper jsonMapper;
+	private final JsonMapper jsonMapper;
 
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public SettingsEntity defaultSettings() {
-        return SettingsEntity.defaults(properties.getDownloadDir());
-    }
+	/**
+	 * {@inheritDoc}
+	 */
+	@Override
+	public SettingsEntity defaultSettings() {
+		return SettingsEntity.defaults(properties.getDownloadDir());
+	}
 
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public void updateDefaultSettings() {
-        SettingsEntity defaults = SettingsEntity.defaults(properties.getDownloadDir());
-        write(defaults);
-    }
+	/**
+	 * {@inheritDoc}
+	 */
+	@Override
+	public void updateDefaultSettings() {
+		SettingsEntity defaults = SettingsEntity.defaults(properties.getDownloadDir());
+		write(defaults);
+	}
 
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public SettingsEntity updateSettings(SettingsRequest request) {
-        SettingsEntity settings = SettingsConverter.INSTANCE.toEntity(request);
-        write(settings);
-        return settings;
-    }
+	/**
+	 * {@inheritDoc}
+	 */
+	@Override
+	public SettingsEntity updateSettings(SettingsRequest request) {
+		SettingsEntity settings = SettingsConverter.INSTANCE.toEntity(request);
+		write(settings);
+		return settings;
+	}
 
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public SettingsEntity getSettings() {
-        Path path = settingsPath();
-        if (Files.notExists(path)) {
-            return defaultSettings();
-        }
-        try {
-            return jsonMapper.readValue(path.toFile(), SettingsEntity.class);
-        } catch (JacksonException e) {
-            throw new IllegalStateException("Failed to read settings", e);
-        }
-    }
+	/**
+	 * {@inheritDoc}
+	 */
+	@Override
+	public SettingsEntity getSettings() {
+		Path path = settingsPath();
+		if (Files.notExists(path)) {
+			return defaultSettings();
+		}
+		try {
+			return jsonMapper.readValue(path.toFile(), SettingsEntity.class);
+		}
+		catch (JacksonException e) {
+			throw new IllegalStateException("Failed to read settings", e);
+		}
+	}
 
-    /**
-     * 把设置写入文件
-     *
-     * @param settings 设置
-     */
-    private void write(SettingsEntity settings) {
-        Path path = settingsPath();
-        Path temporary = path.resolveSibling("settings.json.tmp");
-        try {
-            FileUtils.forceMkdirParent(path.toFile());
-            jsonMapper.writeValue(temporary.toFile(), settings);
-            Files.move(temporary, path, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-            eventPublisher.publishEvent(new DownloadExecutor.SettingsSaved(settings));
-        } catch (IOException | JacksonException e) {
-            throw new IllegalStateException("Failed to write settings", e);
-        }
-    }
+	/**
+	 * 把设置写入文件
+	 * @param settings 设置
+	 */
+	private void write(SettingsEntity settings) {
+		Path path = settingsPath();
+		Path temporary = path.resolveSibling("settings.json.tmp");
+		try {
+			FileUtils.forceMkdirParent(path.toFile());
+			jsonMapper.writeValue(temporary.toFile(), settings);
+			Files.move(temporary, path, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+			eventPublisher.publishEvent(new DownloadExecutor.SettingsSaved(settings));
+		}
+		catch (IOException | JacksonException e) {
+			throw new IllegalStateException("Failed to write settings", e);
+		}
+	}
 
-    /**
-     * 读取设置文件路径
-     *
-     * @return 设置文件路径
-     */
-    private Path settingsPath() {
-        Path database = Path.of(properties.getDatabase());
-        Path parent = database.getParent();
-        if (parent == null) {
-            parent = Path.of(".");
-        }
-        return parent.resolve("settings.json");
-    }
+	/**
+	 * 读取设置文件路径
+	 * @return 设置文件路径
+	 */
+	private Path settingsPath() {
+		Path database = Path.of(properties.getDatabase());
+		Path parent = database.getParent();
+		if (parent == null) {
+			parent = Path.of(".");
+		}
+		return parent.resolve("settings.json");
+	}
 
 }

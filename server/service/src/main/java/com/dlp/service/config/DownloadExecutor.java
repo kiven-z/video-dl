@@ -18,42 +18,43 @@ import java.util.concurrent.TimeUnit;
 @Component
 public class DownloadExecutor {
 
-    private final ThreadPoolExecutor executor;
+	private final ThreadPoolExecutor executor;
 
-    public DownloadExecutor(SettingsService settingsService) {
-        int size = settingsService.getSettings().getConcurrentTasks();
-        this.executor = new ThreadPoolExecutor(size, size, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue<>());
-    }
+	public DownloadExecutor(SettingsService settingsService) {
+		int size = settingsService.getSettings().getConcurrentTasks();
+		this.executor = new ThreadPoolExecutor(size, size, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue<>());
+	}
 
-    public void execute(Runnable task) {
-        executor.execute(task);
-    }
+	public void execute(Runnable task) {
+		executor.execute(task);
+	}
 
-    @EventListener
-    public void onSettingsSaved(SettingsSaved event) {
-        resize(event.settings().getConcurrentTasks());
-    }
+	@EventListener
+	public void onSettingsSaved(SettingsSaved event) {
+		resize(event.settings().getConcurrentTasks());
+	}
 
-    private void resize(int size) {
-        int current = executor.getCorePoolSize();
-        if (size == current) {
-            return;
-        }
-        if (size > current) {
-            executor.setMaximumPoolSize(size);
-            executor.setCorePoolSize(size);
-        } else {
-            executor.setCorePoolSize(size);
-            executor.setMaximumPoolSize(size);
-        }
-    }
+	private void resize(int size) {
+		int current = executor.getCorePoolSize();
+		if (size == current) {
+			return;
+		}
+		if (size > current) {
+			executor.setMaximumPoolSize(size);
+			executor.setCorePoolSize(size);
+		}
+		else {
+			executor.setCorePoolSize(size);
+			executor.setMaximumPoolSize(size);
+		}
+	}
 
-    @PreDestroy
-    public void shutdown() {
-        executor.shutdown();
-    }
+	@PreDestroy
+	public void shutdown() {
+		executor.shutdown();
+	}
 
-    public record SettingsSaved(SettingsEntity settings) {
-    }
+	public record SettingsSaved(SettingsEntity settings) {
+	}
 
 }

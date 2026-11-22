@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# 新克隆后执行一次：git config core.hooksPath .githooks
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+
+mapfile -d '' staged < <(git diff --cached --name-only --diff-filter=ACMR -z)
+
+echo "pre-commit: running format.sh..."
+"${repo_root}/format.sh"
+
+if ((${#staged[@]} > 0)); then
+	echo "pre-commit: re-staging formatted files..."
+	# -u 只刷新已跟踪文件。路径落在被忽略的目录下时，普通 git add 会失败并中止提交。
+	git add -u -- "${staged[@]}"
+fi
+
+echo "pre-commit: formatting complete."

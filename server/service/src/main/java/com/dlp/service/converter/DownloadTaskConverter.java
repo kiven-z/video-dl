@@ -18,22 +18,21 @@ import org.mapstruct.factory.Mappers;
 @Mapper
 public interface DownloadTaskConverter {
 
-    DownloadTaskConverter INSTANCE = Mappers.getMapper(DownloadTaskConverter.class);
+	DownloadTaskConverter INSTANCE = Mappers.getMapper(DownloadTaskConverter.class);
 
-    /**
-     * 合并下载任务配置到下载任务实体
-     *
-     * @param overrides 下载任务配置
-     * @param settings  下载任务实体
-     */
-    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-    void apply(DownloadOverrides overrides, @MappingTarget SettingsEntity settings);
+	/**
+	 * 合并下载任务配置到下载任务实体
+	 * @param overrides 下载任务配置
+	 * @param settings 下载任务实体
+	 */
+	@BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+	void apply(DownloadOverrides overrides, @MappingTarget SettingsEntity settings);
 
-    /**
-     * 将下载任务实体转换为下载任务详情VO
-     *
-     * @param entity 下载任务实体
-     * @return 下载任务详情VO
-     */
-    DownloadTaskDetailVO toDetailVO(DownloadTaskEntity entity);
+	/**
+	 * 将下载任务实体转换为下载任务详情VO
+	 * @param entity 下载任务实体
+	 * @return 下载任务详情VO
+	 */
+	DownloadTaskDetailVO toDetailVO(DownloadTaskEntity entity);
+
 }

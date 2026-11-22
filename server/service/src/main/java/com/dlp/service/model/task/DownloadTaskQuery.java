@@ -15,12 +15,12 @@ import java.util.List;
 @Setter
 public class DownloadTaskQuery extends PageQueryRequest {
 
-    private String url;
+	private String url;
 
-    private List<DownloadTaskStatus> status;
+	private List<DownloadTaskStatus> status;
 
-    private String title;
+	private String title;
 
-    private String filename;
+	private String filename;
 
 }

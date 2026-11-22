@@ -19,30 +19,26 @@ import java.util.List;
 @Mapper
 public interface DownloadTaskMapper extends BaseMapper<DownloadTaskEntity> {
 
-    /**
-     * 分页查询下载任务
-     *
-     * @param page  分页参数
-     * @param query 筛选条件
-     * @return 分页结果
-     */
-    IPage<DownloadTaskVO> selectTaskPage(@Param("page") Page<DownloadTaskEntity> page,
-                                         @Param("query") DownloadTaskQuery query);
+	/**
+	 * 分页查询下载任务
+	 * @param page 分页参数
+	 * @param query 筛选条件
+	 * @return 分页结果
+	 */
+	IPage<DownloadTaskVO> selectTaskPage(@Param("page") Page<DownloadTaskEntity> page,
+			@Param("query") DownloadTaskQuery query);
 
-    /**
-     * 获取当前活跃的下载任务数量
-     *
-     * @return 当前活跃的下载任务数量
-     */
-    long countActive();
+	/**
+	 * 获取当前活跃的下载任务数量
+	 * @return 当前活跃的下载任务数量
+	 */
+	long countActive();
 
-    /**
-     * 获取当前可用的下载任务ID列表
-     *
-     * @param limit 限制数量
-     * @return 当前可用的下载任务ID列表
-     */
-    List<DownloadTaskEntity> selectQueuedIds(@Param("limit") int limit);
-
+	/**
+	 * 获取当前可用的下载任务ID列表
+	 * @param limit 限制数量
+	 * @return 当前可用的下载任务ID列表
+	 */
+	List<DownloadTaskEntity> selectQueuedIds(@Param("limit") int limit);
 
 }

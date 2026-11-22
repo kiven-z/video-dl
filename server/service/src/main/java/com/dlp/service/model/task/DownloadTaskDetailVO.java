@@ -12,6 +12,8 @@ import lombok.Setter;
 @Getter
 @Setter
 public class DownloadTaskDetailVO extends DownloadTaskVO {
-    @Schema(title = "配置快照", description = "提交时合并后的下载配置")
-    private String optionsJson;
+
+	@Schema(title = "配置快照", description = "提交时合并后的下载配置")
+	private String optionsJson;
+
 }

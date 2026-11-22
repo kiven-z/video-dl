@@ -25,25 +25,25 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 public class DownloadController {
 
-    private final DownloadService downloadService;
+	private final DownloadService downloadService;
 
-    @GetMapping("/page")
-    public Result<PageResponse<DownloadTaskVO>> queryPage(@ParameterObject DownloadTaskQuery query) {
-        PageResponse<DownloadTaskVO> page = downloadService.queryPage(query);
-        return Result.success(page);
-    }
+	@GetMapping("/page")
+	public Result<PageResponse<DownloadTaskVO>> queryPage(@ParameterObject DownloadTaskQuery query) {
+		PageResponse<DownloadTaskVO> page = downloadService.queryPage(query);
+		return Result.success(page);
+	}
 
-    @GetMapping("/{id}")
-    public Result<DownloadTaskDetailVO> queryById(@PathVariable Long id) {
-        DownloadTaskDetailVO task = downloadService.queryById(id);
-        return Result.success(task);
-    }
+	@GetMapping("/{id}")
+	public Result<DownloadTaskDetailVO> queryById(@PathVariable Long id) {
+		DownloadTaskDetailVO task = downloadService.queryById(id);
+		return Result.success(task);
+	}
 
-    @Operation(summary = "提交下载", description = "按 URL 创建下载任务后立即返回")
-    @PostMapping
-    public Result<Void> submit(@RequestBody @Valid DownloadRequest request) {
-        downloadService.submit(request);
-        return Result.success();
-    }
+	@Operation(summary = "提交下载", description = "按 URL 创建下载任务后立即返回")
+	@PostMapping
+	public Result<Void> submit(@RequestBody @Valid DownloadRequest request) {
+		downloadService.submit(request);
+		return Result.success();
+	}
 
 }

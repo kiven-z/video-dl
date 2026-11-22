@@ -14,16 +14,16 @@ import java.time.Instant;
 @Configuration
 public class ServiceMybatisConfig implements BaseMybatisPlusConfig {
 
-    @Override
-    public void insertFill(MetaObject metaObject) {
-        strictInsertFill(metaObject, "createdAt", Instant::now, Instant.class);
-        strictInsertFill(metaObject, "updatedAt", Instant::now, Instant.class);
-        strictInsertFill(metaObject, "version", () -> 0L, Long.class);
-    }
+	@Override
+	public void insertFill(MetaObject metaObject) {
+		strictInsertFill(metaObject, "createdAt", Instant::now, Instant.class);
+		strictInsertFill(metaObject, "updatedAt", Instant::now, Instant.class);
+		strictInsertFill(metaObject, "version", () -> 0L, Long.class);
+	}
 
-    @Override
-    public void updateFill(MetaObject metaObject) {
-        strictUpdateFill(metaObject, "updatedAt", Instant::now, Instant.class);
-    }
+	@Override
+	public void updateFill(MetaObject metaObject) {
+		strictUpdateFill(metaObject, "updatedAt", Instant::now, Instant.class);
+	}
 
 }
