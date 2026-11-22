@@ -1,0 +1,7 @@
+health:
+  title: Health
+  description: Check whether the service, dependencies, and download runtime are available
+  check: Check
+  status:
+    ok: Service healthy
+    error: Service unhealthy

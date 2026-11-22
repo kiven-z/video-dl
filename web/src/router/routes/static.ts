@@ -4,6 +4,12 @@ import { toMenu } from '@/router/access/menu';
 
 export const staticRoutes: AppRoute[] = [
   {
+    name: 'Health',
+    path: '/health',
+    component: '/health/index',
+    meta: { title: 'health.title', icon: 'ri:heart-pulse-line' },
+  },
+  {
     name: 'Download',
     path: '/',
     component: '/download/index',

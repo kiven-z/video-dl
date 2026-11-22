@@ -1,0 +1,7 @@
+health:
+  title: 健康检查
+  description: 查看服务、依赖与下载运行环境是否可用
+  check: 检查
+  status:
+    ok: 服务正常
+    error: 服务异常
