@@ -56,6 +56,13 @@ public final class Arguments {
         return this;
     }
 
+    public Arguments flag(boolean enabled, String flag) {
+        if (enabled) {
+            values.add(flag);
+        }
+        return this;
+    }
+
     public Arguments option(String flag, String value) {
         if (hasText(value)) {
             values.add(flag);

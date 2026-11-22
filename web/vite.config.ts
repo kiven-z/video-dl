@@ -40,7 +40,10 @@ export default defineConfig(({ command }) => ({
     },
   },
   build: {
+    outDir: '../server/service/src/main/resources/static',
+    emptyOutDir: true,
     target: 'es2022',
+    chunkSizeWarningLimit: 1000,
     rolldownOptions: {
       output: {
         codeSplitting: {

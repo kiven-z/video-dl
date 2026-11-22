@@ -1,2 +1,4 @@
 .idea/
 data/
+
+server/service/src/main/resources/static/
