@@ -13,7 +13,7 @@ import com.dlp.service.model.task.DownloadTaskVO;
  *
  * @author Kiven
  */
-public interface DownloadService extends IService<DownloadTaskEntity> {
+public interface DownloadTaskService extends IService<DownloadTaskEntity> {
 
 	/**
 	 * 查询下载任务列表

@@ -7,7 +7,7 @@ dist-ssr
 report.html
 vite.config.*.timestamp*
 .cursor/*
-!.cursor/mcp.json
+!../mcp.json
 
 yarn.lock
 npm-debug.log*

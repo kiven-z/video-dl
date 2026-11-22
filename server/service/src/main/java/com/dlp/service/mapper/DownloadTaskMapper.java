@@ -8,6 +8,7 @@ import com.dlp.service.model.task.DownloadTaskQuery;
 import com.dlp.service.model.task.DownloadTaskVO;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
 
@@ -32,6 +33,7 @@ public interface DownloadTaskMapper extends BaseMapper<DownloadTaskEntity> {
 	 * 获取当前活跃的下载任务数量
 	 * @return 当前活跃的下载任务数量
 	 */
+	@Select("SELECT COUNT(*) FROM download_task WHERE status = 'RUNNING'")
 	long countActive();
 
 	/**

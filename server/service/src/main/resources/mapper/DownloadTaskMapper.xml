@@ -24,7 +24,7 @@
         SELECT
         <include refid="taskColumns"/>
         FROM
-            download_task
+        download_task
         <where>
             <if test="query.url != null and query.url != ''">
                 AND url LIKE '%' || #{query.url} || '%'
@@ -43,36 +43,21 @@
             </if>
         </where>
         ORDER BY
-            created_at DESC,
-            id DESC
-    </select>
-
-    <select id="countActive" resultType="java.lang.Long">
-        SELECT
-            COUNT(*)
-        FROM
-            download_task
-        WHERE
-            status IN (
-                'PROBING',
-                'DOWNLOADING',
-                'POSTPROCESSING',
-                'PAUSING',
-                'CANCELLING'
-            );
+        created_at DESC,
+        id DESC
     </select>
 
     <select id="selectQueuedIds" resultType="com.dlp.service.model.task.DownloadTaskEntity">
         SELECT
         <include refid="taskColumns"/>
         FROM
-            download_task
+        download_task
         WHERE
-            status = 'QUEUED'
+        status = 'QUEUED'
         ORDER BY
-            created_at,
-            id
+        created_at,
+        id
         LIMIT
-            #{limit}
+        #{limit}
     </select>
 </mapper> 

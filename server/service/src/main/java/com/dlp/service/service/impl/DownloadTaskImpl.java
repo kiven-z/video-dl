@@ -19,7 +19,7 @@ import com.dlp.service.model.task.DownloadTaskDetailVO;
 import com.dlp.service.model.task.DownloadTaskEntity;
 import com.dlp.service.model.task.DownloadTaskQuery;
 import com.dlp.service.model.task.DownloadTaskVO;
-import com.dlp.service.service.DownloadService;
+import com.dlp.service.service.DownloadTaskService;
 import com.dlp.service.service.ProbeService;
 import com.dlp.service.service.SettingsService;
 import com.dlp.service.ytdlp.Arguments;
@@ -43,7 +43,8 @@ import static com.dlp.service.model.task.DownloadTaskStatus.*;
 @RequiredArgsConstructor
 @Service
 @Transactional(rollbackFor = Exception.class)
-public class DownloadImpl extends ServiceImpl<DownloadTaskMapper, DownloadTaskEntity> implements DownloadService {
+public class DownloadTaskImpl extends ServiceImpl<DownloadTaskMapper, DownloadTaskEntity>
+		implements DownloadTaskService {
 
 	private final ProbeService probeService;
 
@@ -97,12 +98,6 @@ public class DownloadImpl extends ServiceImpl<DownloadTaskMapper, DownloadTaskEn
 			return entity;
 		}).toList();
 		super.saveBatch(list, SIZE_500);
-
-		// 领取任务并执行下载
-		downloadByRunning(snapshot);
-	}
-
-	private void downloadByRunning(SettingsEntity snapshot) {
 		// 领取任务
 		long activeCount = baseMapper.countActive();
 		int free = settingsService.getSettings().getConcurrentTasks() - Math.toIntExact(activeCount);
@@ -110,7 +105,7 @@ public class DownloadImpl extends ServiceImpl<DownloadTaskMapper, DownloadTaskEn
 			return;
 		}
 
-		List<DownloadTaskEntity> list = baseMapper.selectQueuedIds(free).stream().peek(entity -> {
+		List<DownloadTaskEntity> updateList = baseMapper.selectQueuedIds(free).stream().peek(entity -> {
 			ProbeRequest probeRequest = new ProbeRequest();
 			probeRequest.setUrl(entity.getUrl());
 			probeRequest.setUsername(snapshot.getUsername());
@@ -133,10 +128,10 @@ public class DownloadImpl extends ServiceImpl<DownloadTaskMapper, DownloadTaskEn
 
 			entity.setStatus(RUNNING);
 		}).toList();
-		super.updateBatchById(list);
+		super.updateBatchById(updateList);
 
 		// 开始下载
-		for (DownloadTaskEntity task : list) {
+		for (DownloadTaskEntity task : updateList) {
 			Long taskId = task.getId();
 			downloadExecutor.execute(() -> downloadOne(taskId));
 		}
