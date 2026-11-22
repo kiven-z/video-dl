@@ -48,7 +48,6 @@ auth-server
 
 ## 代码规范
 
-- 遵循 SonarQube Quality Gate。
 - 代码格式：`./spring-format.sh`（spring-javaformat + Spotless）。
 
 ```bash

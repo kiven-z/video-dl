@@ -16,13 +16,6 @@ import com.dlp.service.model.task.DownloadTaskVO;
 public interface DownloadService extends IService<DownloadTaskEntity> {
 
     /**
-     * 提交下载。按 URL 创建任务后立即返回
-     *
-     * @param request 下载请求
-     */
-    void submit(DownloadRequest request);
-
-    /**
      * 查询下载任务列表
      *
      * @param query 查询条件
@@ -37,4 +30,11 @@ public interface DownloadService extends IService<DownloadTaskEntity> {
      * @return 下载任务
      */
     DownloadTaskDetailVO queryById(Long id);
+
+    /**
+     * 提交下载。按 URL 创建任务后立即返回
+     *
+     * @param request 下载请求
+     */
+    void submit(DownloadRequest request);
 }

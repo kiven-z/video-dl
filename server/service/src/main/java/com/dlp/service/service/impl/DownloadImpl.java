@@ -57,6 +57,26 @@ public class DownloadImpl extends ServiceImpl<DownloadTaskMapper, DownloadTaskEn
      * {@inheritDoc}
      */
     @Override
+    @Transactional(readOnly = true)
+    public PageResponse<DownloadTaskVO> queryPage(DownloadTaskQuery query) {
+        Page<DownloadTaskEntity> pageParams = new Page<>(query.getPageIndex(), query.getPageSize());
+        IPage<DownloadTaskVO> page = baseMapper.selectTaskPage(pageParams, query);
+        return PageResponse.of(page);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public DownloadTaskDetailVO queryById(Long id) {
+        DownloadTaskEntity entity = super.getById(id);
+        return DownloadTaskConverter.INSTANCE.toDetailVO(entity);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public void submit(DownloadRequest request) {
         SettingsEntity snapshot = settingsService.getSettings();
         DownloadTaskConverter.INSTANCE.apply(request.getOverrides(), snapshot);
@@ -81,27 +101,6 @@ public class DownloadImpl extends ServiceImpl<DownloadTaskMapper, DownloadTaskEn
         // 领取任务并执行下载
         downloadByRunning(snapshot);
     }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    @Transactional(readOnly = true)
-    public PageResponse<DownloadTaskVO> queryPage(DownloadTaskQuery query) {
-        Page<DownloadTaskEntity> pageParams = new Page<>(query.getPageIndex(), query.getPageSize());
-        IPage<DownloadTaskVO> page = baseMapper.selectTaskPage(pageParams, query);
-        return PageResponse.of(page);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override
-    public DownloadTaskDetailVO queryById(Long id) {
-        DownloadTaskEntity entity = super.getById(id);
-        return DownloadTaskConverter.INSTANCE.toDetailVO(entity);
-    }
-
 
     private void downloadByRunning(SettingsEntity snapshot) {
         // 领取任务
