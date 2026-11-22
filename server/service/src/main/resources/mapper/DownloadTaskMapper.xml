@@ -3,24 +3,76 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.dlp.service.mapper.DownloadTaskMapper">
 
+    <sql id="taskColumns">
+        id,
+        batch_id,
+        url,
+        title,
+        thumbnail,
+        filename,
+        status,
+        error,
+        downloaded_bytes,
+        total_bytes,
+        created_at,
+        updated_at,
+        version,
+        remark
+    </sql>
+
+    <select id="selectTaskPage" resultType="com.dlp.service.model.task.DownloadTaskVO">
+        SELECT
+        <include refid="taskColumns"/>
+        FROM
+            download_task
+        <where>
+            <if test="query.url != null and query.url != ''">
+                AND url LIKE '%' || #{query.url} || '%'
+            </if>
+            <if test="query.status != null and query.status.size() > 0">
+                AND status IN
+                <foreach collection="query.status" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="query.title != null and query.title != ''">
+                AND title LIKE '%' || #{query.title} || '%'
+            </if>
+            <if test="query.filename != null and query.filename != ''">
+                AND filename LIKE '%' || #{query.filename} || '%'
+            </if>
+        </where>
+        ORDER BY
+            created_at DESC,
+            id DESC
+    </select>
+
     <select id="countActive" resultType="java.lang.Long">
-        SELECT COUNT(*)
-        FROM download_task
-        WHERE status IN (
-                         'PROBING',
-                         'DOWNLOADING',
-                         'POSTPROCESSING',
-                         'PAUSING',
-                         'CANCELLING'
+        SELECT
+            COUNT(*)
+        FROM
+            download_task
+        WHERE
+            status IN (
+                'PROBING',
+                'DOWNLOADING',
+                'POSTPROCESSING',
+                'PAUSING',
+                'CANCELLING'
             );
     </select>
 
     <select id="selectQueuedIds" resultType="com.dlp.service.model.task.DownloadTaskEntity">
-        SELECT *
-        FROM download_task
-        WHERE status = 'QUEUED'
-        ORDER BY created_at,
-                 id
-        LIMIT #{limit}
+        SELECT
+        <include refid="taskColumns"/>
+        FROM
+            download_task
+        WHERE
+            status = 'QUEUED'
+        ORDER BY
+            created_at,
+            id
+        LIMIT
+            #{limit}
     </select>
 </mapper> 

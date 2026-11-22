@@ -6,6 +6,11 @@ import java.util.Set;
 
 import static com.dlp.service.model.task.DownloadTaskStatus.*;
 
+/**
+ * 下载任务动作
+ *
+ * @author Kiven
+ */
 @Getter
 public enum TaskAction {
     /**

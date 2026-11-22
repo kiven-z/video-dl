@@ -12,6 +12,11 @@ import java.util.concurrent.Future;
 
 import static org.springframework.util.StringUtils.hasText;
 
+/**
+ * 命令参数
+ *
+ * @author Kiven
+ */
 public final class Arguments {
 
     private static final ExecutorService STREAMS = Executors.newCachedThreadPool();

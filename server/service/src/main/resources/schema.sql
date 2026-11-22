@@ -12,7 +12,9 @@ CREATE TABLE IF NOT EXISTS download_task
     total_bytes      INTEGER,
     options_json     TEXT    NOT NULL,
     created_at       TEXT    NOT NULL,
-    updated_at       TEXT    NOT NULL
+    updated_at       TEXT    NOT NULL,
+    version          INTEGER NOT NULL DEFAULT 0,
+    remark           TEXT
 );
 
 CREATE INDEX IF NOT EXISTS idx_download_task_claim

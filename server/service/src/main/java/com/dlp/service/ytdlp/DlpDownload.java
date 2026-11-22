@@ -9,6 +9,11 @@ import java.util.List;
 
 import static org.springframework.util.StringUtils.hasText;
 
+/**
+ * 下载命令
+ *
+ * @author Kiven
+ */
 @RequiredArgsConstructor
 @Component
 public class DlpDownload {

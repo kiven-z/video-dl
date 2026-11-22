@@ -5,7 +5,6 @@ import lombok.Setter;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.List;
 
 /**
  * 基础分页请求
@@ -16,22 +15,17 @@ import java.util.List;
 @Setter
 public class PageQueryRequest implements Serializable {
 
-	@Serial
-	private static final long serialVersionUID = 1L;
+    @Serial
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * 当前页
-	 */
-	private Integer pageIndex = 1;
+    /**
+     * 当前页
+     */
+    private Integer pageIndex = 1;
 
-	/**
-	 * 分页大小
-	 */
-	private Integer pageSize = 30;
-
-	/**
-	 * 排序字段
-	 */
-	private List<SortSpec> sort;
+    /**
+     * 分页大小
+     */
+    private Integer pageSize = 30;
 
 }
