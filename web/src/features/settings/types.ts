@@ -1,8 +1,3 @@
-interface FfmpegDetection {
-  path: string;
-  version: string;
-}
-
 interface Settings {
   // ---------- 单次下载可覆盖字段 ----------
   saveDir: string;
@@ -34,4 +29,4 @@ interface Settings {
   proxy: string;
 }
 
-export type { FfmpegDetection, Settings };
+export type { Settings };

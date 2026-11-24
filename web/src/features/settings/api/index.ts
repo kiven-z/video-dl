@@ -1,5 +1,5 @@
 import type { ApiResponse } from '@/lib/api/type';
-import type { FfmpegDetection, Settings } from '../types';
+import type { Settings } from '../types';
 
 import { api } from '@/lib/api/client';
 
@@ -37,7 +37,7 @@ async function saveSettings(body: Settings): Promise<Settings> {
  * @returns 选择的目录路径
  */
 async function pickDirectory(): Promise<string | null> {
-  const { data } = await api.post<ApiResponse<string | null>>('/settings/pick-directory', null, {
+  const { data } = await api.post<ApiResponse<string | null>>('/picker/directory', null, {
     timeout: 0,
   });
 
@@ -49,24 +49,11 @@ async function pickDirectory(): Promise<string | null> {
  * @returns 选择的文件路径
  */
 async function pickFile(): Promise<string | null> {
-  const { data } = await api.post<ApiResponse<string | null>>('/settings/pick-file', null, {
+  const { data } = await api.post<ApiResponse<string | null>>('/picker/file', null, {
     timeout: 0,
   });
 
   return data.data;
 }
 
-/**
- * 探测 ffmpeg 可执行文件
- * @param path ffmpeg 可执行文件的路径。空则搜索 PATH。
- * @returns 解析后的路径和版本
- */
-async function detectFfmpeg(path: string): Promise<FfmpegDetection> {
-  const { data } = await api.post<ApiResponse<FfmpegDetection>>('/settings/ffmpeg/detect', null, {
-    params: { path },
-  });
-
-  return data.data;
-}
-
-export { detectFfmpeg, getDefaultSettings, getSettings, pickDirectory, pickFile, saveSettings };
+export { getDefaultSettings, getSettings, pickDirectory, pickFile, saveSettings };

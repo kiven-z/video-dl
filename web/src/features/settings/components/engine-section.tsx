@@ -3,7 +3,6 @@ import { Controller, UseFormReturn } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import { detectFfmpeg } from '../api';
 import { SettingsFormValues } from '../validation';
 
 import PathField from './path-field';
@@ -12,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { getDependenciesHealth } from '@/features/health/api';
 
 interface EngineSectionProps {
   form: UseFormReturn<SettingsFormValues>;
@@ -24,10 +24,17 @@ function EngineSection({ form }: EngineSectionProps) {
 
   const handleDetectFfmpeg = async () => {
     try {
-      const found = await detectFfmpeg(form.getValues('ffmpegPath'));
+      const [found] = await getDependenciesHealth(['FFMPEG']);
+
+      if (!found?.ok) {
+        setFfmpegVersion('');
+        toast.error(t('settings.engine.ffmpegMissing'));
+
+        return;
+      }
 
       form.setValue('ffmpegPath', found.path, { shouldDirty: true, shouldValidate: true });
-      setFfmpegVersion(found.version);
+      setFfmpegVersion(found.version ?? '');
       toast.success(t('settings.engine.ffmpegFound', { version: found.version }));
     } catch (error) {
       setFfmpegVersion('');

@@ -22,6 +22,7 @@ interface PathFieldProps {
 function PathField({ id, label, value, kind, description, errors, onChange, onBlur }: PathFieldProps) {
   const { t } = useTranslation();
   const [picking, setPicking] = useState(false);
+  const invalid = errors?.some((error) => Boolean(error?.message)) ?? false;
 
   const handleChoose = async () => {
     setPicking(true);
@@ -55,10 +56,16 @@ function PathField({ id, label, value, kind, description, errors, onChange, onBl
   };
 
   return (
-    <Field data-invalid={errors?.some((error) => error?.message) || undefined}>
+    <Field data-invalid={invalid || undefined}>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <div className="flex gap-2">
-        <Input id={id} value={value} onBlur={onBlur} onChange={(event) => onChange(event.target.value)} />
+        <Input
+          aria-invalid={invalid || undefined}
+          id={id}
+          value={value}
+          onBlur={onBlur}
+          onChange={(event) => onChange(event.target.value)}
+        />
         <Button disabled={picking} type="button" variant="outline" onClick={handleChoose}>
           {t('action.select')}
         </Button>
