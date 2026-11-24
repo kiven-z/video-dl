@@ -1,11 +1,17 @@
 package com.dlp.service.controller;
 
 import com.dlp.common.core.model.response.Result;
+import com.dlp.service.model.health.DependencyCheck;
+import com.dlp.service.service.HealthService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 /**
  * 服务与接口的健康检查
@@ -13,9 +19,12 @@ import org.springframework.web.bind.annotation.RestController;
  * @author Kiven
  */
 @Tag(name = "健康检查", description = "服务与接口的健康检查")
+@RequiredArgsConstructor
 @RequestMapping()
 @RestController
 public class HealthController {
+
+	private final HealthService healthService;
 
 	@Operation(summary = "健康检查", description = "检查服务是否运行")
 	@GetMapping("/health")
@@ -27,6 +36,13 @@ public class HealthController {
 	@GetMapping("/api/health")
 	public Result<String> apiHealth() {
 		return Result.success("ok");
+	}
+
+	@Operation(summary = "依赖检测", description = "不传 name 时检测全部，传入时只检测指定项")
+	@GetMapping("/api/health/dependencies")
+	public Result<List<DependencyCheck>> dependenciesHealth(@RequestParam(required = false) List<String> name) {
+		List<DependencyCheck> list = healthService.check(name);
+		return Result.success(list);
 	}
 
 }

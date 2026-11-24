@@ -2,6 +2,22 @@ health:
   title: Health
   description: Check whether the service, dependencies, and download runtime are available
   check: Check
+  unknownError: Unknown error
+  field:
+    data: Data
+    message: Message
   status:
     ok: Service healthy
     error: Service unhealthy
+  dependencies:
+    title: Dependencies
+    description: Detection results for the external programs used by downloads
+    empty: No data
+    available: Available
+    unavailable: Unavailable
+    name:
+      FFMPEG: ffmpeg
+      YT_DLP: yt-dlp
+      DENO: Deno
+      NODE: Node
+      BUN: Bun
