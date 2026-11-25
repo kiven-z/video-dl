@@ -28,7 +28,7 @@ function createSettingsSchema(t: TFunction<'translation', undefined>) {
     archiveFile: z.string(),
     concurrentTasks: z.number().int().min(1, t('settings.validation.concurrentTasksMin')),
     concurrentFragments: z.number().int().min(1, t('settings.validation.concurrentFragmentsMin')),
-    ffmpegPath: z.string(),
+    ffmpegPath: z.string().min(1, t('settings.validation.ffmpegPathRequired')),
     denoPath: z.string(),
     nodePath: z.string(),
     bunPath: z.string(),

@@ -14,7 +14,7 @@ import org.springframework.scheduling.annotation.EnableAsync;
 @EnableAsync
 public class DlServerApplication {
 
-	static void main(String[] args) {
+	public static void main(String[] args) {
 		SpringApplication application = new SpringApplication(DlServerApplication.class);
 		application.setHeadless(false);
 		application.addInitializers(new VideoDlLocationsInitializer());

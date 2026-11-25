@@ -21,8 +21,6 @@ settings:
     preset1080p: 1080p 以内
     preset720p: 720p 以内
     presetAudio: 仅音频
-    presetCustom: 自定义
-    format: 格式
     mergeOutputFormat: 容器
     audioCodec: 音频转换
     audioCodecUnset: 不转换
@@ -44,10 +42,6 @@ settings:
     rateLimit: 限速
     rateLimitHint: 单位 KiB/s，0 为不限速
     ffmpegPath: ffmpeg 路径
-    ffmpegDetect: 检测
-    ffmpegFound: 检测到版本：{{version}}
-    ffmpegMissing: 未找到 ffmpeg
-    jsRuntimeHint: 留空则启用该运行时，并从 PATH 查找。填写后使用该可执行文件
     denoPath: Deno 路径
     nodePath: Node 路径
     bunPath: Bun 路径
@@ -75,3 +69,7 @@ settings:
     rateLimitNonnegative: 限速不能为负数
     concurrentTasksMin: 并发任务数至少为 1
     concurrentFragmentsMin: 并发分片数至少为 1
+    ffmpegPathRequired: ffmpeg 路径不能为空
+  confirmRestore:
+    title: 恢复默认
+    description: 当前表单会换成默认设置，保存后才生效。

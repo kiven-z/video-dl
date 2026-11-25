@@ -60,9 +60,7 @@ function DependenciesSection() {
         <Item key={dependency.name}>
           <ItemContent>
             <ItemTitle>{t(`health.dependencies.name.${dependency.name}`, { defaultValue: dependency.name })}</ItemTitle>
-            <ItemDescription>
-              {dependency.ok ? dependency.version : dependency.path || t('health.dependencies.empty')}
-            </ItemDescription>
+            <ItemDescription>{dependency.ok ? dependency.version : t('health.dependencies.empty')}</ItemDescription>
           </ItemContent>
           <ItemActions>
             {dependency.ok ? (

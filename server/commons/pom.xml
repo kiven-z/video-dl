@@ -59,7 +59,6 @@
         <dependency>
             <groupId>org.mapstruct</groupId>
             <artifactId>mapstruct-processor</artifactId>
-            <scope>provided</scope>
         </dependency>
 
         <!-- Jet Brain 不为空 -->

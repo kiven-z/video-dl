@@ -14,16 +14,9 @@ import StorageSection from './components/storage-section';
 import { useSettingsStore } from './stores';
 import { createSettingsSchema } from './validation';
 
+import { useDialog } from '@/components/dialog';
 import NoData from '@/components/empty/no-data';
 import { Button } from '@/components/ui/button';
-
-function loadErrorMessage(error: unknown, fallback: string): string {
-  if (error instanceof Error) {
-    return error.message;
-  }
-
-  return fallback;
-}
 
 interface SettingsFormProps {
   draft: Settings;
@@ -31,6 +24,8 @@ interface SettingsFormProps {
 
 function SettingsForm({ draft }: SettingsFormProps) {
   const { t } = useTranslation();
+
+  const dialog = useDialog();
 
   const saving = useSettingsStore((state) => state.saving);
   const save = useSettingsStore((state) => state.save);
@@ -53,17 +48,25 @@ function SettingsForm({ draft }: SettingsFormProps) {
       await save(data);
       toast.success(t('action.saveSucceeded'));
     } catch (error) {
-      toast.error(loadErrorMessage(error, t('action.saveFailed')));
+      toast.error(error instanceof Error ? error.message : t('action.saveFailed'));
     }
   };
 
-  const handleRestore = async () => {
-    try {
-      await restoreDefaults();
-      toast.success(t('action.restoreDefaultsPending'));
-    } catch (error) {
-      toast.error(loadErrorMessage(error, t('action.loadFailed')));
-    }
+  const handleRestore = () => {
+    dialog.confirm({
+      title: t('settings.confirmRestore.title'),
+      content: t('settings.confirmRestore.description'),
+      okText: t('action.restoreDefaults'),
+      onOk: async () => {
+        try {
+          await restoreDefaults();
+          toast.success(t('action.restoreDefaultsPending'));
+        } catch (error) {
+          toast.error(error instanceof Error ? error.message : t('action.loadFailed'));
+          throw error;
+        }
+      },
+    });
   };
 
   return (
@@ -88,7 +91,7 @@ function SettingsForm({ draft }: SettingsFormProps) {
   );
 }
 
-export default function SettingsPage() {
+function SettingsPage() {
   const { t } = useTranslation();
 
   const draft = useSettingsStore((state) => state.draft);
@@ -96,7 +99,7 @@ export default function SettingsPage() {
 
   useEffect(() => {
     void load().catch((error: unknown) => {
-      toast.error(loadErrorMessage(error, t('action.loadFailed')));
+      toast.error(error instanceof Error ? error.message : t('action.loadFailed'));
     });
   }, [load, t]);
 
@@ -111,3 +114,5 @@ export default function SettingsPage() {
     </section>
   );
 }
+
+export default SettingsPage;

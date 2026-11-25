@@ -98,8 +98,8 @@ public class SettingsRequest {
 	@NotNull
 	private Integer concurrentFragments;
 
-	@Schema(title = "FFmpeg 路径", description = "空表示在 PATH 中查找")
-	@NotNull
+	@Schema(title = "FFmpeg 路径", description = "ffmpeg 可执行文件路径")
+	@NotBlank
 	private String ffmpegPath;
 
 	@Schema(title = "Deno 路径", description = "空表示在 PATH 中查找")

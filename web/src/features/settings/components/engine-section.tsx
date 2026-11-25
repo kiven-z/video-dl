@@ -1,17 +1,13 @@
-import { useEffect, useState } from 'react';
 import { Controller, UseFormReturn } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { toast } from 'sonner';
 
+import { pickPath } from '../utils/picker';
 import { SettingsFormValues } from '../validation';
-
-import PathField from './path-field';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import { getDependenciesHealth } from '@/features/health/api';
 
 interface EngineSectionProps {
   form: UseFormReturn<SettingsFormValues>;
@@ -19,32 +15,6 @@ interface EngineSectionProps {
 
 function EngineSection({ form }: EngineSectionProps) {
   const { t } = useTranslation();
-  const [ffmpegVersion, setFfmpegVersion] = useState('');
-  const ffmpegPath = form.watch('ffmpegPath');
-
-  const handleDetectFfmpeg = async () => {
-    try {
-      const [found] = await getDependenciesHealth(['FFMPEG']);
-
-      if (!found?.ok) {
-        setFfmpegVersion('');
-        toast.error(t('settings.engine.ffmpegMissing'));
-
-        return;
-      }
-
-      form.setValue('ffmpegPath', found.path, { shouldDirty: true, shouldValidate: true });
-      setFfmpegVersion(found.version ?? '');
-      toast.success(t('settings.engine.ffmpegFound', { version: found.version }));
-    } catch (error) {
-      setFfmpegVersion('');
-      toast.error(error instanceof Error ? error.message : t('settings.engine.ffmpegMissing'));
-    }
-  };
-
-  useEffect(() => {
-    void handleDetectFfmpeg();
-  }, []);
 
   return (
     <Card>
@@ -112,36 +82,67 @@ function EngineSection({ form }: EngineSectionProps) {
             )}
           />
 
-          <Field>
-            <FieldLabel htmlFor="ffmpeg-path">{t('settings.engine.ffmpegPath')}</FieldLabel>
-            <div className="flex gap-2">
-              <Input disabled id="ffmpeg-path" value={ffmpegPath} />
-              <Button type="button" variant="outline" onClick={() => void handleDetectFfmpeg()}>
-                {t('settings.engine.ffmpegDetect')}
-              </Button>
-            </div>
+          <Controller
+            control={form.control}
+            name="ffmpegPath"
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid || undefined}>
+                <FieldLabel htmlFor="ffmpeg-path">{t('settings.engine.ffmpegPath')}</FieldLabel>
+                <div className="flex gap-2">
+                  <Input
+                    aria-invalid={fieldState.invalid || undefined}
+                    id="ffmpeg-path"
+                    value={field.value}
+                    onBlur={field.onBlur}
+                    onChange={(event) => field.onChange(event.target.value)}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={async () => {
+                      const path = await pickPath('file');
 
-            <FieldDescription>
-              {ffmpegVersion
-                ? t('settings.engine.ffmpegFound', { version: ffmpegVersion })
-                : t('settings.engine.ffmpegMissing')}
-            </FieldDescription>
-          </Field>
-
-          <FieldDescription className="lg:col-span-2">{t('settings.engine.jsRuntimeHint')}</FieldDescription>
+                      if (path) {
+                        field.onChange(path);
+                      }
+                    }}
+                  >
+                    {t('action.select')}
+                  </Button>
+                </div>
+                <FieldError errors={fieldState.error ? [fieldState.error] : []} />
+              </Field>
+            )}
+          />
 
           <Controller
             control={form.control}
             name="denoPath"
             render={({ field }) => (
-              <PathField
-                id="deno-path"
-                kind="file"
-                label={t('settings.engine.denoPath')}
-                value={field.value}
-                onBlur={field.onBlur}
-                onChange={field.onChange}
-              />
+              <Field>
+                <FieldLabel htmlFor="deno-path">{t('settings.engine.denoPath')}</FieldLabel>
+                <div className="flex gap-2">
+                  <Input
+                    id="deno-path"
+                    value={field.value}
+                    onBlur={field.onBlur}
+                    onChange={(event) => field.onChange(event.target.value)}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={async () => {
+                      const path = await pickPath('file');
+
+                      if (path) {
+                        field.onChange(path);
+                      }
+                    }}
+                  >
+                    {t('action.select')}
+                  </Button>
+                </div>
+              </Field>
             )}
           />
 
@@ -149,14 +150,30 @@ function EngineSection({ form }: EngineSectionProps) {
             control={form.control}
             name="nodePath"
             render={({ field }) => (
-              <PathField
-                id="node-path"
-                kind="file"
-                label={t('settings.engine.nodePath')}
-                value={field.value}
-                onBlur={field.onBlur}
-                onChange={field.onChange}
-              />
+              <Field>
+                <FieldLabel htmlFor="node-path">{t('settings.engine.nodePath')}</FieldLabel>
+                <div className="flex gap-2">
+                  <Input
+                    id="node-path"
+                    value={field.value}
+                    onBlur={field.onBlur}
+                    onChange={(event) => field.onChange(event.target.value)}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={async () => {
+                      const path = await pickPath('file');
+
+                      if (path) {
+                        field.onChange(path);
+                      }
+                    }}
+                  >
+                    {t('action.select')}
+                  </Button>
+                </div>
+              </Field>
             )}
           />
 
@@ -164,14 +181,30 @@ function EngineSection({ form }: EngineSectionProps) {
             control={form.control}
             name="bunPath"
             render={({ field }) => (
-              <PathField
-                id="bun-path"
-                kind="file"
-                label={t('settings.engine.bunPath')}
-                value={field.value}
-                onBlur={field.onBlur}
-                onChange={field.onChange}
-              />
+              <Field>
+                <FieldLabel htmlFor="bun-path">{t('settings.engine.bunPath')}</FieldLabel>
+                <div className="flex gap-2">
+                  <Input
+                    id="bun-path"
+                    value={field.value}
+                    onBlur={field.onBlur}
+                    onChange={(event) => field.onChange(event.target.value)}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={async () => {
+                      const path = await pickPath('file');
+
+                      if (path) {
+                        field.onChange(path);
+                      }
+                    }}
+                  >
+                    {t('action.select')}
+                  </Button>
+                </div>
+              </Field>
             )}
           />
 
@@ -179,14 +212,30 @@ function EngineSection({ form }: EngineSectionProps) {
             control={form.control}
             name="quickjsPath"
             render={({ field }) => (
-              <PathField
-                id="quickjs-path"
-                kind="file"
-                label={t('settings.engine.quickjsPath')}
-                value={field.value}
-                onBlur={field.onBlur}
-                onChange={field.onChange}
-              />
+              <Field>
+                <FieldLabel htmlFor="quickjs-path">{t('settings.engine.quickjsPath')}</FieldLabel>
+                <div className="flex gap-2">
+                  <Input
+                    id="quickjs-path"
+                    value={field.value}
+                    onBlur={field.onBlur}
+                    onChange={(event) => field.onChange(event.target.value)}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={async () => {
+                      const path = await pickPath('file');
+
+                      if (path) {
+                        field.onChange(path);
+                      }
+                    }}
+                  >
+                    {t('action.select')}
+                  </Button>
+                </div>
+              </Field>
             )}
           />
         </FieldGroup>

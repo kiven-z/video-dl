@@ -21,8 +21,6 @@ settings:
     preset1080p: Up to 1080p
     preset720p: Up to 720p
     presetAudio: Audio only
-    presetCustom: Custom
-    format: Format
     mergeOutputFormat: Container
     audioCodec: Audio conversion
     audioCodecUnset: No conversion
@@ -44,10 +42,6 @@ settings:
     rateLimit: Rate limit
     rateLimitHint: KiB/s, 0 means unlimited
     ffmpegPath: ffmpeg path
-    ffmpegDetect: Check
-    ffmpegFound: 'Detected version: {{version}}'
-    ffmpegMissing: ffmpeg was not found
-    jsRuntimeHint: Leave empty to enable the runtime and look it up on PATH. A filled path uses that executable
     denoPath: Deno path
     nodePath: Node path
     bunPath: Bun path
@@ -75,3 +69,7 @@ settings:
     rateLimitNonnegative: Rate limit cannot be negative
     concurrentTasksMin: Concurrent tasks must be at least 1
     concurrentFragmentsMin: Fragment concurrency must be at least 1
+    ffmpegPathRequired: ffmpeg path is required
+  confirmRestore:
+    title: Restore defaults
+    description: The form switches to the default settings. They take effect after you save.

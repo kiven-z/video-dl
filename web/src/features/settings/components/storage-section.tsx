@@ -5,9 +5,10 @@ import { LinkIcon } from 'lucide-react';
 import { Controller } from 'react-hook-form';
 import { Trans, useTranslation } from 'react-i18next';
 
-import PathField from './path-field';
+import { pickPath } from '../utils/picker';
 
 import ExternalLink from '@/components/link/external-link';
+import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
@@ -32,16 +33,33 @@ function StorageSection({ form }: StorageSectionProps) {
             control={form.control}
             name="saveDir"
             render={({ field, fieldState }) => (
-              <PathField
-                description={t('settings.storage.saveDirHint')}
-                errors={fieldState.error ? [fieldState.error] : []}
-                id="save-dir"
-                kind="directory"
-                label={t('settings.storage.saveDir')}
-                value={field.value}
-                onBlur={field.onBlur}
-                onChange={field.onChange}
-              />
+              <Field data-invalid={fieldState.invalid || undefined}>
+                <FieldLabel htmlFor="save-dir">{t('settings.storage.saveDir')}</FieldLabel>
+                <div className="flex gap-2">
+                  <Input
+                    aria-invalid={fieldState.invalid || undefined}
+                    id="save-dir"
+                    value={field.value}
+                    onBlur={field.onBlur}
+                    onChange={(event) => field.onChange(event.target.value)}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={async () => {
+                      const path = await pickPath('directory');
+
+                      if (path) {
+                        field.onChange(path);
+                      }
+                    }}
+                  >
+                    {t('action.select')}
+                  </Button>
+                </div>
+                <FieldDescription>{t('settings.storage.saveDirHint')}</FieldDescription>
+                <FieldError errors={fieldState.error ? [fieldState.error] : []} />
+              </Field>
             )}
           />
 
@@ -49,15 +67,31 @@ function StorageSection({ form }: StorageSectionProps) {
             control={form.control}
             name="tempDir"
             render={({ field }) => (
-              <PathField
-                description={t('settings.storage.tempDirHint')}
-                id="temp-dir"
-                kind="directory"
-                label={t('settings.storage.tempDir')}
-                value={field.value}
-                onBlur={field.onBlur}
-                onChange={field.onChange}
-              />
+              <Field>
+                <FieldLabel htmlFor="temp-dir">{t('settings.storage.tempDir')}</FieldLabel>
+                <div className="flex gap-2">
+                  <Input
+                    id="temp-dir"
+                    value={field.value}
+                    onBlur={field.onBlur}
+                    onChange={(event) => field.onChange(event.target.value)}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={async () => {
+                      const path = await pickPath('directory');
+
+                      if (path) {
+                        field.onChange(path);
+                      }
+                    }}
+                  >
+                    {t('action.select')}
+                  </Button>
+                </div>
+                <FieldDescription>{t('settings.storage.tempDirHint')}</FieldDescription>
+              </Field>
             )}
           />
 
@@ -89,14 +123,30 @@ function StorageSection({ form }: StorageSectionProps) {
             control={form.control}
             name="archiveFile"
             render={({ field }) => (
-              <PathField
-                description={t('settings.storage.archiveHint')}
-                id="archive-file"
-                kind="file"
-                label={t('settings.storage.archiveFile')}
-                value={field.value}
-                onChange={field.onChange}
-              />
+              <Field>
+                <FieldLabel htmlFor="archive-file">{t('settings.storage.archiveFile')}</FieldLabel>
+                <div className="flex gap-2">
+                  <Input
+                    id="archive-file"
+                    value={field.value}
+                    onChange={(event) => field.onChange(event.target.value)}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={async () => {
+                      const path = await pickPath('file');
+
+                      if (path) {
+                        field.onChange(path);
+                      }
+                    }}
+                  >
+                    {t('action.select')}
+                  </Button>
+                </div>
+                <FieldDescription>{t('settings.storage.archiveHint')}</FieldDescription>
+              </Field>
             )}
           />
         </FieldGroup>

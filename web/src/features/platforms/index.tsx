@@ -12,7 +12,7 @@ function PlatformsPage() {
   const { t } = useTranslation();
 
   const [keyword, setKeyword] = useState('');
-  const [extractors, setExtractors] = useState<string[]>([]);
+  const [extractors, setExtractors] = useState([]);
 
   const handleSearch = async (keyword: string) => {
     setKeyword(keyword);

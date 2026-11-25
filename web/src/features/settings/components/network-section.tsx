@@ -4,8 +4,9 @@ import type { SettingsFormValues } from '../validation';
 import { Controller } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import PathField from './path-field';
+import { pickPath } from '../utils/picker';
 
+import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
@@ -42,14 +43,30 @@ function NetworkSection({ form }: NetworkSectionProps) {
             control={form.control}
             name="cookieFile"
             render={({ field }) => (
-              <PathField
-                description={t('settings.network.cookieHint')}
-                id="cookie-file"
-                kind="file"
-                label={t('settings.network.cookieFile')}
-                value={field.value}
-                onChange={field.onChange}
-              />
+              <Field>
+                <FieldLabel htmlFor="cookie-file">{t('settings.network.cookieFile')}</FieldLabel>
+                <div className="flex gap-2">
+                  <Input
+                    id="cookie-file"
+                    value={field.value}
+                    onChange={(event) => field.onChange(event.target.value)}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={async () => {
+                      const path = await pickPath('file');
+
+                      if (path) {
+                        field.onChange(path);
+                      }
+                    }}
+                  >
+                    {t('action.select')}
+                  </Button>
+                </div>
+                <FieldDescription>{t('settings.network.cookieHint')}</FieldDescription>
+              </Field>
             )}
           />
 
