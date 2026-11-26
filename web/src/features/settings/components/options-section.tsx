@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Controller, UseFormReturn } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
@@ -17,16 +16,7 @@ interface OptionsSectionProps {
 
 function OptionsSection({ form }: OptionsSectionProps) {
   const { t } = useTranslation();
-  const format = form.watch('format');
   const subtitleLangs = form.watch('subtitleLangs');
-
-  useEffect(() => {
-    if (FORMAT_PRESETS.some((item) => item === format)) {
-      return;
-    }
-
-    form.setValue('format', FORMAT_PRESETS[0], { shouldDirty: true, shouldValidate: true });
-  }, [format, form]);
 
   return (
     <Card>
@@ -48,10 +38,11 @@ function OptionsSection({ form }: OptionsSectionProps) {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="bv*+ba/b">{t('settings.options.presetBest')}</SelectItem>
-                    <SelectItem value="bv*[height<=1080]+ba/b">{t('settings.options.preset1080p')}</SelectItem>
-                    <SelectItem value="bv*[height<=720]+ba/b">{t('settings.options.preset720p')}</SelectItem>
-                    <SelectItem value="ba/b">{t('settings.options.presetAudio')}</SelectItem>
+                    {FORMAT_PRESETS.map((option) => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {t(option.labelKey)}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </Field>

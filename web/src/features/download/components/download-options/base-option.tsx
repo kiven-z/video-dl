@@ -9,7 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@/components/ui/switch';
 import { useProbeResultStore } from '@/features/download/stores/probe-result';
 import { pickDirectory } from '@/features/settings/api';
-import { MERGE_OUTPUT_FORMATS } from '@/features/settings/constants';
+import { FORMAT_PRESETS, MERGE_OUTPUT_FORMATS } from '@/features/settings/constants';
 
 function BaseOption() {
   const { t } = useTranslation();
@@ -29,12 +29,18 @@ function BaseOption() {
       <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Field>
           <FieldLabel>{t('download.override.format')}</FieldLabel>
-          <Input
-            type="text"
-            value={overrides.format ?? ''}
-            onChange={(event) => setOption('format', event.target.value)}
-          />
-          <FieldDescription>{t('download.override.useGlobal')}</FieldDescription>
+          <Select value={overrides.format} onValueChange={(value) => setOption('format', value)}>
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {FORMAT_PRESETS.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {t(option.labelKey)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </Field>
         <Field>
           <FieldLabel>{t('download.override.mergeOutputFormat')}</FieldLabel>
@@ -85,15 +91,6 @@ function BaseOption() {
           <FieldDescription>{t('download.override.rateLimitHint')}</FieldDescription>
         </Field>
         <Field>
-          <FieldLabel>{t('download.override.subtitleLangs')}</FieldLabel>
-          <Input
-            type="text"
-            value={overrides.subtitleLangs ?? ''}
-            onChange={(event) => setOption('subtitleLangs', event.target.value)}
-          />
-          <FieldDescription>{t('download.override.subtitleHint')}</FieldDescription>
-        </Field>
-        <Field>
           <FieldLabel>{t('download.override.audioCodec')}</FieldLabel>
           <Select value={overrides.audioCodec} onValueChange={(value) => setOption('audioCodec', value)}>
             <SelectTrigger>
@@ -107,20 +104,6 @@ function BaseOption() {
               <SelectItem value="flac">FLAC</SelectItem>
             </SelectContent>
           </Select>
-        </Field>
-        <Field orientation="horizontal">
-          <Switch
-            checked={overrides.includeAutoSubtitles ?? false}
-            onCheckedChange={(checked) => setOption('includeAutoSubtitles', checked)}
-          />
-          <FieldLabel>{t('download.override.includeAutoSubtitles')}</FieldLabel>
-        </Field>
-        <Field orientation="horizontal">
-          <Switch
-            checked={overrides.embedSubtitles ?? false}
-            onCheckedChange={(checked) => setOption('embedSubtitles', checked)}
-          />
-          <FieldLabel>{t('download.override.embedSubtitles')}</FieldLabel>
         </Field>
         <Field orientation="horizontal">
           <Switch

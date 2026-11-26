@@ -4,10 +4,7 @@ interface Settings {
   format: string;
   mergeOutputFormat: string;
   audioCodec: string;
-  includeAutoSubtitles: boolean;
-  embedSubtitles: boolean;
   embedThumbnail: boolean;
-  subtitleLangs: string;
   rateLimitKbps: number;
   cookieFile: string;
   cookiesFromBrowser: string;
@@ -16,6 +13,9 @@ interface Settings {
   videoPassword: string;
 
   // ---------- 全部站点共用字段 ----------
+  includeAutoSubtitles: boolean;
+  embedSubtitles: boolean;
+  subtitleLangs: string;
   tempDir: string;
   outputTemplate: string;
   archiveFile: string;

@@ -29,12 +29,8 @@ download:
     pickDirectory: Choose folder
     rateLimit: Rate limit
     rateLimitHint: KiB/s. 0 means unlimited. Leave empty to use the global settings
-    subtitleLangs: Subtitle languages
-    subtitleHint: Comma-separated, for example zh-Hans,en
     audioCodec: Audio codec
     audioCodecUnset: Do not use
-    includeAutoSubtitles: Include automatic subtitles
-    embedSubtitles: Embed subtitles
     embedThumbnail: Embed thumbnail
     username: Username
     password: Password

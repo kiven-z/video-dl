@@ -1,3 +1,5 @@
+import { ApiPageQuery } from '@/lib/api/type.ts';
+
 interface DownloadTask {
   id: string;
   url: string;
@@ -16,9 +18,7 @@ interface DownloadTask {
   updatedAt: string;
 }
 
-interface TaskQuery {
-  pageIndex: number;
-  pageSize: number;
+interface TaskQuery extends ApiPageQuery {
   url?: string;
   status?: DownloadTask['status'];
   title?: string;

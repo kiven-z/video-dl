@@ -4,4 +4,9 @@ interface ApiResponse<T> {
   data: T;
 }
 
-export type { ApiResponse };
+interface ApiPageQuery {
+  pageIndex: number;
+  pageSize: number;
+}
+
+export type { ApiResponse, ApiPageQuery };

@@ -11,8 +11,8 @@ CREATE TABLE IF NOT EXISTS download_task
     downloaded_bytes INTEGER NOT NULL DEFAULT 0,
     total_bytes      INTEGER,
     options_json     TEXT    NOT NULL,
-    created_at       TEXT    NOT NULL,
-    updated_at       TEXT    NOT NULL,
+    created_at       INTEGER    NOT NULL,
+    updated_at       INTEGER    NOT NULL,
     version          INTEGER NOT NULL DEFAULT 0,
     remark           TEXT
 );

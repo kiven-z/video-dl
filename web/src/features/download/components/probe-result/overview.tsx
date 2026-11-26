@@ -4,9 +4,8 @@ import { useTranslation } from 'react-i18next';
 
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
-import loadingImage from '@/features/download/images/loading-image.jpg';
+import loadingImage from '@/features/download/images/loading-image.svg';
 import { formatDuration, formatTimestamp, formatUploadDate } from '@/lib/date';
-import { formatCount } from '@/lib/number';
 
 interface OverviewProps {
   result: ProbeResult;
@@ -48,13 +47,6 @@ function Overview({ result }: OverviewProps) {
                 <span>{t('download.result.overview.uploaderId')}</span>
                 <Badge variant="secondary">{result.uploader_id}</Badge>
               </li>
-
-              <li>
-                <span className="text-muted-foreground">{t('download.result.defaultFormat')}</span>
-                <Badge variant="secondary">
-                  {[result.format_id, result.ext].filter((item) => item != null && item !== '').join(' · ')}
-                </Badge>
-              </li>
             </ul>
           </div>
         </div>
@@ -77,15 +69,15 @@ function Overview({ result }: OverviewProps) {
             </li>
             <li className="flex flex-col gap-1 rounded-md bg-secondary p-2">
               <span>{t('download.result.overview.views')}</span>
-              <span>{formatCount(result.view_count, locale)}</span>
+              <span>{result.view_count}</span>
             </li>
             <li className="flex flex-col gap-1 rounded-md bg-secondary p-2">
               <span>{t('download.result.overview.likes')}</span>
-              <span>{formatCount(result.like_count, locale)}</span>
+              <span>{result.like_count}</span>
             </li>
             <li className="flex flex-col gap-1 rounded-md bg-secondary p-2">
               <span>{t('download.result.overview.comments')}</span>
-              <span>{formatCount(result.comment_count, locale)}</span>
+              <span>{result.comment_count}</span>
             </li>
           </ul>
         </div>

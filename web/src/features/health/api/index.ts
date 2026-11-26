@@ -24,7 +24,7 @@ interface DependencyCheck {
  * @param name 依赖名称，不传则检测全部
  * @returns 依赖健康检查结果
  */
-async function getDependenciesHealth(name?: string[]): Promise<DependencyCheck[]> {
+async function getDependenciesHealth(name?: string[]) {
   const { data } = await api.get<ApiResponse<DependencyCheck[]>>('/health/dependencies', {
     params: { name },
     paramsSerializer: { indexes: false },

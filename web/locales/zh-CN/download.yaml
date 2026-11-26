@@ -29,12 +29,8 @@ download:
     pickDirectory: 选择目录
     rateLimit: 限速
     rateLimitHint: 单位 KiB/s，0 为不限速。留空使用全局配置
-    subtitleLangs: 字幕语言
-    subtitleHint: 逗号分隔，如 zh-Hans,en
     audioCodec: 音频编码器
     audioCodecUnset: 不使用
-    includeAutoSubtitles: 包含自动字幕
-    embedSubtitles: 嵌入字幕
     embedThumbnail: 嵌入封面
     username: 用户名
     password: 密码

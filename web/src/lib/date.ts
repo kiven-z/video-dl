@@ -10,17 +10,6 @@ dayjs.extend(localizedFormat);
 const EMPTY = '—';
 
 /**
- * 设置日期语言
- * i18n 使用 zh-CN，dayjs 的 locale 名是 zh-cn，所以需要将 locale 转换为小写
- * @param date 日期
- * @param locale 语言
- * @returns 日期
- */
-function withLocale(date: dayjs.Dayjs, locale: string): dayjs.Dayjs {
-  return date.locale(locale.toLowerCase());
-}
-
-/**
  * 上传日期：yt-dlp 的 upload_date 为 YYYYMMDD
  * @param value 上传日期
  * @param locale 语言
@@ -33,7 +22,7 @@ export function formatUploadDate(value: string | null | undefined, locale: strin
 
   const date = dayjs(value, 'YYYYMMDD', true);
 
-  return date.isValid() ? withLocale(date, locale).format('ll') : EMPTY;
+  return date.isValid() ? date.locale(locale.toLowerCase()).format('ll') : EMPTY;
 }
 
 /**
@@ -47,7 +36,7 @@ export function formatTimestamp(value: number | null | undefined, locale: string
     return EMPTY;
   }
 
-  return withLocale(dayjs.unix(value), locale).format('ll LT');
+  return dayjs.unix(value).locale(locale.toLowerCase()).format('ll LT');
 }
 
 /**

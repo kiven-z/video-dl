@@ -25,7 +25,7 @@ interface ProbeResultState {
   /** 详情解析失败的条目 URL，避免在重试时反复请求 */
   failedEntryUrls: string[];
 
-  setOption: <K extends keyof DownloadOverrides>(key: K, value: DownloadOverrides[K]) => void;
+  setOption: (key: keyof DownloadOverrides, value?: string | number | boolean) => void;
   resetOverrides: () => Promise<void>;
   togglePlaylistEntry: (url: string) => void;
   selectAllPlaylistEntries: () => void;
@@ -51,7 +51,7 @@ const useProbeResultStore = create<ProbeResultState>()(
           return;
         }
 
-        state.overrides[key] = value;
+        Object.assign(state.overrides, { [key]: value });
       });
     },
 

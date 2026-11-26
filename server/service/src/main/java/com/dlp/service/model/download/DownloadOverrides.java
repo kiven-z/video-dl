@@ -27,17 +27,8 @@ public class DownloadOverrides {
 	@Schema(title = "音频编码")
 	private String audioCodec;
 
-	@Schema(title = "包含自动字幕")
-	private Boolean includeAutoSubtitles;
-
-	@Schema(title = "嵌入字幕")
-	private Boolean embedSubtitles;
-
 	@Schema(title = "嵌入封面")
 	private Boolean embedThumbnail;
-
-	@Schema(title = "字幕语言")
-	private String subtitleLangs;
 
 	@Schema(title = "限速", description = "单位 KiB/s，0 表示不限速")
 	@Min(0)
