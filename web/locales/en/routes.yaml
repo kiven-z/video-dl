@@ -1,0 +1,6 @@
+routes:
+  health: Health
+  download: Download
+  task: Tasks
+  platforms: Supported platforms
+  settings: Settings

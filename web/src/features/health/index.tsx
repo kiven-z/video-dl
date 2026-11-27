@@ -1,13 +1,11 @@
 import DependenciesSection from './components/dependencies-section';
-import OverviewSection from './components/overview-section';
+import ServiceSection from './components/service-section';
 
-function Health() {
+export default function HealthPage() {
   return (
     <div className="flex flex-col gap-4">
-      <OverviewSection />
+      <ServiceSection />
       <DependenciesSection />
     </div>
   );
 }
-
-export default Health;

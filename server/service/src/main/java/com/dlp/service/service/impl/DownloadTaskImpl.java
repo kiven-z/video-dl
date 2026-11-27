@@ -1,5 +1,19 @@
 package com.dlp.service.service.impl;
 
+import static com.dlp.common.core.constants.BatchSizes.SIZE_500;
+import static com.dlp.service.model.task.DownloadTaskStatus.FAILED;
+import static com.dlp.service.model.task.DownloadTaskStatus.QUEUED;
+import static com.dlp.service.model.task.DownloadTaskStatus.RUNNING;
+import static com.dlp.service.model.task.DownloadTaskStatus.SUCCEEDED;
+
+import java.util.List;
+
+import org.jetbrains.annotations.Nullable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.CollectionUtils;
+import org.springframework.util.StringUtils;
+
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.IdWorker;
@@ -24,16 +38,9 @@ import com.dlp.service.service.ProbeService;
 import com.dlp.service.service.SettingsService;
 import com.dlp.service.ytdlp.Arguments;
 import com.dlp.service.ytdlp.DlpDownload;
+
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.StringUtils;
 import tools.jackson.databind.JsonNode;
-
-import java.util.List;
-
-import static com.dlp.common.core.constants.BatchSizes.SIZE_500;
-import static com.dlp.service.model.task.DownloadTaskStatus.*;
 
 /**
  * 下载服务实现
@@ -98,11 +105,24 @@ public class DownloadTaskImpl extends ServiceImpl<DownloadTaskMapper, DownloadTa
 			return entity;
 		}).toList();
 		super.saveBatch(list, SIZE_500);
+
 		// 领取任务
+		List<DownloadTaskEntity> updateList = claimTask(snapshot);
+		if (CollectionUtils.isEmpty(updateList))
+			return;
+
+		// 开始下载
+		for (DownloadTaskEntity task : updateList) {
+			Long taskId = task.getId();
+			downloadExecutor.execute(() -> downloadOne(taskId));
+		}
+	}
+
+	private @Nullable List<DownloadTaskEntity> claimTask(SettingsEntity snapshot) {
 		long activeCount = baseMapper.countActive();
 		int free = settingsService.getSettings().getConcurrentTasks() - Math.toIntExact(activeCount);
 		if (free <= 0) {
-			return;
+			return null;
 		}
 
 		List<DownloadTaskEntity> updateList = baseMapper.selectQueuedIds(free).stream().peek(entity -> {
@@ -129,12 +149,7 @@ public class DownloadTaskImpl extends ServiceImpl<DownloadTaskMapper, DownloadTa
 			entity.setStatus(RUNNING);
 		}).toList();
 		super.updateBatchById(updateList);
-
-		// 开始下载
-		for (DownloadTaskEntity task : updateList) {
-			Long taskId = task.getId();
-			downloadExecutor.execute(() -> downloadOne(taskId));
-		}
+		return updateList;
 	}
 
 	private void downloadOne(Long taskId) {
@@ -147,7 +162,7 @@ public class DownloadTaskImpl extends ServiceImpl<DownloadTaskMapper, DownloadTa
 
 		SettingsEntity options = JsonSupport.fromJson(task.getOptionsJson(), SettingsEntity.class);
 		List<String> command = download.arguments(task.getUrl(), options);
-
+		System.out.println(command);
 		LambdaUpdateWrapper<DownloadTaskEntity> wrapper = new LambdaUpdateWrapper<>();
 		try {
 			Arguments.execute(command);
@@ -163,6 +178,14 @@ public class DownloadTaskImpl extends ServiceImpl<DownloadTaskMapper, DownloadTa
 				.eq(DownloadTaskEntity::getStatus, RUNNING);
 			super.update(wrapper);
 		}
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	@Override
+	public void deleteAll() {
+		baseMapper.truncateTable();
 	}
 
 }

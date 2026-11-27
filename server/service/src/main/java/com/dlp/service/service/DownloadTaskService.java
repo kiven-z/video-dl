@@ -35,4 +35,9 @@ public interface DownloadTaskService extends IService<DownloadTaskEntity> {
 	 */
 	void submit(DownloadRequest request);
 
+	/**
+	 * 删除全部任务
+	 */
+	void deleteAll();
+
 }

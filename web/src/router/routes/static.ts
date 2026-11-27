@@ -7,31 +7,31 @@ export const staticRoutes: AppRoute[] = [
     name: 'Health',
     path: '/health',
     component: '/health/index',
-    meta: { title: 'health.title', icon: 'ri:heart-pulse-line' },
+    meta: { title: 'routes.health', icon: 'ri:heart-pulse-line' },
   },
   {
     name: 'Download',
     path: '/',
     component: '/download/index',
-    meta: { title: 'download.title', icon: 'ri:download-line' },
+    meta: { title: 'routes.download', icon: 'ri:download-line' },
   },
   {
     name: 'Task',
     path: '/tasks',
     component: '/task/index',
-    meta: { title: 'task.title', icon: 'ri:list-check' },
+    meta: { title: 'routes.task', icon: 'ri:list-check' },
   },
   {
     name: 'SupportedPlatforms',
     path: '/platforms',
     component: '/platforms/index',
-    meta: { title: 'platforms.title', icon: 'ri:global-line' },
+    meta: { title: 'routes.platforms', icon: 'ri:global-line' },
   },
   {
     name: 'Settings',
     path: '/settings',
     component: '/settings/index',
-    meta: { title: 'settings.nav', icon: 'ri:settings-3-line' },
+    meta: { title: 'routes.settings', icon: 'ri:settings-3-line' },
   },
 ];
 

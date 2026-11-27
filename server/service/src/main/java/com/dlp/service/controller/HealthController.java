@@ -38,10 +38,10 @@ public class HealthController {
 		return Result.success("ok");
 	}
 
-	@Operation(summary = "依赖检测", description = "不传 name 时检测全部，传入时只检测指定项")
+	@Operation(summary = "依赖检测", description = "不传 names 时检测全部，传入时只检测指定项")
 	@GetMapping("/api/health/dependencies")
-	public Result<List<DependencyCheck>> dependenciesHealth(@RequestParam(required = false) List<String> name) {
-		List<DependencyCheck> list = healthService.check(name);
+	public Result<List<DependencyCheck>> dependenciesHealth(@RequestParam(required = false) List<String> names) {
+		List<DependencyCheck> list = healthService.check(names);
 		return Result.success(list);
 	}
 

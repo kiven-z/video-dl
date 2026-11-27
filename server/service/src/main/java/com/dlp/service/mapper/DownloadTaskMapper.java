@@ -1,11 +1,13 @@
 package com.dlp.service.mapper;
 
+import com.baomidou.mybatisplus.annotation.InterceptorIgnore;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.dlp.service.model.task.DownloadTaskEntity;
 import com.dlp.service.model.task.DownloadTaskQuery;
 import com.dlp.service.model.task.DownloadTaskVO;
+import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
@@ -42,5 +44,12 @@ public interface DownloadTaskMapper extends BaseMapper<DownloadTaskEntity> {
 	 * @return 当前可用的下载任务ID列表
 	 */
 	List<DownloadTaskEntity> selectQueuedIds(@Param("limit") int limit);
+
+	/**
+	 * 清空下载任务表
+	 */
+	@InterceptorIgnore(blockAttack = "true")
+	@Delete("DELETE FROM download_task")
+	void truncateTable();
 
 }

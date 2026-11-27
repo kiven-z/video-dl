@@ -21,12 +21,12 @@ interface DependencyCheck {
 
 /**
  * 获取依赖健康检查结果
- * @param name 依赖名称，不传则检测全部
+ * @param names 依赖名称，不传则检测全部
  * @returns 依赖健康检查结果
  */
-async function getDependenciesHealth(name?: string[]) {
+async function getDependenciesHealth(names?: string[]) {
   const { data } = await api.get<ApiResponse<DependencyCheck[]>>('/health/dependencies', {
-    params: { name },
+    params: { names },
     paramsSerializer: { indexes: false },
   });
 
