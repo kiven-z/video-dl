@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function ServiceSection() {
+  const { t } = useTranslation();
   const { isFetching, isError, error, data, refetch } = useQuery(healthQuery.overview());
 
   if (isFetching) {
@@ -29,8 +30,12 @@ export default function ServiceSection() {
 
   return (
     <DependenciesCard isFetching={isFetching} refetch={refetch}>
-      <div>Status：{data.data}</div>
-      <div>Message：{data.message}</div>
+      <div>
+        {t('health.service.status')}：{data.data}
+      </div>
+      <div>
+        {t('health.service.message')}：{data.message}
+      </div>
     </DependenciesCard>
   );
 }
@@ -42,16 +47,16 @@ interface DependenciesCardProps {
 }
 
 function DependenciesCard({ children, isFetching, refetch }: DependenciesCardProps) {
-  useTranslation();
+  const { t } = useTranslation();
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>服务状态</CardTitle>
-        <CardDescription>检测本机下载依赖是否可用</CardDescription>
+        <CardTitle>{t('health.service.title')}</CardTitle>
+        <CardDescription>{t('health.service.description')}</CardDescription>
         <CardAction>
           <Button disabled={isFetching} variant="outline" onClick={() => refetch()}>
-            重试
+            {t('health.retry')}
           </Button>
         </CardAction>
       </CardHeader>

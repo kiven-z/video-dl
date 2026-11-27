@@ -1,0 +1,19 @@
+health:
+  retry: 重试
+  service:
+    title: 服务状态
+    description: 检测本机下载依赖是否可用
+    status: 状态
+    message: 消息
+  dependencies:
+    title: 依赖
+    description: 检测本机下载依赖是否可用
+    empty: 暂无数据
+    ok: 正常
+    error: 异常
+    name:
+      FFMPEG: ffmpeg
+      YT_DLP: yt-dlp
+      DENO: Deno
+      NODE: Node
+      BUN: Bun

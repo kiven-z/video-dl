@@ -1,5 +1,4 @@
 import { useQuery } from '@tanstack/react-query';
-import { t } from 'i18next';
 import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -12,6 +11,7 @@ import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle }
 import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '@/components/ui/item';
 
 export default function DependenciesSection() {
+  const { t } = useTranslation();
   const { isFetching, isError, error, data, refetch } = useQuery(healthQuery.dependencies());
 
   if (isFetching) {
@@ -36,9 +36,15 @@ export default function DependenciesSection() {
         <Item key={dependency.name}>
           <ItemContent>
             <ItemTitle>{t(`health.dependencies.name.${dependency.name}`, { defaultValue: dependency.name })}</ItemTitle>
-            <ItemDescription>{dependency.ok ? dependency.version : '暂无数据'}</ItemDescription>
+            <ItemDescription>{dependency.ok ? dependency.version : t('health.dependencies.empty')}</ItemDescription>
           </ItemContent>
-          <ItemActions>{dependency.ok ? <Badge>正常</Badge> : <Badge variant="destructive">异常</Badge>}</ItemActions>
+          <ItemActions>
+            {dependency.ok ? (
+              <Badge>{t('health.dependencies.ok')}</Badge>
+            ) : (
+              <Badge variant="destructive">{t('health.dependencies.error')}</Badge>
+            )}
+          </ItemActions>
         </Item>
       ))}
     </DependenciesCard>
@@ -52,16 +58,16 @@ interface DependenciesCardProps {
 }
 
 function DependenciesCard({ children, isFetching, refetch }: DependenciesCardProps) {
-  useTranslation();
+  const { t } = useTranslation();
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>依赖</CardTitle>
-        <CardDescription>检测本机下载依赖是否可用</CardDescription>
+        <CardTitle>{t('health.dependencies.title')}</CardTitle>
+        <CardDescription>{t('health.dependencies.description')}</CardDescription>
         <CardAction>
           <Button disabled={isFetching} variant="outline" onClick={() => refetch()}>
-            重试
+            {t('health.retry')}
           </Button>
         </CardAction>
       </CardHeader>

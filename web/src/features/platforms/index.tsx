@@ -24,7 +24,7 @@ export default function PlatformsPage() {
   if (isError) {
     return (
       <PlatformsCard keyword={keyword} setKeyword={setKeyword}>
-        <div>{error.message}</div>
+        <div>Error：{error.message}</div>
       </PlatformsCard>
     );
   }
