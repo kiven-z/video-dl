@@ -1,14 +1,71 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useQuery } from '@tanstack/react-query';
+import { ReactNode, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { platformsQuery } from './queries';
+
+import Loading from '@/components/loading';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
 
 export default function PlatformsPage() {
+  const [keyword, setKeyword] = useState('');
+  const { isFetching, isError, error, data } = useQuery(platformsQuery.list(keyword));
+
+  if (isFetching) {
+    return (
+      <PlatformsCard keyword={keyword} setKeyword={setKeyword}>
+        <Loading />
+      </PlatformsCard>
+    );
+  }
+
+  if (isError) {
+    return (
+      <PlatformsCard keyword={keyword} setKeyword={setKeyword}>
+        <div>{error.message}</div>
+      </PlatformsCard>
+    );
+  }
+
+  return (
+    <PlatformsCard keyword={keyword} setKeyword={setKeyword}>
+      <div className="grid grid-cols-2 gap-2 md:grid-cols-4 lg:grid-cols-6">
+        {data?.map((platform, index) => (
+          <Badge key={index} className="justify-center truncate">
+            {platform}
+          </Badge>
+        ))}
+      </div>
+    </PlatformsCard>
+  );
+}
+
+interface PlatformsCardProps {
+  children: ReactNode;
+  keyword: string;
+  setKeyword: (keyword: string) => void;
+}
+
+function PlatformsCard({ children, keyword, setKeyword }: PlatformsCardProps) {
+  const { t } = useTranslation();
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>平台</CardTitle>
+        <CardTitle>{t('platforms.title')}</CardTitle>
+        <CardDescription>{t('platforms.description')}</CardDescription>
+
+        <Input
+          className="col-span-full mt-2"
+          placeholder={t('platforms.searchPlaceholder')}
+          value={keyword}
+          onChange={(event) => setKeyword(event.target.value)}
+        />
       </CardHeader>
-      <CardContent>
-        <div>平台</div>
-      </CardContent>
+
+      <CardContent>{children}</CardContent>
     </Card>
   );
 }

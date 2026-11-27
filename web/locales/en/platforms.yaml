@@ -1,0 +1,4 @@
+platforms:
+  title: Platforms
+  description: Filter available platforms by name
+  searchPlaceholder: Search platforms
