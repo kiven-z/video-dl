@@ -20,3 +20,20 @@ settings:
       height720: 720P+音频
       audioOnly: 纯音频
     noConversion: 不转换
+  access:
+    title: 访问
+    description: 站点访问、Cookies、密码等
+    cookieFile: Cookie文件
+    cookiesFromBrowser: 从浏览器获取Cookies
+    cookiesFromBrowserPlaceholder: 选择浏览器
+    username: 站点用户名
+    password: 站点密码
+    videoPassword: 视频密码
+    none: 不使用
+  subtitle:
+    title: 字幕与封面
+    description: 附加轨道；subtitleLangs 为空时自动字幕无效，嵌入字幕也只在下了字幕后有意义
+    subtitleLangs: 字幕语言
+    includeAutoSubtitles: 包含自动字幕
+    embedSubtitles: 嵌入字幕
+    embedThumbnail: 嵌入封面

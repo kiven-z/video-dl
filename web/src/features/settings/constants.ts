@@ -25,4 +25,19 @@ function audioCodecs() {
   ] as const;
 }
 
-export { audioCodecs, formatPresets, MERGE_OUTPUT_FORMATS };
+function cookiesFromBrowsers() {
+  return [
+    { value: '', label: i18n.t('settings.access.none') },
+    { value: 'brave', label: 'Brave' },
+    { value: 'chrome', label: 'Chrome' },
+    { value: 'chromium', label: 'Chromium' },
+    { value: 'edge', label: 'Edge' },
+    { value: 'firefox', label: 'Firefox' },
+    { value: 'opera', label: 'Opera' },
+    { value: 'safari', label: 'Safari' },
+    { value: 'vivaldi', label: 'Vivaldi' },
+    { value: 'whale', label: 'Whale' },
+  ] as const;
+}
+
+export { audioCodecs, cookiesFromBrowsers, formatPresets, MERGE_OUTPUT_FORMATS };

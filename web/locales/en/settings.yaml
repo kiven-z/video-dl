@@ -20,3 +20,20 @@ settings:
       height720: 720p + audio
       audioOnly: Audio only
     noConversion: No conversion
+  access:
+    title: Access
+    description: Site access, cookies, and passwords
+    cookieFile: Cookie file
+    cookiesFromBrowser: Cookies from browser
+    cookiesFromBrowserPlaceholder: Select a browser
+    username: Username
+    password: Password
+    videoPassword: Video password
+    none: None
+  subtitle:
+    title: Subtitles and thumbnail
+    description: Extra tracks. Automatic subtitles do nothing when subtitle languages are empty, and embedded subtitles apply only after subtitles are downloaded
+    subtitleLangs: Subtitle languages
+    includeAutoSubtitles: Include automatic subtitles
+    embedSubtitles: Embed subtitles
+    embedThumbnail: Embed thumbnail

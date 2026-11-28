@@ -90,6 +90,12 @@ function SettingsCard({ children, refetch }: SettingsCardProps) {
       </div>
 
       {children}
+
+      <div className="sticky bottom-0 flex justify-end gap-2 bg-background p-2">
+        <Button variant="outline">{t('action.backToTop')}</Button>
+        <Button variant="outline">{t('action.restoreDefaults')}</Button>
+        <Button>{t('action.save')}</Button>
+      </div>
     </section>
   );
 }

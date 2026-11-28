@@ -72,17 +72,14 @@ export default function FormatSection() {
           render={({ field, fieldState }) => (
             <Field>
               <FieldLabel htmlFor={field.name}>{t('settings.format.audioCodec')}</FieldLabel>
-              <Select
-                value={field.value || 'none'}
-                onValueChange={(value) => field.onChange(value === 'none' ? '' : value)}
-              >
+              <Select value={field.value} onValueChange={field.onChange}>
                 <SelectTrigger aria-invalid={fieldState.invalid} className="w-full" id={field.name}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {audioCodecs().map((item) => (
-                    <SelectItem key={item.value || 'none'} value={item.value || 'none'}>
-                      {item.label}
+                  {audioCodecs().map((codec) => (
+                    <SelectItem key={codec.value} value={codec.value}>
+                      {codec.label}
                     </SelectItem>
                   ))}
                 </SelectContent>
