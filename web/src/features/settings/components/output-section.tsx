@@ -1,4 +1,5 @@
 import { Controller, useFormContext } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 
 import { Settings } from '../api';
 
@@ -9,13 +10,14 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '
 import { directoryPicker, filePicker } from '@/lib/pick';
 
 export default function OutputSection() {
+  const { t } = useTranslation();
   const { control } = useFormContext<Settings>();
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>输出</CardTitle>
-        <CardDescription>文件写在哪、叫什么、是否记录已下载</CardDescription>
+        <CardTitle>{t('settings.output.title')}</CardTitle>
+        <CardDescription>{t('settings.output.description')}</CardDescription>
       </CardHeader>
 
       <CardContent className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -25,7 +27,7 @@ export default function OutputSection() {
           render={({ field, fieldState }) => {
             return (
               <Field>
-                <FieldLabel>保存目录</FieldLabel>
+                <FieldLabel>{t('settings.output.saveDir')}</FieldLabel>
                 <InputGroup>
                   <InputGroupInput {...field} aria-invalid={fieldState.invalid} id={field.name} />
                   <InputGroupAddon align="inline-end">
@@ -40,7 +42,7 @@ export default function OutputSection() {
                         }
                       }}
                     >
-                      选择
+                      {t('action.select')}
                     </InputGroupButton>
                   </InputGroupAddon>
                 </InputGroup>
@@ -56,7 +58,7 @@ export default function OutputSection() {
           render={({ field, fieldState }) => {
             return (
               <Field>
-                <FieldLabel>临时目录</FieldLabel>
+                <FieldLabel>{t('settings.output.tempDir')}</FieldLabel>
                 <InputGroup>
                   <InputGroupInput {...field} aria-invalid={fieldState.invalid} id={field.name} />
                   <InputGroupAddon align="inline-end">
@@ -71,7 +73,7 @@ export default function OutputSection() {
                         }
                       }}
                     >
-                      选择
+                      {t('action.select')}
                     </InputGroupButton>
                   </InputGroupAddon>
                 </InputGroup>
@@ -87,7 +89,7 @@ export default function OutputSection() {
           render={({ field, fieldState }) => {
             return (
               <Field>
-                <FieldLabel>输出模板</FieldLabel>
+                <FieldLabel>{t('settings.output.outputTemplate')}</FieldLabel>
                 <Input {...field} aria-invalid={fieldState.invalid} id={field.name} />
                 {fieldState.error && <FieldError>{fieldState.error.message}</FieldError>}
               </Field>
@@ -101,7 +103,7 @@ export default function OutputSection() {
           render={({ field, fieldState }) => {
             return (
               <Field>
-                <FieldLabel>归档文件</FieldLabel>
+                <FieldLabel>{t('settings.output.archiveFile')}</FieldLabel>
                 <InputGroup>
                   <InputGroupInput {...field} aria-invalid={fieldState.invalid} id={field.name} />
                   <InputGroupAddon align="inline-end">
@@ -116,7 +118,7 @@ export default function OutputSection() {
                         }
                       }}
                     >
-                      选择
+                      {t('action.select')}
                     </InputGroupButton>
                   </InputGroupAddon>
                 </InputGroup>

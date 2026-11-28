@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery } from '@tanstack/react-query';
 import { FormProvider, useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 
 import { Settings } from './api';
 import AccessSection from './components/access-section';
@@ -16,6 +17,7 @@ import Loading from '@/components/loading';
 import { Button } from '@/components/ui/button';
 
 export default function SettingsPage() {
+  const { t } = useTranslation();
   const { isFetching, isError, error, data, refetch } = useQuery(settingQuery.getSettings());
 
   if (isFetching) {
@@ -29,7 +31,7 @@ export default function SettingsPage() {
   if (isError) {
     return (
       <SettingsCard refetch={refetch}>
-        <div>Error：{error.message}</div>
+        <div>{t('error.withMessage', { message: error.message })}</div>
       </SettingsCard>
     );
   }
@@ -78,11 +80,13 @@ interface SettingsCardProps {
 }
 
 function SettingsCard({ children, refetch }: SettingsCardProps) {
+  const { t } = useTranslation();
+
   return (
     <section className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Settings</h1>
-        <Button onClick={refetch}>重新加载</Button>
+        <h1 className="text-2xl font-bold">{t('routes.settings')}</h1>
+        <Button onClick={refetch}>{t('action.reload')}</Button>
       </div>
 
       {children}

@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 
 export default function PlatformsPage() {
+  const { t } = useTranslation();
   const [keyword, setKeyword] = useState('');
   const { isFetching, isError, error, data } = useQuery(platformsQuery.list(keyword));
 
@@ -24,7 +25,7 @@ export default function PlatformsPage() {
   if (isError) {
     return (
       <PlatformsCard keyword={keyword} setKeyword={setKeyword}>
-        <div>Error：{error.message}</div>
+        <div>{t('error.withMessage', { message: error.message })}</div>
       </PlatformsCard>
     );
   }

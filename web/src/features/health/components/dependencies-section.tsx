@@ -25,7 +25,7 @@ export default function DependenciesSection() {
   if (isError) {
     return (
       <DependenciesCard isFetching={isFetching} refetch={refetch}>
-        <div>Error：{error.message}</div>
+        <div>{t('error.withMessage', { message: error.message })}</div>
       </DependenciesCard>
     );
   }

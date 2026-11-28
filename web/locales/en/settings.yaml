@@ -1,0 +1,22 @@
+settings:
+  output:
+    title: Output
+    description: Where files are written, how they are named, and whether completed downloads are recorded
+    saveDir: Save directory
+    tempDir: Temporary directory
+    outputTemplate: Output template
+    archiveFile: Archive file
+  format:
+    title: Format
+    description: How filenames are organized and how files are archived
+    format: Filename format
+    formatPlaceholder: Select a filename format
+    mergeOutputFormat: Merge format
+    mergeOutputFormatPlaceholder: Select a merge format
+    audioCodec: Audio codec
+    presets:
+      best: BV + audio
+      height1080: 1080p + audio
+      height720: 720p + audio
+      audioOnly: Audio only
+    noConversion: No conversion

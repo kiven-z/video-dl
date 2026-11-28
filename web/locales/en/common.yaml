@@ -27,7 +27,10 @@ panel:
     title: Display
     grey: Greyscale
     weak: Colorblind
+status: 'Status: {{value}}'
+message: 'Message: {{value}}'
 error:
+  withMessage: 'Error: {{message}}'
   backToDownload: Back to downloads
   403:
     title: Forbidden
@@ -43,6 +46,7 @@ action:
   restoreDefaults: Restore defaults
   backToTop: Back to top
   select: Select
+  reload: Reload
   saveFailed: Failed to save
   saveSucceeded: Saved
   loadFailed: Failed to load

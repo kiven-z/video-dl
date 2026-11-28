@@ -1,0 +1,22 @@
+settings:
+  output:
+    title: 输出
+    description: 文件写在哪、叫什么、是否记录已下载
+    saveDir: 保存目录
+    tempDir: 临时目录
+    outputTemplate: 输出模板
+    archiveFile: 归档文件
+  format:
+    title: 格式
+    description: 文件名如何组织、文件如何归档
+    format: 文件名格式
+    formatPlaceholder: 选择文件名格式
+    mergeOutputFormat: 合并格式
+    mergeOutputFormatPlaceholder: 选择合并格式
+    audioCodec: 音频编码
+    presets:
+      best: BV+音频
+      height1080: 1080P+音频
+      height720: 720P+音频
+      audioOnly: 纯音频
+    noConversion: 不转换

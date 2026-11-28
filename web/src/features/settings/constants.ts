@@ -1,9 +1,13 @@
-const FORMAT_PRESETS = [
-  { value: 'bv*+ba/b', label: 'BV+音频' },
-  { value: 'bv*[height<=1080]+ba/b', label: '1080P+音频' },
-  { value: 'bv*[height<=720]+ba/b', label: '720P+音频' },
-  { value: 'ba/b', label: '纯音频' },
-] as const;
+import { i18n } from '@/app/i18n';
+
+function formatPresets() {
+  return [
+    { value: 'bv*+ba/b', label: i18n.t('settings.format.presets.best') },
+    { value: 'bv*[height<=1080]+ba/b', label: i18n.t('settings.format.presets.height1080') },
+    { value: 'bv*[height<=720]+ba/b', label: i18n.t('settings.format.presets.height720') },
+    { value: 'ba/b', label: i18n.t('settings.format.presets.audioOnly') },
+  ] as const;
+}
 
 const MERGE_OUTPUT_FORMATS = [
   { value: 'mp4', label: 'MP4' },
@@ -11,12 +15,14 @@ const MERGE_OUTPUT_FORMATS = [
   { value: 'webm', label: 'WebM' },
 ] as const;
 
-const AUDIO_CODECS = [
-  { value: '', label: '不转换' },
-  { value: 'm4a', label: 'm4a' },
-  { value: 'mp3', label: 'mp3' },
-  { value: 'opus', label: 'opus' },
-  { value: 'flac', label: 'flac' },
-] as const;
+function audioCodecs() {
+  return [
+    { value: '', label: i18n.t('settings.format.noConversion') },
+    { value: 'm4a', label: 'm4a' },
+    { value: 'mp3', label: 'mp3' },
+    { value: 'opus', label: 'opus' },
+    { value: 'flac', label: 'flac' },
+  ] as const;
+}
 
-export { AUDIO_CODECS, FORMAT_PRESETS, MERGE_OUTPUT_FORMATS };
+export { audioCodecs, formatPresets, MERGE_OUTPUT_FORMATS };

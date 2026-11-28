@@ -27,7 +27,10 @@ panel:
     title: 显示
     grey: 灰色模式
     weak: 色弱模式
+status: 状态：{{value}}
+message: 消息：{{value}}
 error:
+  withMessage: 错误：{{message}}
   backToDownload: 返回下载
   403:
     title: 无权访问
@@ -43,6 +46,7 @@ action:
   restoreDefaults: 恢复默认
   backToTop: 返回顶部
   select: 选择
+  reload: 重新加载
   saveFailed: 保存失败
   saveSucceeded: 已保存
   loadFailed: 加载失败
