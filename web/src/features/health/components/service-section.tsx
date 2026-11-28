@@ -9,7 +9,6 @@ import { Button } from '@/components/ui/button';
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function ServiceSection() {
-  const { t } = useTranslation();
   const { isFetching, isError, error, data, refetch } = useQuery(healthQuery.overview());
 
   if (isFetching) {
@@ -30,12 +29,8 @@ export default function ServiceSection() {
 
   return (
     <DependenciesCard isFetching={isFetching} refetch={refetch}>
-      <div>
-        {t('health.service.status')}：{data.data}
-      </div>
-      <div>
-        {t('health.service.message')}：{data.message}
-      </div>
+      <div>Status：{data.data}</div>
+      <div>Message：{data.message}</div>
     </DependenciesCard>
   );
 }

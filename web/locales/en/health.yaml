@@ -1,0 +1,17 @@
+health:
+  retry: Retry
+  service:
+    title: Service status
+    description: Check whether the local download dependencies are available
+  dependencies:
+    title: Dependencies
+    description: Check whether the local download dependencies are available
+    empty: No data
+    ok: Normal
+    error: Error
+    name:
+      FFMPEG: ffmpeg
+      YT_DLP: yt-dlp
+      DENO: Deno
+      NODE: Node
+      BUN: Bun

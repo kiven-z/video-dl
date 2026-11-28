@@ -3,8 +3,6 @@ health:
   service:
     title: 服务状态
     description: 检测本机下载依赖是否可用
-    status: 状态
-    message: 消息
   dependencies:
     title: 依赖
     description: 检测本机下载依赖是否可用

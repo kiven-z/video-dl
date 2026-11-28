@@ -6,6 +6,7 @@ const healthQuery = {
   overview() {
     return queryOptions({ queryKey: ['health'], queryFn: getHealth });
   },
+
   dependencies(names?: string[]) {
     return queryOptions({
       queryKey: ['health', 'dependencies', { names }] as const,
