@@ -22,33 +22,33 @@ import { Button } from '@/components/ui/button';
 
 export default function SettingsPage() {
   const { t } = useTranslation();
-  const { isFetching, isError, error, data, refetch } = useQuery(settingQuery.getSettings());
+  const settings = useQuery(settingQuery.getSettings());
 
-  if (isFetching) {
+  if (settings.isFetching) {
     return (
-      <SettingsCard refetch={refetch}>
+      <SettingsCard refetch={settings.refetch}>
         <Loading />
       </SettingsCard>
     );
   }
 
-  if (isError) {
+  if (settings.isError) {
     return (
-      <SettingsCard refetch={refetch}>
-        <div>{t('error.withMessage', { message: error.message })}</div>
+      <SettingsCard refetch={settings.refetch}>
+        <div>{t('error.withMessage', { message: settings.error.message })}</div>
       </SettingsCard>
     );
   }
 
-  if (!data) {
+  if (!settings.data) {
     return (
-      <SettingsCard refetch={refetch}>
+      <SettingsCard refetch={settings.refetch}>
         <Loading />
       </SettingsCard>
     );
   }
 
-  return <SettingsForm refetch={refetch} settings={data} />;
+  return <SettingsForm refetch={settings.refetch} settings={settings.data} />;
 }
 
 interface SettingsFormProps {

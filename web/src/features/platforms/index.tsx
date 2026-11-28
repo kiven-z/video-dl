@@ -12,9 +12,9 @@ import { Input } from '@/components/ui/input';
 export default function PlatformsPage() {
   const { t } = useTranslation();
   const [keyword, setKeyword] = useState('');
-  const { isFetching, isError, error, data } = useQuery(platformsQuery.list(keyword));
+  const platforms = useQuery(platformsQuery.list(keyword));
 
-  if (isFetching) {
+  if (platforms.isFetching) {
     return (
       <PlatformsCard keyword={keyword} setKeyword={setKeyword}>
         <Loading />
@@ -22,10 +22,10 @@ export default function PlatformsPage() {
     );
   }
 
-  if (isError) {
+  if (platforms.isError) {
     return (
       <PlatformsCard keyword={keyword} setKeyword={setKeyword}>
-        <div>{t('error.withMessage', { message: error.message })}</div>
+        <div>{t('error.withMessage', { message: platforms.error.message })}</div>
       </PlatformsCard>
     );
   }
@@ -33,7 +33,7 @@ export default function PlatformsPage() {
   return (
     <PlatformsCard keyword={keyword} setKeyword={setKeyword}>
       <div className="grid grid-cols-2 gap-2 md:grid-cols-4 lg:grid-cols-6">
-        {data?.map((platform, index) => (
+        {platforms.data?.map((platform, index) => (
           <Badge key={index} className="justify-center truncate">
             {platform}
           </Badge>

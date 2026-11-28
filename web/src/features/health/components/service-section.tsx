@@ -10,28 +10,28 @@ import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle }
 
 export default function ServiceSection() {
   const { t } = useTranslation();
-  const { isFetching, isError, error, data, refetch } = useQuery(healthQuery.overview());
+  const overview = useQuery(healthQuery.overview());
 
-  if (isFetching) {
+  if (overview.isFetching) {
     return (
-      <DependenciesCard isFetching={isFetching} refetch={refetch}>
+      <DependenciesCard isFetching={overview.isFetching} refetch={overview.refetch}>
         <Loading />
       </DependenciesCard>
     );
   }
 
-  if (isError) {
+  if (overview.isError) {
     return (
-      <DependenciesCard isFetching={isFetching} refetch={refetch}>
-        <div>{t('error.withMessage', { message: error.message })}</div>
+      <DependenciesCard isFetching={overview.isFetching} refetch={overview.refetch}>
+        <div>{t('error.withMessage', { message: overview.error.message })}</div>
       </DependenciesCard>
     );
   }
 
   return (
-    <DependenciesCard isFetching={isFetching} refetch={refetch}>
-      <div>{t('status', { value: data.data })}</div>
-      <div>{t('message', { value: data.message })}</div>
+    <DependenciesCard isFetching={overview.isFetching} refetch={overview.refetch}>
+      <div>{t('status', { value: overview.data.data })}</div>
+      <div>{t('message', { value: overview.data.message })}</div>
     </DependenciesCard>
   );
 }
