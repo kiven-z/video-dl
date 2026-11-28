@@ -14,7 +14,7 @@ export default function DependenciesSection() {
   const { t } = useTranslation();
   const dependencies = useQuery(healthQuery.dependencies());
 
-  if (dependencies.isFetching) {
+  if (dependencies.isPending || !dependencies.data) {
     return (
       <DependenciesCard isFetching={dependencies.isFetching} refetch={dependencies.refetch}>
         <Loading />
@@ -32,7 +32,7 @@ export default function DependenciesSection() {
 
   return (
     <DependenciesCard isFetching={dependencies.isFetching} refetch={dependencies.refetch}>
-      {dependencies.data?.map((dependency) => (
+      {dependencies.data.map((dependency) => (
         <Item key={dependency.name}>
           <ItemContent>
             <ItemTitle>{t(`health.dependencies.name.${dependency.name}`, { defaultValue: dependency.name })}</ItemTitle>

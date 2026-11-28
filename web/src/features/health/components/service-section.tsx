@@ -12,7 +12,7 @@ export default function ServiceSection() {
   const { t } = useTranslation();
   const overview = useQuery(healthQuery.overview());
 
-  if (overview.isFetching) {
+  if (overview.isPending || !overview.data) {
     return (
       <DependenciesCard isFetching={overview.isFetching} refetch={overview.refetch}>
         <Loading />

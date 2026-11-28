@@ -24,7 +24,7 @@ export default function SettingsPage() {
   const { t } = useTranslation();
   const settings = useQuery(settingQuery.getSettings());
 
-  if (settings.isFetching) {
+  if (settings.isPending || !settings.data) {
     return (
       <SettingsCard refetch={settings.refetch}>
         <Loading />
@@ -36,14 +36,6 @@ export default function SettingsPage() {
     return (
       <SettingsCard refetch={settings.refetch}>
         <div>{t('error.withMessage', { message: settings.error.message })}</div>
-      </SettingsCard>
-    );
-  }
-
-  if (!settings.data) {
-    return (
-      <SettingsCard refetch={settings.refetch}>
-        <Loading />
       </SettingsCard>
     );
   }
