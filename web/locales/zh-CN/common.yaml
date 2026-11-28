@@ -44,6 +44,7 @@ error:
 action:
   save: 保存
   restoreDefaults: 恢复默认
+  restoreDefaultsConfirm: 当前设置会被默认值覆盖，确定继续？
   backToTop: 返回顶部
   select: 选择
   reload: 重新加载

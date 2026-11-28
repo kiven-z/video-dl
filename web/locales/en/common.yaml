@@ -44,6 +44,7 @@ error:
 action:
   save: Save
   restoreDefaults: Restore defaults
+  restoreDefaultsConfirm: Current settings will be replaced by the defaults. Continue?
   backToTop: Back to top
   select: Select
   reload: Reload

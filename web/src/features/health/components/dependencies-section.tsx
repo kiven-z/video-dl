@@ -12,27 +12,27 @@ import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '@/co
 
 export default function DependenciesSection() {
   const { t } = useTranslation();
-  const { isFetching, isError, error, data, refetch } = useQuery(healthQuery.dependencies());
+  const dependencies = useQuery(healthQuery.dependencies());
 
-  if (isFetching) {
+  if (dependencies.isFetching) {
     return (
-      <DependenciesCard isFetching={isFetching} refetch={refetch}>
+      <DependenciesCard isFetching={dependencies.isFetching} refetch={dependencies.refetch}>
         <Loading />
       </DependenciesCard>
     );
   }
 
-  if (isError) {
+  if (dependencies.isError) {
     return (
-      <DependenciesCard isFetching={isFetching} refetch={refetch}>
-        <div>{t('error.withMessage', { message: error.message })}</div>
+      <DependenciesCard isFetching={dependencies.isFetching} refetch={dependencies.refetch}>
+        <div>{t('error.withMessage', { message: dependencies.error.message })}</div>
       </DependenciesCard>
     );
   }
 
   return (
-    <DependenciesCard isFetching={isFetching} refetch={refetch}>
-      {data?.map((dependency) => (
+    <DependenciesCard isFetching={dependencies.isFetching} refetch={dependencies.refetch}>
+      {dependencies.data?.map((dependency) => (
         <Item key={dependency.name}>
           <ItemContent>
             <ItemTitle>{t(`health.dependencies.name.${dependency.name}`, { defaultValue: dependency.name })}</ItemTitle>
