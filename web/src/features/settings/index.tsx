@@ -1,3 +1,91 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useQuery } from '@tanstack/react-query';
+import { FormProvider, useForm } from 'react-hook-form';
+
+import { Settings } from './api';
+import AccessSection from './components/access-section';
+import FormatSection from './components/format-section';
+import NetworkSection from './components/network-section';
+import OutputSection from './components/output-section';
+import RuntimeSection from './components/runtime-section';
+import SubtitleSection from './components/subtitle-section';
+import { settingQuery } from './queries';
+import { settingsSchema } from './schema';
+
+import Loading from '@/components/loading';
+import { Button } from '@/components/ui/button';
+
 export default function SettingsPage() {
-  return null;
+  const { isFetching, isError, error, data, refetch } = useQuery(settingQuery.getSettings());
+
+  if (isFetching) {
+    return (
+      <SettingsCard refetch={refetch}>
+        <Loading />
+      </SettingsCard>
+    );
+  }
+
+  if (isError) {
+    return (
+      <SettingsCard refetch={refetch}>
+        <div>Error：{error.message}</div>
+      </SettingsCard>
+    );
+  }
+
+  if (!data) {
+    return (
+      <SettingsCard refetch={refetch}>
+        <Loading />
+      </SettingsCard>
+    );
+  }
+
+  return <SettingsForm refetch={refetch} settings={data} />;
+}
+
+interface SettingsFormProps {
+  settings: Settings;
+  refetch: () => void;
+}
+
+function SettingsForm({ settings, refetch }: SettingsFormProps) {
+  const form = useForm<Settings>({
+    resolver: zodResolver(settingsSchema),
+    defaultValues: settings,
+    values: settings,
+    mode: 'onChange',
+  });
+
+  return (
+    <SettingsCard refetch={refetch}>
+      <FormProvider {...form}>
+        <OutputSection />
+        <FormatSection />
+        <SubtitleSection />
+        <AccessSection />
+        <NetworkSection />
+        <RuntimeSection />
+      </FormProvider>
+    </SettingsCard>
+  );
+}
+
+interface SettingsCardProps {
+  children: React.ReactNode;
+  refetch: () => void;
+}
+
+function SettingsCard({ children, refetch }: SettingsCardProps) {
+  return (
+    <section className="flex flex-col gap-4">
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold">Settings</h1>
+        <Button onClick={refetch}>重新加载</Button>
+      </div>
+
+      {children}
+    </section>
+  );
 }

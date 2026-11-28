@@ -16,6 +16,7 @@
 		"i18n-ally.displayLanguage": "zh-CN",
 		"i18n-ally.annotations": true,
 		"i18n-ally.annotationInPlace": false,
-		"java.configuration.updateBuildConfiguration": "interactive"
+		"java.configuration.updateBuildConfiguration": "interactive",
+		"java.compile.nullAnalysis.mode": "automatic"
 	}
 }
