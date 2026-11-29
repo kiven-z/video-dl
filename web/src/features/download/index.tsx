@@ -17,18 +17,10 @@ import Loading from '@/components/loading';
 export default function DownloadPage() {
   const settings = useQuery(settingQuery.getSettings());
 
-  if (settings.isFetching) {
+  if (settings.isPending) {
     return (
       <DownloadPageCard>
         <Loading />
-      </DownloadPageCard>
-    );
-  }
-
-  if (!settings.data) {
-    return (
-      <DownloadPageCard>
-        <NoData description="未找到配置" />
       </DownloadPageCard>
     );
   }
@@ -37,6 +29,14 @@ export default function DownloadPage() {
     return (
       <DownloadPageCard>
         <div>{settings.error.message}</div>
+      </DownloadPageCard>
+    );
+  }
+
+  if (!settings.data) {
+    return (
+      <DownloadPageCard>
+        <NoData description="未找到配置" />
       </DownloadPageCard>
     );
   }
@@ -80,16 +80,18 @@ function DownloadPageForm({ settings, refresh }: DownloadPageFormProps) {
     <FormProvider {...form}>
       <DownloadOptions
         refresh={refresh}
-        onProbe={form.handleSubmit((values) =>
+        onProbe={form.handleSubmit((values) => {
+          setSelectedUrls([]);
           probeMutation.mutate({
             url: values.url,
+            extractFlat: 'in_playlist',
             username: values.username,
             password: values.password,
             cookieFile: values.cookieFile,
             cookiesFromBrowser: values.cookiesFromBrowser,
             videoPassword: values.videoPassword,
-          })
-        )}
+          });
+        })}
       />
 
       <ProbeResult

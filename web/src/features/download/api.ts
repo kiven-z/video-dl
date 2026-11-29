@@ -1,22 +1,7 @@
 import type { ApiResponse } from '@/lib/api/type';
+import type { ProbeRequest, ProbeResult } from '@/features/download/types/probe';
 
 import { api } from '@/lib/api/client';
-
-type ExtractFlat = 'in_playlist' | 'discard_in_playlist';
-
-interface ProbeRequest {
-  url: string;
-  extractFlat?: ExtractFlat;
-  username?: string;
-  password?: string;
-  cookieFile?: string;
-  cookiesFromBrowser?: string;
-  videoPassword?: string;
-}
-
-interface ProbeMetadata {
-  [key: string]: unknown;
-}
 
 interface DownloadOverrides {
   saveDir?: string;
@@ -40,8 +25,8 @@ interface DownloadRequest {
 /**
  * 探测 URL，同步返回 yt-dlp 元数据
  */
-async function probe(body: ProbeRequest): Promise<ProbeMetadata> {
-  const { data } = await api.post<ApiResponse<ProbeMetadata>>('/probe', body);
+async function probe(body: ProbeRequest): Promise<ProbeResult> {
+  const { data } = await api.post<ApiResponse<ProbeResult>>('/probe', body);
 
   return data.data;
 }
@@ -56,4 +41,4 @@ async function submit(body: DownloadRequest): Promise<null> {
 }
 
 export { probe, submit };
-export type { DownloadOverrides, DownloadRequest, ExtractFlat, ProbeMetadata, ProbeRequest };
+export type { DownloadOverrides, DownloadRequest, ProbeRequest, ProbeResult };

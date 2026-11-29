@@ -1,13 +1,25 @@
-import { Dispatch, PropsWithChildren, SetStateAction } from 'react';
+import type { ProbeResult as ProbeResultData } from '@/features/download/types/probe';
 
-import { ProbeMetadata } from '../../api';
+import { ViewIcon } from 'lucide-react';
+import { Dispatch, PropsWithChildren, SetStateAction, useState } from 'react';
+
+import Chapters from './chapters';
+import Formats from './formats';
+import Overview from './overview';
+import Subtitles from './subtitles';
 
 import NoData from '@/components/empty/no-data';
 import Loading from '@/components/loading';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { ButtonGroup } from '@/components/ui/button-group';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { cn } from '@/lib/utils';
 
 interface ProbeResultProps {
-  data?: ProbeMetadata;
+  data?: ProbeResultData;
   isPending: boolean;
   isError: boolean;
   error: Error | null;
@@ -16,31 +28,193 @@ interface ProbeResultProps {
 }
 
 export default function ProbeResult(props: ProbeResultProps) {
-  if (props.isPending)
+  if (props.isPending) {
     return (
       <ProbeResultCard>
         <Loading />
       </ProbeResultCard>
     );
+  }
 
-  if (props.isError)
+  if (props.isError) {
     return (
       <ProbeResultCard>
         <div>{props.error?.message}</div>
       </ProbeResultCard>
     );
+  }
 
-  if (!props.data)
+  if (!props.data) {
     return (
       <ProbeResultCard>
         <NoData />
       </ProbeResultCard>
     );
+  }
+
+  if ((props.data.entries?.length ?? 0) > 0) {
+    return (
+      <PlaylistProbeView
+        result={props.data}
+        selectedUrls={props.selectedUrls}
+        onSelectedUrlsChange={props.onSelectedUrlsChange}
+      />
+    );
+  }
+
+  return <ItemProbeView result={props.data} />;
+}
+
+interface ItemProbeViewProps {
+  result: ProbeResultData;
+}
+
+function ItemProbeView({ result }: ItemProbeViewProps) {
+  const tabs = [
+    { name: '预览', value: 'overview', component: <Overview result={result} /> },
+    { name: '格式', value: 'formats', component: <Formats formats={result.formats ?? []} /> },
+    { name: '字幕', value: 'subtitles', component: <Subtitles subtitles={result.subtitles} /> },
+    { name: '章节', value: 'chapters', component: <Chapters chapters={result.chapters} /> },
+    {
+      name: 'JSON',
+      value: 'json',
+      component: <pre className="w-full min-w-0 break-all whitespace-pre-wrap">{JSON.stringify(result, null, 2)}</pre>,
+    },
+  ];
 
   return (
     <ProbeResultCard>
-      <pre className="w-full min-w-0 break-all whitespace-pre-wrap">{JSON.stringify(props.data, null, 2)}</pre>
+      <Tabs defaultValue={tabs[0].value}>
+        <TabsList className="sticky top-0 z-100 w-full bg-secondary">
+          {tabs.map((tab) => (
+            <TabsTrigger key={tab.value} value={tab.value}>
+              {tab.name}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+
+        {tabs.map((tab) => (
+          <TabsContent key={tab.value} value={tab.value}>
+            {tab.component}
+          </TabsContent>
+        ))}
+      </Tabs>
     </ProbeResultCard>
+  );
+}
+
+interface PlaylistProbeViewProps {
+  result: ProbeResultData;
+  selectedUrls: string[];
+  onSelectedUrlsChange: Dispatch<SetStateAction<string[]>>;
+}
+
+function PlaylistProbeView({ result, selectedUrls, onSelectedUrlsChange }: PlaylistProbeViewProps) {
+  const entries = (result.entries ?? []).filter((entry) => entry != null);
+  const [previewIndex, setPreviewIndex] = useState(0);
+  const previewEntry = entries[previewIndex] ?? null;
+
+  const entryUrls = () => entries.map((entry) => entry.url).filter((url): url is string => url != null);
+
+  const toggle = (url: string) => {
+    onSelectedUrlsChange((prev) => (prev.includes(url) ? prev.filter((item) => item !== url) : [...prev, url]));
+  };
+
+  const selectAll = () => onSelectedUrlsChange([...new Set(entryUrls())]);
+  const selectNone = () => onSelectedUrlsChange([]);
+  const invert = () => {
+    const selected = new Set(selectedUrls);
+
+    onSelectedUrlsChange(entryUrls().filter((url) => !selected.has(url)));
+  };
+
+  if (entries.length === 0) {
+    return (
+      <ProbeResultCard>
+        <NoData description="该播放列表没有可用条目。" title="暂无条目" />
+      </ProbeResultCard>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-2 rounded-md border p-2">
+      <h2 className="font-semibold text-wrap">{result.title}</h2>
+
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="flex flex-wrap gap-2">
+          <Badge variant="secondary">
+            {entries.length} 个条目 / 已选 {selectedUrls.length} 个
+          </Badge>
+          <Badge variant="outline">{result.extractor}</Badge>
+        </p>
+
+        <ButtonGroup>
+          <Button variant="secondary" onClick={selectAll}>
+            全选
+          </Button>
+          <Button variant="secondary" onClick={selectNone}>
+            全不选
+          </Button>
+          <Button variant="secondary" onClick={invert}>
+            反选
+          </Button>
+        </ButtonGroup>
+      </div>
+
+      <div className="mt-2 flex min-h-0 gap-2 max-md:flex-col md:h-220">
+        <Card className="w-full shrink-0 md:w-80">
+          <CardContent className="p-0">
+            <ScrollArea className="h-80 md:h-220">
+              <ul className="flex flex-col gap-1 p-3">
+                {entries.map((entry, index) => (
+                  <li key={`${entry.id ?? entry.url}:${index}`}>
+                    <div
+                      className={cn(
+                        'flex items-start gap-2 rounded-md px-3 py-2',
+                        index === previewIndex && 'bg-muted'
+                      )}
+                    >
+                      <label className="flex min-w-0 flex-1 items-center gap-2">
+                        <input
+                          checked={entry.url != null && selectedUrls.includes(entry.url)}
+                          className="mt-0.5 size-4 shrink-0 accent-primary"
+                          disabled={entry.url == null}
+                          type="checkbox"
+                          onChange={() => {
+                            if (entry.url != null) toggle(entry.url);
+                          }}
+                        />
+                        <span className="shrink-0 text-xs text-muted-foreground">{index + 1}</span>
+                        <span
+                          className="line-clamp-2 flex-1 text-sm"
+                          title={entry._type === 'url' ? (entry.url ?? '') : (entry.title ?? '')}
+                        >
+                          {entry._type === 'url' ? entry.url : entry.title}
+                        </span>
+                      </label>
+
+                      <Button aria-label="预览" size="icon" variant="ghost" onClick={() => setPreviewIndex(index)}>
+                        <ViewIcon />
+                      </Button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </ScrollArea>
+          </CardContent>
+        </Card>
+
+        <div className="min-w-0 flex-1">
+          {previewEntry ? (
+            <ItemProbeView result={{ ...result, ...previewEntry, entries: undefined }} />
+          ) : (
+            <ProbeResultCard>
+              <NoData description="请选择左侧条目预览" title="无预览" />
+            </ProbeResultCard>
+          )}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -50,7 +224,6 @@ function ProbeResultCard({ children }: PropsWithChildren) {
       <CardHeader>
         <CardTitle>解析结果</CardTitle>
       </CardHeader>
-
       <CardContent className="min-w-0 overflow-hidden">{children}</CardContent>
     </Card>
   );
