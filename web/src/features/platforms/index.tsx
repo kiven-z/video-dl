@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { ReactNode, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { platformsQuery } from './queries';
@@ -8,6 +8,7 @@ import Loading from '@/components/loading';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { PropsWithChildren } from '@/type/type';
 
 export default function PlatformsPage() {
   const { t } = useTranslation();
@@ -43,8 +44,7 @@ export default function PlatformsPage() {
   );
 }
 
-interface PlatformsCardProps {
-  children: ReactNode;
+interface PlatformsCardProps extends PropsWithChildren {
   keyword: string;
   setKeyword: (keyword: string) => void;
 }

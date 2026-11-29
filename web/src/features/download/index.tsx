@@ -1,4 +1,5 @@
 import DownloadOptions from './components/download-options';
+import ProbeResult from './components/probe-result';
 
 export default function DownloadPage() {
   return (
@@ -8,6 +9,7 @@ export default function DownloadPage() {
       </div>
 
       <DownloadOptions />
+      <ProbeResult />
     </section>
   );
 }

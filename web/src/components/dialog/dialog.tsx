@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react';
-
 import { Loader2Icon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -8,16 +6,16 @@ import { waitOverlayExitAnimations } from '@/components/overlay';
 import { Button } from '@/components/ui/button';
 import { Dialog as DialogRoot, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
+import { PropsWithChildren } from '@/type/type';
 
 /** 对话框尺寸 */
 type DialogSize = 'xs' | 'sm' | 'md' | 'lg' | 'cover' | 'full';
 
 /** 受控对话框的打开参数，对应 antd Modal 的 `open` 模型 */
-interface DialogProps {
+interface DialogProps extends PropsWithChildren {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title: string;
-  children: ReactNode;
   size?: DialogSize;
   className?: string;
   /** 隐藏底部操作；默认 `false` */

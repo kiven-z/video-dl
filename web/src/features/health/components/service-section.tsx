@@ -1,5 +1,4 @@
 import { useQuery } from '@tanstack/react-query';
-import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { healthQuery } from '../queries';
@@ -7,6 +6,7 @@ import { healthQuery } from '../queries';
 import Loading from '@/components/loading';
 import { Button } from '@/components/ui/button';
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { PropsWithChildren } from '@/type/type';
 
 export default function ServiceSection() {
   const { t } = useTranslation();
@@ -36,8 +36,7 @@ export default function ServiceSection() {
   );
 }
 
-interface DependenciesCardProps {
-  children: ReactNode;
+interface DependenciesCardProps extends PropsWithChildren {
   isFetching: boolean;
   refetch: () => void;
 }

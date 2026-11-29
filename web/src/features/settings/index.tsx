@@ -1,6 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { ReactNode } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -19,6 +18,7 @@ import { queryClient } from '@/app/tan-query';
 import { useDialog } from '@/components/dialog';
 import Loading from '@/components/loading';
 import { Button } from '@/components/ui/button';
+import { PropsWithChildren } from '@/type/type';
 
 export default function SettingsPage() {
   const { t } = useTranslation();
@@ -127,8 +127,7 @@ function SettingsForm({ settings, refetch }: SettingsFormProps) {
   );
 }
 
-interface SettingsCardProps {
-  children: ReactNode;
+interface SettingsCardProps extends PropsWithChildren {
   refetch: () => void;
 }
 

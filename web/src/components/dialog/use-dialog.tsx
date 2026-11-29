@@ -4,6 +4,8 @@ import { createContext, useCallback, useContext, useMemo, useState } from 'react
 
 import { Dialog } from './dialog';
 
+import { PropsWithChildren } from '@/type/type';
+
 /** 命令式确认 / 警告的打开参数，对应 antd 的 `modal.confirm` */
 interface DialogConfirmConfig {
   title: string;
@@ -53,7 +55,7 @@ export function useDialog(): DialogApi {
  * 在根上挂载确认框宿主，让 `useDialog().confirm` / `warning` 能读到文案和主题。
  * 同时只保留一层：再次打开会替换当前项。
  */
-export function DialogProvider({ children }: { children: ReactNode }) {
+export function DialogProvider({ children }: PropsWithChildren) {
   const [item, setItem] = useState<ConfirmItem | null>(null);
 
   const openConfirm = useCallback((config: DialogConfirmConfig, showCancel: boolean): DialogConfirmInstance => {

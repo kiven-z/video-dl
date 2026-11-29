@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react';
-
 import { Loader2Icon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -7,13 +5,13 @@ import { useTranslation } from 'react-i18next';
 import { waitOverlayExitAnimations } from '@/components/overlay';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetFooter, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { PropsWithChildren } from '@/type/type';
 
 /** 受控抽屉的打开参数，对应 antd Drawer 的 `open` 模型 */
-interface DrawerProps {
+interface DrawerProps extends PropsWithChildren {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title: string;
-  children: ReactNode;
   /** 抽屉滑出的边；默认 `right` */
   placement?: 'right' | 'left' | 'top' | 'bottom';
   className?: string;

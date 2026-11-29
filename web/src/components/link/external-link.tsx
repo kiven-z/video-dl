@@ -1,10 +1,8 @@
-import type { ReactNode } from 'react';
-
 import { cn } from '@/lib/utils';
+import { PropsWithChildren } from '@/type/type';
 
-interface ExternalLinkProps {
+interface ExternalLinkProps extends PropsWithChildren {
   href: string;
-  children: ReactNode;
   className?: string;
 }
 

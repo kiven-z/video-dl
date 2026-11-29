@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react';
-
 import { QueryClientProvider } from '@tanstack/react-query';
 import { I18nextProvider } from 'react-i18next';
 
@@ -10,8 +8,9 @@ import { DialogProvider } from '@/components/dialog';
 import { DirectionProvider } from '@/components/ui/direction';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { useDirectionPreferencesStore } from '@/store/preferences/direction-preferences';
+import { PropsWithChildren } from '@/type/type';
 
-export function Provider({ children }: { children: ReactNode }) {
+export function Provider({ children }: PropsWithChildren) {
   const direction = useDirectionPreferencesStore((state) => state.direction);
 
   return (

@@ -1,11 +1,10 @@
-import type { ReactNode } from 'react';
-
 import { createContext, useContext, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { PreferencesPanel } from './preferences-panel';
 
 import { Drawer } from '@/components/drawer';
+import { PropsWithChildren } from '@/type/type';
 
 interface PreferencesDrawerContextValue {
   open: boolean;
@@ -25,7 +24,7 @@ export function usePreferencesDrawer() {
 }
 
 /** 布局持有偏好抽屉的 `open`；顶栏和侧栏入口共用同一个抽屉 */
-export function PreferencesDrawerProvider({ children }: { children: ReactNode }) {
+export function PreferencesDrawerProvider({ children }: PropsWithChildren) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const value = useMemo(() => ({ open, setOpen }), [open]);

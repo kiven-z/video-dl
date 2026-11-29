@@ -1,6 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery } from '@tanstack/react-query';
-import { ReactNode } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
@@ -11,10 +10,12 @@ import DownloadOptionsSettings from './settings';
 import DownloadOptionsUrl from './url';
 
 import Loading from '@/components/loading';
+import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Settings } from '@/features/settings/api';
 import { settingQuery } from '@/features/settings/queries';
+import { PropsWithChildren } from '@/type/type';
 
 export default function DownloadOptions() {
   const { t } = useTranslation();
@@ -89,16 +90,16 @@ function DownloadOptionsForm({ settings }: DownloadOptionsFormProps) {
             ))}
           </Tabs>
         </FormProvider>
+
+        <div className="flex justify-end">
+          <Button>开始解析</Button>
+        </div>
       </form>
     </DownloadOptionsCard>
   );
 }
 
-interface DownloadOptionsCardProps {
-  children: ReactNode;
-}
-
-function DownloadOptionsCard({ children }: DownloadOptionsCardProps) {
+function DownloadOptionsCard({ children }: PropsWithChildren) {
   return (
     <Card>
       <CardHeader>
