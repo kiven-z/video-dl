@@ -60,7 +60,7 @@ download:
     overview:
       extractor: 提取器
       format: 格式
-      uploader: 上传者
+      uploader: 上传人
       uploaderId: 账号名
       duration: 时长
       uploadedAt: 上传时间

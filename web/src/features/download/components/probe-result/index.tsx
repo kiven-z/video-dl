@@ -16,6 +16,7 @@ import { ButtonGroup } from '@/components/ui/button-group';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 
 interface ProbeResultProps {
@@ -78,7 +79,13 @@ function ItemProbeView({ result }: ItemProbeViewProps) {
     {
       name: 'JSON',
       value: 'json',
-      component: <pre className="w-full min-w-0 break-all whitespace-pre-wrap">{JSON.stringify(result, null, 2)}</pre>,
+      component: (
+        <Textarea
+          className="w-full min-w-0 break-all whitespace-pre-wrap"
+          defaultValue={JSON.stringify(result, null, 2)}
+          rows={10}
+        />
+      ),
     },
   ];
 
@@ -131,7 +138,7 @@ function PlaylistProbeView({ result, selectedUrls, onSelectedUrlsChange }: Playl
   if (entries.length === 0) {
     return (
       <ProbeResultCard>
-        <NoData description="该播放列表没有可用条目。" title="暂无条目" />
+        <NoData description="该播放列表没有可用条目" title="暂无条目" />
       </ProbeResultCard>
     );
   }
@@ -145,20 +152,22 @@ function PlaylistProbeView({ result, selectedUrls, onSelectedUrlsChange }: Playl
           <Badge variant="secondary">
             {entries.length} 个条目 / 已选 {selectedUrls.length} 个
           </Badge>
-          <Badge variant="outline">{result.extractor}</Badge>
         </p>
 
-        <ButtonGroup>
-          <Button variant="secondary" onClick={selectAll}>
-            全选
-          </Button>
-          <Button variant="secondary" onClick={selectNone}>
-            全不选
-          </Button>
-          <Button variant="secondary" onClick={invert}>
-            反选
-          </Button>
-        </ButtonGroup>
+        <div className="flex flex-wrap items-center gap-2">
+          <ButtonGroup>
+            <Button variant="secondary" onClick={selectAll}>
+              全选
+            </Button>
+            <Button variant="secondary" onClick={selectNone}>
+              全不选
+            </Button>
+            <Button variant="secondary" onClick={invert}>
+              反选
+            </Button>
+          </ButtonGroup>
+          <Button>解析选中条目</Button>
+        </div>
       </div>
 
       <div className="mt-2 flex min-h-0 gap-2 max-md:flex-col md:h-220">
@@ -205,13 +214,7 @@ function PlaylistProbeView({ result, selectedUrls, onSelectedUrlsChange }: Playl
         </Card>
 
         <div className="min-w-0 flex-1">
-          {previewEntry ? (
-            <ItemProbeView result={{ ...result, ...previewEntry, entries: undefined }} />
-          ) : (
-            <ProbeResultCard>
-              <NoData description="请选择左侧条目预览" title="无预览" />
-            </ProbeResultCard>
-          )}
+          <ItemProbeView result={{ ...result, ...previewEntry, entries: undefined }} />
         </div>
       </div>
     </div>
