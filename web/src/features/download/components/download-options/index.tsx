@@ -27,7 +27,6 @@ export default function DownloadOptions({ onProbe, refresh }: DownloadOptionsPro
     dialog.warning({
       title: '刷新配置',
       content: '会清除当前的解析结果，请确认是否继续',
-      showCancel: true,
       onOk: () => {
         refresh();
         toast.success('刷新配置成功');

@@ -39,7 +39,7 @@ export default function ProbeResult(props: ProbeResultProps) {
 
   return (
     <ProbeResultCard>
-      <pre>{JSON.stringify(props.data, null, 2)}</pre>
+      <pre className="w-full min-w-0 break-all whitespace-pre-wrap">{JSON.stringify(props.data, null, 2)}</pre>
     </ProbeResultCard>
   );
 }
@@ -51,7 +51,7 @@ function ProbeResultCard({ children }: PropsWithChildren) {
         <CardTitle>解析结果</CardTitle>
       </CardHeader>
 
-      <CardContent>{children}</CardContent>
+      <CardContent className="min-w-0 overflow-hidden">{children}</CardContent>
     </Card>
   );
 }

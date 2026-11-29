@@ -33,7 +33,6 @@ interface ConfirmItem {
   open: boolean;
   config: DialogConfirmConfig;
   confirmLoading: boolean;
-  showCancel: boolean;
 }
 
 const DialogApiContext = createContext<DialogApi | null>(null);
@@ -58,7 +57,7 @@ export function useDialog(): DialogApi {
 export function DialogProvider({ children }: PropsWithChildren) {
   const [item, setItem] = useState<ConfirmItem | null>(null);
 
-  const openConfirm = useCallback((config: DialogConfirmConfig, showCancel: boolean): DialogConfirmInstance => {
+  const openConfirm = useCallback((config: DialogConfirmConfig): DialogConfirmInstance => {
     const id = crypto.randomUUID();
 
     setItem({
@@ -66,7 +65,6 @@ export function DialogProvider({ children }: PropsWithChildren) {
       open: true,
       config,
       confirmLoading: false,
-      showCancel,
     });
 
     return {
@@ -81,8 +79,8 @@ export function DialogProvider({ children }: PropsWithChildren) {
 
   const api = useMemo(
     () => ({
-      confirm: (config: DialogConfirmConfig) => openConfirm(config, true),
-      warning: (config: DialogConfirmConfig) => openConfirm(config, false),
+      confirm: openConfirm,
+      warning: openConfirm,
     }),
     [openConfirm]
   );
@@ -167,7 +165,6 @@ export function DialogProvider({ children }: PropsWithChildren) {
           isDismissable={false}
           okText={item.config.okText}
           open={item.open}
-          showCancel={item.showCancel}
           showClose={false}
           title={item.config.title}
           onAfterClose={handleAfterClose}
