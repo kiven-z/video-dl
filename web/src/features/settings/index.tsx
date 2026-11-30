@@ -61,8 +61,8 @@ function SettingsForm({ settings, refetch }: SettingsFormProps) {
 
   const restoreDefault = useMutation({
     mutationFn: updateDefaultSettings,
-    onSuccess() {
-      queryClient.invalidateQueries({ queryKey: settingQuery.getSettings().queryKey });
+    async onSuccess() {
+      await queryClient.invalidateQueries({ queryKey: settingQuery.getSettings().queryKey });
       toast.success(t('action.saveSucceeded'));
     },
     onError(error) {

@@ -11,7 +11,7 @@ import { api } from '@/lib/api/client';
 async function getTaskPage(query: TaskQuery): Promise<TaskPage> {
   const { data } = await api.get<ApiResponse<TaskPage>>('/task/page', {
     params: query,
-    paramsSerializer: { indexes: null },
+    paramsSerializer: { indexes: false },
   });
 
   return data.data;

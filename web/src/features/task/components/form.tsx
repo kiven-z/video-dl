@@ -4,6 +4,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 
 import { taskStatuses } from '../constants';
 
+import { Button } from '@/components/ui/button';
 import {
   Combobox,
   ComboboxChip,
@@ -26,11 +27,16 @@ interface TaskFormValues {
   filename: string;
 }
 
-export default function TaskForm() {
+interface TaskFormProps {
+  onSubmit: () => void;
+  onReset: () => void;
+}
+
+export default function TaskForm({ onSubmit, onReset }: TaskFormProps) {
   const { control } = useFormContext<TaskFormValues>();
 
   return (
-    <form className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 lg:grid-cols-4">
+    <form className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 lg:grid-cols-3" onSubmit={onSubmit}>
       <Controller
         control={control}
         name="url"
@@ -68,6 +74,18 @@ export default function TaskForm() {
           </Field>
         )}
       />
+
+      <Field>
+        <FieldLabel aria-hidden className="invisible">
+          操作
+        </FieldLabel>
+        <div className="flex gap-2">
+          <Button type="submit">查询</Button>
+          <Button type="button" variant="secondary" onClick={onReset}>
+            重置
+          </Button>
+        </div>
+      </Field>
     </form>
   );
 }
