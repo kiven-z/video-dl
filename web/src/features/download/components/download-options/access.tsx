@@ -1,5 +1,5 @@
-import { t } from 'i18next';
 import { Controller, useFormContext } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 
 import { CardContent } from '@/components/ui/card';
 import { Field, FieldLabel } from '@/components/ui/field';
@@ -10,6 +10,7 @@ import { cookiesFromBrowsers } from '@/features/settings/constants';
 import { filePicker } from '@/lib/pick';
 
 export default function DownloadOptionsAccess() {
+  const { t } = useTranslation();
   const { control } = useFormContext();
 
   return (

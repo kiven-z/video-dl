@@ -2,6 +2,7 @@ import type { ProbeResult as ProbeResultData } from '@/features/download/types/p
 
 import { ViewIcon } from 'lucide-react';
 import { Dispatch, PropsWithChildren, SetStateAction, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import Chapters from './chapters';
 import Formats from './formats';
@@ -71,11 +72,20 @@ interface ItemProbeViewProps {
 }
 
 function ItemProbeView({ result }: ItemProbeViewProps) {
+  const { t } = useTranslation();
   const tabs = [
-    { name: '预览', value: 'overview', component: <Overview result={result} /> },
-    { name: '格式', value: 'formats', component: <Formats formats={result.formats ?? []} /> },
-    { name: '字幕', value: 'subtitles', component: <Subtitles subtitles={result.subtitles} /> },
-    { name: '章节', value: 'chapters', component: <Chapters chapters={result.chapters} /> },
+    { name: t('download.result.tabs.overview'), value: 'overview', component: <Overview result={result} /> },
+    {
+      name: t('download.result.tabs.formats'),
+      value: 'formats',
+      component: <Formats formats={result.formats ?? []} />,
+    },
+    {
+      name: t('download.result.tabs.subtitles'),
+      value: 'subtitles',
+      component: <Subtitles subtitles={result.subtitles} />,
+    },
+    { name: t('download.result.tabs.chapters'), value: 'chapters', component: <Chapters chapters={result.chapters} /> },
     {
       name: 'JSON',
       value: 'json',
@@ -117,6 +127,7 @@ interface PlaylistProbeViewProps {
 }
 
 function PlaylistProbeView({ result, selectedUrls, onSelectedUrlsChange }: PlaylistProbeViewProps) {
+  const { t } = useTranslation();
   const entries = (result.entries ?? []).filter((entry) => entry != null);
   const [previewIndex, setPreviewIndex] = useState(0);
   const previewEntry = entries[previewIndex] ?? null;
@@ -138,7 +149,10 @@ function PlaylistProbeView({ result, selectedUrls, onSelectedUrlsChange }: Playl
   if (entries.length === 0) {
     return (
       <ProbeResultCard>
-        <NoData description="该播放列表没有可用条目" title="暂无条目" />
+        <NoData
+          description={t('download.result.emptyEntriesDescription')}
+          title={t('download.result.emptyEntriesTitle')}
+        />
       </ProbeResultCard>
     );
   }
@@ -150,23 +164,23 @@ function PlaylistProbeView({ result, selectedUrls, onSelectedUrlsChange }: Playl
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="flex flex-wrap gap-2">
           <Badge variant="secondary">
-            {entries.length} 个条目 / 已选 {selectedUrls.length} 个
+            {t('download.result.entrySummary', { count: entries.length, selected: selectedUrls.length })}
           </Badge>
         </p>
 
         <div className="flex flex-wrap items-center gap-2">
           <ButtonGroup>
             <Button variant="secondary" onClick={selectAll}>
-              全选
+              {t('download.result.selectAll')}
             </Button>
             <Button variant="secondary" onClick={selectNone}>
-              全不选
+              {t('download.result.selectNone')}
             </Button>
             <Button variant="secondary" onClick={invert}>
-              反选
+              {t('download.result.invert')}
             </Button>
           </ButtonGroup>
-          <Button>解析选中条目</Button>
+          <Button>{t('download.result.probeSelected')}</Button>
         </div>
       </div>
 
@@ -202,7 +216,12 @@ function PlaylistProbeView({ result, selectedUrls, onSelectedUrlsChange }: Playl
                         </span>
                       </label>
 
-                      <Button aria-label="预览" size="icon" variant="ghost" onClick={() => setPreviewIndex(index)}>
+                      <Button
+                        aria-label={t('download.result.preview')}
+                        size="icon"
+                        variant="ghost"
+                        onClick={() => setPreviewIndex(index)}
+                      >
                         <ViewIcon />
                       </Button>
                     </div>
@@ -222,10 +241,12 @@ function PlaylistProbeView({ result, selectedUrls, onSelectedUrlsChange }: Playl
 }
 
 function ProbeResultCard({ children }: PropsWithChildren) {
+  const { t } = useTranslation();
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>解析结果</CardTitle>
+        <CardTitle>{t('download.result.title')}</CardTitle>
       </CardHeader>
       <CardContent className="min-w-0 overflow-hidden">{children}</CardContent>
     </Card>

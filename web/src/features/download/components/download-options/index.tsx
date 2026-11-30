@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
 import DownloadOptionsAccess from './access';
@@ -15,21 +16,22 @@ interface DownloadOptionsProps {
 }
 
 export default function DownloadOptions({ onProbe, refresh }: DownloadOptionsProps) {
+  const { t } = useTranslation();
   const dialog = useDialog();
 
   const tabs = [
-    { value: 'url', name: '视频地址', component: <DownloadOptionsUrl /> },
-    { value: 'settings', name: '设置', component: <DownloadOptionsSettings /> },
-    { value: 'access', name: '访问权限', component: <DownloadOptionsAccess /> },
+    { value: 'url', name: t('download.url.label'), component: <DownloadOptionsUrl /> },
+    { value: 'settings', name: t('download.tabs.settings'), component: <DownloadOptionsSettings /> },
+    { value: 'access', name: t('download.tabs.access'), component: <DownloadOptionsAccess /> },
   ];
 
   const onRefresh = () => {
     dialog.warning({
-      title: '刷新配置',
-      content: '会清除当前的解析结果，请确认是否继续',
+      title: t('download.options.refresh'),
+      content: t('download.options.refreshConfirm'),
       onOk: () => {
         refresh();
-        toast.success('刷新配置成功');
+        toast.success(t('download.options.refreshOk'));
       },
     });
   };
@@ -38,10 +40,10 @@ export default function DownloadOptions({ onProbe, refresh }: DownloadOptionsPro
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center justify-between">
-          <span>下载选项</span>
+          <span>{t('download.options.title')}</span>
 
           <Button type="button" variant="outline" onClick={onRefresh}>
-            刷新配置
+            {t('download.options.refresh')}
           </Button>
         </CardTitle>
       </CardHeader>
@@ -64,7 +66,7 @@ export default function DownloadOptions({ onProbe, refresh }: DownloadOptionsPro
         </Tabs>
 
         <div className="flex justify-end">
-          <Button type="submit">开始解析</Button>
+          <Button type="submit">{t('download.url.start')}</Button>
         </div>
       </form>
     </Card>

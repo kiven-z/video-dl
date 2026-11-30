@@ -1,5 +1,5 @@
-import { t } from 'i18next';
 import { Controller, useFormContext } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 
 import { CardContent } from '@/components/ui/card';
 import { Field, FieldError, FieldLabel } from '@/components/ui/field';
@@ -11,6 +11,7 @@ import { audioCodecs, formatPresets, MERGE_OUTPUT_FORMATS } from '@/features/set
 import { directoryPicker } from '@/lib/pick';
 
 export default function DownloadOptionsSettings() {
+  const { t } = useTranslation();
   const { control } = useFormContext();
 
   return (
@@ -120,7 +121,7 @@ export default function DownloadOptionsSettings() {
         name="rateLimitKbps"
         render={({ field, fieldState }) => (
           <Field>
-            <FieldLabel htmlFor={field.name}>限速（KiB/s）</FieldLabel>
+            <FieldLabel htmlFor={field.name}>{t('download.rateLimitKbps')}</FieldLabel>
             <Input
               {...field}
               aria-invalid={fieldState.invalid}

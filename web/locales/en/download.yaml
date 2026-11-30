@@ -1,9 +1,22 @@
 download:
   title: Download
   description: Paste a video or playlist link, parse it, then add it to the queue
+  settingsMissing: Settings not found
   url:
+    label: Video URL
+    placeholder: Enter a video URL
     probe: Parse
+    start: Start parsing
     required: Enter a URL
+  options:
+    title: Download options
+    refresh: Refresh settings
+    refreshConfirm: This clears the current parse result. Continue?
+    refreshOk: Settings refreshed
+  tabs:
+    settings: Settings
+    access: Access
+  rateLimitKbps: Rate limit (KiB/s)
   toast:
     probeOk: Parsed
     probeFailed: Failed to parse
@@ -39,7 +52,8 @@ download:
     cookiesFromBrowser: Read cookies from browser
     videoPassword: Video password
   result:
-    title: Probe result
+    title: Parse result
+    probeSelected: Parse selected entries
     loadingTitle: Loading
     loadingDescription: Wait until the entry details finish loading
     emptyEntriesTitle: No entries

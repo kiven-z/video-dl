@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { PropsWithChildren, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 
 import { Settings } from '../settings/api';
 import { settingQuery } from '../settings/queries';
@@ -15,6 +16,7 @@ import NoData from '@/components/empty/no-data';
 import Loading from '@/components/loading';
 
 export default function DownloadPage() {
+  const { t } = useTranslation();
   const settings = useQuery(settingQuery.getSettings());
 
   if (settings.isPending) {
@@ -36,7 +38,7 @@ export default function DownloadPage() {
   if (!settings.data) {
     return (
       <DownloadPageCard>
-        <NoData description="未找到配置" />
+        <NoData description={t('download.settingsMissing')} />
       </DownloadPageCard>
     );
   }
@@ -107,10 +109,12 @@ function DownloadPageForm({ settings, refresh }: DownloadPageFormProps) {
 }
 
 function DownloadPageCard({ children }: PropsWithChildren) {
+  const { t } = useTranslation();
+
   return (
     <section className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">下载</h1>
+        <h1 className="text-2xl font-bold">{t('download.title')}</h1>
       </div>
 
       {children}

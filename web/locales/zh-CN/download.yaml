@@ -1,9 +1,22 @@
 download:
   title: 下载
   description: 贴上视频或播放列表链接，先解析再加入队列
+  settingsMissing: 未找到配置
   url:
+    label: 视频地址
+    placeholder: 输入视频地址
     probe: 解析
+    start: 开始解析
     required: 请输入地址
+  options:
+    title: 下载选项
+    refresh: 刷新配置
+    refreshConfirm: 会清除当前的解析结果，请确认是否继续
+    refreshOk: 刷新配置成功
+  tabs:
+    settings: 设置
+    access: 访问权限
+  rateLimitKbps: 限速（KiB/s）
   toast:
     probeOk: 解析成功
     probeFailed: 解析失败
@@ -39,7 +52,8 @@ download:
     cookiesFromBrowser: 从浏览器读取 Cookie
     videoPassword: 单视频密码
   result:
-    title: 探测结果
+    title: 解析结果
+    probeSelected: 解析选中条目
     loadingTitle: 加载中
     loadingDescription: 请等待条目详情加载完成
     emptyEntriesTitle: 暂无条目
