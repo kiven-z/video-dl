@@ -15,24 +15,18 @@ import org.springframework.util.CollectionUtils;
 import org.springframework.util.StringUtils;
 
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.IdWorker;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.dlp.common.core.utils.JsonSupport;
-import com.dlp.common.database.model.PageResponse;
 import com.dlp.service.config.DownloadExecutor;
 import com.dlp.service.converter.DownloadTaskConverter;
 import com.dlp.service.exception.ExecuteCommandException;
-import com.dlp.service.mapper.DownloadTaskMapper;
+import com.dlp.service.mapper.TaskMapper;
 import com.dlp.service.model.download.DownloadRequest;
 import com.dlp.service.model.probe.ProbeRequest;
 import com.dlp.service.model.settings.SettingsEntity;
-import com.dlp.service.model.task.DownloadTaskDetailVO;
 import com.dlp.service.model.task.DownloadTaskEntity;
-import com.dlp.service.model.task.DownloadTaskQuery;
-import com.dlp.service.model.task.DownloadTaskVO;
 import com.dlp.service.service.DownloadTaskService;
 import com.dlp.service.service.ProbeService;
 import com.dlp.service.service.SettingsService;
@@ -50,8 +44,7 @@ import tools.jackson.databind.JsonNode;
 @RequiredArgsConstructor
 @Service
 @Transactional(rollbackFor = Exception.class)
-public class DownloadTaskImpl extends ServiceImpl<DownloadTaskMapper, DownloadTaskEntity>
-		implements DownloadTaskService {
+public class DownloadTaskImpl extends ServiceImpl<TaskMapper, DownloadTaskEntity> implements DownloadTaskService {
 
 	private final ProbeService probeService;
 
@@ -60,26 +53,6 @@ public class DownloadTaskImpl extends ServiceImpl<DownloadTaskMapper, DownloadTa
 	private final SettingsService settingsService;
 
 	private final DownloadExecutor downloadExecutor;
-
-	/**
-	 * {@inheritDoc}
-	 */
-	@Override
-	@Transactional(readOnly = true)
-	public PageResponse<DownloadTaskVO> queryPage(DownloadTaskQuery query) {
-		Page<DownloadTaskEntity> pageParams = new Page<>(query.getPageIndex(), query.getPageSize());
-		IPage<DownloadTaskVO> page = baseMapper.selectTaskPage(pageParams, query);
-		return PageResponse.of(page);
-	}
-
-	/**
-	 * {@inheritDoc}
-	 */
-	@Override
-	public DownloadTaskDetailVO queryById(Long id) {
-		DownloadTaskEntity entity = super.getById(id);
-		return DownloadTaskConverter.INSTANCE.toDetailVO(entity);
-	}
 
 	/**
 	 * {@inheritDoc}
@@ -178,14 +151,6 @@ public class DownloadTaskImpl extends ServiceImpl<DownloadTaskMapper, DownloadTa
 				.eq(DownloadTaskEntity::getStatus, RUNNING);
 			super.update(wrapper);
 		}
-	}
-
-	/**
-	 * {@inheritDoc}
-	 */
-	@Override
-	public void deleteAll() {
-		baseMapper.truncateTable();
 	}
 
 }

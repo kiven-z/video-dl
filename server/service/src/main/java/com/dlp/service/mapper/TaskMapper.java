@@ -15,12 +15,12 @@ import org.apache.ibatis.annotations.Select;
 import java.util.List;
 
 /**
- * 下载任务映射器
+ * 任务映射器
  *
  * @author Kiven
  */
 @Mapper
-public interface DownloadTaskMapper extends BaseMapper<DownloadTaskEntity> {
+public interface TaskMapper extends BaseMapper<DownloadTaskEntity> {
 
 	/**
 	 * 分页查询下载任务
