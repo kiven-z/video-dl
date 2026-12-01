@@ -99,7 +99,7 @@ function SettingsForm({ settings, refetch }: SettingsFormProps) {
           </Button>
 
           <Button type="button" variant="outline" onClick={() => refetch()}>
-            重新加载
+            {t('action.reload')}
           </Button>
 
           <Button

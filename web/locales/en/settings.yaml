@@ -37,3 +37,13 @@ settings:
     includeAutoSubtitles: Include automatic subtitles
     embedSubtitles: Embed subtitles
     embedThumbnail: Embed thumbnail
+  network:
+    title: Network
+    description: Requests, download speed limit, and parallelism
+    proxy: Proxy
+    rateLimitKbps: Rate limit (KiB/s)
+    concurrentFragments: Concurrent fragments
+    concurrentTasks: Concurrent tasks
+  runtime:
+    title: Runtime
+    description: Paths to local executables

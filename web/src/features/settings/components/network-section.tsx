@@ -1,4 +1,5 @@
 import { Controller, useFormContext } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 
 import { Settings } from '../api';
 
@@ -7,13 +8,14 @@ import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 
 export default function NetworkSection() {
+  const { t } = useTranslation();
   const { control } = useFormContext<Settings>();
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>网络</CardTitle>
-        <CardDescription>网络请求、下载速度限制、并行等</CardDescription>
+        <CardTitle>{t('settings.network.title')}</CardTitle>
+        <CardDescription>{t('settings.network.description')}</CardDescription>
       </CardHeader>
 
       <CardContent className="grid grid-cols-1 items-start gap-4 md:grid-cols-3">
@@ -22,7 +24,7 @@ export default function NetworkSection() {
           name="proxy"
           render={({ field, fieldState }) => (
             <Field>
-              <FieldLabel htmlFor={field.name}>代理</FieldLabel>
+              <FieldLabel htmlFor={field.name}>{t('settings.network.proxy')}</FieldLabel>
               <Input {...field} aria-invalid={fieldState.invalid} id={field.name} />
               {fieldState.error && <FieldError>{fieldState.error.message}</FieldError>}
             </Field>
@@ -34,7 +36,7 @@ export default function NetworkSection() {
           name="rateLimitKbps"
           render={({ field, fieldState }) => (
             <Field>
-              <FieldLabel htmlFor={field.name}>限速（KiB/s）</FieldLabel>
+              <FieldLabel htmlFor={field.name}>{t('settings.network.rateLimitKbps')}</FieldLabel>
               <Input
                 {...field}
                 aria-invalid={fieldState.invalid}
@@ -54,7 +56,7 @@ export default function NetworkSection() {
           name="concurrentFragments"
           render={({ field, fieldState }) => (
             <Field>
-              <FieldLabel htmlFor={field.name}>并发分片数</FieldLabel>
+              <FieldLabel htmlFor={field.name}>{t('settings.network.concurrentFragments')}</FieldLabel>
               <Input
                 {...field}
                 aria-invalid={fieldState.invalid}
@@ -74,7 +76,7 @@ export default function NetworkSection() {
           name="concurrentTasks"
           render={({ field, fieldState }) => (
             <Field>
-              <FieldLabel htmlFor={field.name}>并发任务数</FieldLabel>
+              <FieldLabel htmlFor={field.name}>{t('settings.network.concurrentTasks')}</FieldLabel>
               <Input
                 {...field}
                 aria-invalid={fieldState.invalid}

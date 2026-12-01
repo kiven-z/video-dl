@@ -37,3 +37,13 @@ settings:
     includeAutoSubtitles: 包含自动字幕
     embedSubtitles: 嵌入字幕
     embedThumbnail: 嵌入封面
+  network:
+    title: 网络
+    description: 网络请求、下载速度限制、并行等
+    proxy: 代理
+    rateLimitKbps: 限速（KiB/s）
+    concurrentFragments: 并发分片数
+    concurrentTasks: 并发任务数
+  runtime:
+    title: 运行时
+    description: 本机可执行文件路径

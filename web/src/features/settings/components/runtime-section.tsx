@@ -1,4 +1,5 @@
 import { Controller, useFormContext } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 
 import { Settings } from '../api';
 
@@ -8,13 +9,14 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '
 import { filePicker } from '@/lib/pick';
 
 export default function RuntimeSection() {
+  const { t } = useTranslation();
   const { control } = useFormContext<Settings>();
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>运行时</CardTitle>
-        <CardDescription>本机可执行文件路径</CardDescription>
+        <CardTitle>{t('settings.runtime.title')}</CardTitle>
+        <CardDescription>{t('settings.runtime.description')}</CardDescription>
       </CardHeader>
 
       <CardContent className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -38,7 +40,7 @@ export default function RuntimeSection() {
                       }
                     }}
                   >
-                    选择
+                    {t('action.select')}
                   </InputGroupButton>
                 </InputGroupAddon>
               </InputGroup>
@@ -67,7 +69,7 @@ export default function RuntimeSection() {
                       }
                     }}
                   >
-                    选择
+                    {t('action.select')}
                   </InputGroupButton>
                 </InputGroupAddon>
               </InputGroup>
@@ -96,7 +98,7 @@ export default function RuntimeSection() {
                       }
                     }}
                   >
-                    选择
+                    {t('action.select')}
                   </InputGroupButton>
                 </InputGroupAddon>
               </InputGroup>
@@ -125,7 +127,7 @@ export default function RuntimeSection() {
                       }
                     }}
                   >
-                    选择
+                    {t('action.select')}
                   </InputGroupButton>
                 </InputGroupAddon>
               </InputGroup>
@@ -154,7 +156,7 @@ export default function RuntimeSection() {
                       }
                     }}
                   >
-                    选择
+                    {t('action.select')}
                   </InputGroupButton>
                 </InputGroupAddon>
               </InputGroup>
