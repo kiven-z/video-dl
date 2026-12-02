@@ -8,7 +8,14 @@ const downloadQuery = {
   probe() {
     return mutationOptions({
       mutationKey: ['probe'],
-      mutationFn: (body: ProbeRequest) => probe(body),
+      mutationFn: async (body: ProbeRequest) => {
+        const probeResult = await probe(body);
+
+        const entries = probeResult.entries?.filter((entry) => entry && entry.url);
+        const isArray = Array.isArray(entries) && entries?.length > 0;
+
+        return isArray ? { ...probeResult, entries } : probeResult;
+      },
     });
   },
 

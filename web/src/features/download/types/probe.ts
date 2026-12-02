@@ -46,7 +46,10 @@ interface ProbeChapter {
   end_time: number;
 }
 
-/** 后端探测结果字段不固定，统一用可选字段承接，有值就展示。 */
+/**
+ * 后端探测结果字段不固定
+ * 统一用可选字段承接，有值就展示
+ */
 interface ProbeResult {
   _type?: 'video' | 'playlist' | 'multi_video' | 'url';
   id?: string | null;
@@ -93,6 +96,12 @@ interface ProbeResult {
     repository: string;
     current_git_head?: string | null;
     release_git_head?: string | null;
+  };
+
+  extra?: {
+    isPending: boolean;
+    isError: boolean;
+    error?: string;
   };
 }
 

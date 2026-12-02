@@ -1,11 +1,11 @@
-import type { ProbeChapter } from '@/features/download/types/probe';
+import type { ProbeChapter } from '@/features/download/types/probe.ts';
 
 import { useTranslation } from 'react-i18next';
 
-import NoData from '@/components/empty/no-data';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { formatDuration } from '@/lib/date';
+import NoData from '@/components/empty/no-data.tsx';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card.tsx';
+import { ScrollArea } from '@/components/ui/scroll-area.tsx';
+import { formatDuration } from '@/lib/date.ts';
 
 interface ChaptersProps {
   chapters: ProbeChapter[] | null | undefined;

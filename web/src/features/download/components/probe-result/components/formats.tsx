@@ -1,12 +1,12 @@
-import type { ProbeFormat } from '@/features/download/types/probe';
+import type { ProbeFormat } from '@/features/download/types/probe.ts';
 
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ExternalLink from '@/components/link/external-link';
+import ExternalLink from '@/components/link/external-link.tsx';
 import { DataTable } from '@/components/table/data-table';
-import { Badge } from '@/components/ui/badge';
-import { formatBytes } from '@/lib/file';
+import { Badge } from '@/components/ui/badge.tsx';
+import { formatBytes } from '@/lib/file.ts';
 
 function formatRowKey(row: ProbeFormat): string {
   return [row.format_id, row.language ?? '', row.ext, row.protocol, row.vcodec ?? '', row.acodec ?? ''].join('|');

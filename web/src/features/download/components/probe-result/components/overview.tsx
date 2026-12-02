@@ -1,11 +1,11 @@
-import type { ProbeResult } from '@/features/download/types/probe';
+import type { ProbeResult } from '@/features/download/types/probe.ts';
 
 import { useTranslation } from 'react-i18next';
 
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge.tsx';
+import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card.tsx';
 import loadingImage from '@/features/download/images/loading-image.svg';
-import { formatDuration, formatTimestamp, formatUploadDate } from '@/lib/date';
+import { formatDuration, formatTimestamp, formatUploadDate } from '@/lib/date.ts';
 
 interface OverviewProps {
   result: ProbeResult;

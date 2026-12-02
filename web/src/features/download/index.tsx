@@ -84,15 +84,7 @@ function DownloadPageForm({ settings, refresh }: DownloadPageFormProps) {
         refresh={refresh}
         onProbe={form.handleSubmit((values) => {
           setSelectedUrls([]);
-          probeMutation.mutate({
-            url: values.url,
-            extractFlat: 'in_playlist',
-            username: values.username,
-            password: values.password,
-            cookieFile: values.cookieFile,
-            cookiesFromBrowser: values.cookiesFromBrowser,
-            videoPassword: values.videoPassword,
-          });
+          probeMutation.mutate({ ...values, extractFlat: 'in_playlist' });
         })}
       />
 

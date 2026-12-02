@@ -1,4 +1,4 @@
-import type { ProbeSubtitleTrack } from '@/features/download/types/probe';
+import type { ProbeSubtitleTrack } from '@/features/download/types/probe.ts';
 
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
