@@ -50,7 +50,7 @@ export default function DownloadOptions({ onProbe, refresh }: DownloadOptionsPro
 
       <form className="flex flex-col gap-4" onSubmit={onProbe}>
         <Tabs defaultValue={tabs[0].value}>
-          <TabsList className="sticky top-0 z-100 w-full bg-secondary">
+          <TabsList className="sticky top-0 w-full bg-secondary">
             {tabs.map((tab) => (
               <TabsTrigger key={tab.value} value={tab.value}>
                 {tab.name}
