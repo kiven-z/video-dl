@@ -54,6 +54,8 @@ download:
   result:
     title: 解析结果
     probeSelected: 解析选中条目
+    probing: 解析中...
+    probeRetry: 解析失败，请重试
     loadingTitle: 加载中
     loadingDescription: 请等待条目详情加载完成
     emptyEntriesTitle: 暂无条目

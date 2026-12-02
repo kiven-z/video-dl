@@ -54,6 +54,8 @@ download:
   result:
     title: Parse result
     probeSelected: Parse selected entries
+    probing: Parsing...
+    probeRetry: Failed to parse. Try again.
     loadingTitle: Loading
     loadingDescription: Wait until the entry details finish loading
     emptyEntriesTitle: No entries

@@ -80,7 +80,7 @@ function PlaylistProbeView({ result, selectedUrls, onSelectedUrlsChange }: Playl
             const extra = {
               isPending: false,
               isError: true,
-              error: error instanceof Error ? error.message : '解析失败，请重试',
+              error: error instanceof Error ? error.message : t('download.result.probeRetry'),
             };
 
             if (item?.url === url) {
@@ -203,10 +203,10 @@ function PlaylistEntryRow({ entry, index, selected, active, onToggle, onPreview 
           {entry?.extra?.isPending ? (
             <Badge variant="secondary">
               <Loader2 className="animate-spin" />
-              解析中...
+              {t('download.result.probing')}
             </Badge>
           ) : null}
-          {entry?.extra?.isError ? <Badge variant="destructive">解析失败</Badge> : null}
+          {entry?.extra?.isError ? <Badge variant="destructive">{t('download.toast.probeFailed')}</Badge> : null}
         </label>
 
         <Button aria-label={t('download.result.preview')} size="icon" variant="ghost" onClick={onPreview}>
@@ -218,12 +218,14 @@ function PlaylistEntryRow({ entry, index, selected, active, onToggle, onPreview 
 }
 
 function PreviewEntry({ entry, playlist }: { entry: ProbeResultData | null; playlist: ProbeResultData }) {
+  const { t } = useTranslation();
+
   if (entry?.extra?.isPending) {
     return <Loading />;
   }
 
   if (entry?.extra?.isError) {
-    return <ErrorState description={entry.extra?.error} title="解析失败" />;
+    return <ErrorState description={entry.extra?.error} title={t('download.toast.probeFailed')} />;
   }
 
   return <ItemProbeView result={{ ...playlist, ...entry, entries: undefined }} />;
