@@ -3,6 +3,7 @@ package com.dlp.common.web.exception;
 import com.dlp.common.core.model.response.Result;
 import jakarta.servlet.ServletException;
 import lombok.extern.slf4j.Slf4j;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
@@ -10,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.Objects;
 import java.util.regex.Matcher;
@@ -29,7 +31,14 @@ public class FallbackExceptionHandler extends BaseExceptionResponseBuilder {
 		.compile("Request method '(.*?)' is not supported");
 
 	@ExceptionHandler({ ServletException.class, Exception.class })
-	public ResponseEntity<Result<Object>> handleAny(Exception exception) {
+	public ResponseEntity<@NotNull Result<Object>> handleAny(Exception exception) {
+		// 静态资源不存在是客户端路径错误，按 404 返回
+		if (exception instanceof NoResourceFoundException noResourceFoundException) {
+			log.debug("Static resource not found: {}", noResourceFoundException.getResourcePath());
+			return respond(HttpStatus.NOT_FOUND, 404, CommonWebErrorCodes.NOT_FOUND,
+					"Static resource not found: " + noResourceFoundException.getResourcePath());
+		}
+
 		// 方法不支持异常
 		if (exception instanceof HttpRequestMethodNotSupportedException methodNotSupportedException) {
 			String method = methodNotSupportedException.getMethod();

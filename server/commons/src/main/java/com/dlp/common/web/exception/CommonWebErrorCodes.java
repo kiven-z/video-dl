@@ -26,6 +26,11 @@ public class CommonWebErrorCodes {
 	public static final String METHOD_NOT_ALLOWED = "METHOD_NOT_ALLOWED";
 
 	/**
+	 * 静态资源不存在
+	 */
+	public static final String NOT_FOUND = "NOT_FOUND";
+
+	/**
 	 * 未捕获的服务端错误
 	 */
 	public static final String INTERNAL_ERROR = "INTERNAL_ERROR";

@@ -4,9 +4,11 @@ import com.dlp.common.core.model.response.Result;
 import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -32,6 +34,23 @@ class FallbackExceptionHandlerTest {
 		assertThat(response.getBody().getError()).isEqualTo(CommonWebErrorCodes.INTERNAL_ERROR);
 		assertThat(response.getBody().getMessage()).isEqualTo("Internal server error.");
 		assertThat(response.getBody().getMessage()).doesNotContain("secret");
+	}
+
+	@Test
+	@DisplayName("静态资源不存在返回 NOT_FOUND")
+	void handleAny_noResourceFound_returnsNotFound() {
+		NoResourceFoundException exception = new NoResourceFoundException(HttpMethod.GET,
+				"/.well-known/appspecific/com.chrome.devtools.json",
+				".well-known/appspecific/com.chrome.devtools.json");
+
+		ResponseEntity<@NotNull Result<Object>> response = handler.handleAny(exception);
+
+		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
+		assertThat(response.getBody()).isNotNull();
+		assertThat(response.getBody().getCode()).isEqualTo(404);
+		assertThat(response.getBody().getError()).isEqualTo(CommonWebErrorCodes.NOT_FOUND);
+		assertThat(response.getBody().getMessage())
+			.isEqualTo("Static resource not found: .well-known/appspecific/com.chrome.devtools.json");
 	}
 
 	@Test
