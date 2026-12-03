@@ -11,11 +11,13 @@ import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 interface DownloadOptionsProps {
+  submitDisabled: boolean;
   onProbe: () => void;
   refresh: () => void;
+  onSubmit: () => void;
 }
 
-export default function DownloadOptions({ onProbe, refresh }: DownloadOptionsProps) {
+export default function DownloadOptions({ submitDisabled, onProbe, refresh, onSubmit }: DownloadOptionsProps) {
   const { t } = useTranslation();
   const dialog = useDialog();
 
@@ -65,8 +67,11 @@ export default function DownloadOptions({ onProbe, refresh }: DownloadOptionsPro
           ))}
         </Tabs>
 
-        <div className="flex justify-end">
+        <div className="flex justify-end gap-2">
           <Button type="submit">{t('download.url.start')}</Button>
+          <Button disabled={submitDisabled} type="button" onClick={onSubmit}>
+            {t('download.url.submit')}
+          </Button>
         </div>
       </form>
     </Card>

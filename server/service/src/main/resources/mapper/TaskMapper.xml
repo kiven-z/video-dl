@@ -47,6 +47,7 @@
         id DESC
     </select>
 
+    <!-- 按创建时间取全局排队任务，不修改状态 -->
     <select id="selectQueuedIds" resultType="com.dlp.service.model.task.DownloadTaskEntity">
         SELECT
         <include refid="taskColumns"/>
@@ -59,5 +60,21 @@
         id
         LIMIT
         #{limit}
+    </select>
+
+    <!-- 按创建时间取指定批次中的排队任务 -->
+    <select id="selectClaimable" resultType="com.dlp.service.model.task.DownloadTaskEntity">
+        SELECT id,
+               batch_id,
+               url,
+               options_json,
+               status,
+               version
+        FROM download_task
+        WHERE status = 'QUEUED'
+          AND batch_id = #{requestId}
+        ORDER BY created_at,
+                 id
+        LIMIT #{limit}
     </select>
 </mapper>

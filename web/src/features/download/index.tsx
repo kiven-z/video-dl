@@ -3,6 +3,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { PropsWithChildren, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 
 import { Settings } from '../settings/api';
 import { settingQuery } from '../settings/queries';
@@ -56,6 +57,8 @@ interface DownloadPageFormProps {
 }
 
 function DownloadPageForm({ settings, refresh }: DownloadPageFormProps) {
+  const { t } = useTranslation();
+
   const form = useForm({
     resolver: zodResolver(downloadSchema),
     defaultValues: {
@@ -78,14 +81,36 @@ function DownloadPageForm({ settings, refresh }: DownloadPageFormProps) {
   const probeMutation = useMutation(downloadQuery.probe());
   const [selectedUrls, setSelectedUrls] = useState<string[]>([]);
 
+  const submitMutation = useMutation(downloadQuery.submit());
+  const onSubmit = form.handleSubmit((values) => {
+    const { url, ...overrides } = values;
+
+    submitMutation.mutate(
+      {
+        urls: selectedUrls.length > 0 ? selectedUrls : [url],
+        overrides,
+      },
+      {
+        onSuccess: () => {
+          toast.success(t('download.toast.enqueueOk'));
+        },
+        onError: (error) => {
+          toast.error(error instanceof Error ? error.message : t('download.toast.enqueueFailed'));
+        },
+      }
+    );
+  });
+
   return (
     <FormProvider {...form}>
       <DownloadOptions
         refresh={refresh}
+        submitDisabled={submitMutation.isPending}
         onProbe={form.handleSubmit((values) => {
           setSelectedUrls([]);
           probeMutation.mutate({ ...values, extractFlat: 'in_playlist' });
         })}
+        onSubmit={onSubmit}
       />
 
       <ProbeResult

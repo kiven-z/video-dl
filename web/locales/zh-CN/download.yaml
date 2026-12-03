@@ -7,6 +7,7 @@ download:
     placeholder: 输入视频地址
     probe: 解析
     start: 开始解析
+    submit: 提交下载
     required: 请输入地址
   options:
     title: 下载选项

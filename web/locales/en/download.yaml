@@ -7,6 +7,7 @@ download:
     placeholder: Enter a video URL
     probe: Parse
     start: Start parsing
+    submit: Submit download
     required: Enter a URL
   options:
     title: Download options

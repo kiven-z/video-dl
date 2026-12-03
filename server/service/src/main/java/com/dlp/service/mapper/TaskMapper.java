@@ -32,16 +32,16 @@ public interface TaskMapper extends BaseMapper<DownloadTaskEntity> {
 			@Param("query") DownloadTaskQuery query);
 
 	/**
-	 * 获取当前活跃的下载任务数量
-	 * @return 当前活跃的下载任务数量
+	 * 统计占用并发槽的任务数
+	 * @return RUNNING 行数
 	 */
 	@Select("SELECT COUNT(*) FROM download_task WHERE status = 'RUNNING'")
 	long countActive();
 
 	/**
-	 * 获取当前可用的下载任务ID列表
-	 * @param limit 限制数量
-	 * @return 当前可用的下载任务ID列表
+	 * 按创建时间取全局排队任务
+	 * @param limit 最多返回的行数
+	 * @return QUEUED 任务，创建时间早的在前
 	 */
 	List<DownloadTaskEntity> selectQueuedIds(@Param("limit") int limit);
 
@@ -51,5 +51,13 @@ public interface TaskMapper extends BaseMapper<DownloadTaskEntity> {
 	@InterceptorIgnore(blockAttack = "true")
 	@Delete("DELETE FROM download_task")
 	void truncateTable();
+
+	/**
+	 * 按创建时间取指定批次中的排队任务
+	 * @param requestId 批次标识，对应 batch_id
+	 * @param limit 最多返回的行数，即本次空闲槽
+	 * @return 可领取的任务，只含启动进程所需的
+	 */
+	List<DownloadTaskEntity> selectClaimable(@Param("requestId") String requestId, @Param("limit") int limit);
 
 }
