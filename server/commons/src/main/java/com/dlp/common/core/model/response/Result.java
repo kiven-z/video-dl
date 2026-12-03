@@ -7,7 +7,6 @@ import lombok.Setter;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.Map;
 
 /**
  * 通用返回结果
@@ -39,11 +38,6 @@ public class Result<T> implements Serializable {
 	private String error;
 
 	private transient T data;
-
-	/**
-	 * 扩展负载，用于额外元数据（例如 i18n 消息键和参数）
-	 */
-	private transient Map<String, Object> ext;
 
 	private long timestamp = System.currentTimeMillis();
 
