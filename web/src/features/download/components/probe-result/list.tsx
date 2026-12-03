@@ -9,12 +9,12 @@ import z from 'zod';
 
 import { downloadSchema } from '../../downloadSchema';
 import { downloadQuery } from '../../queries';
+import DownloadOptionsSkeleton from '../download-options/skeleton';
 
 import { ItemProbeView, ProbeResultCard } from './list-item';
 
 import NoData from '@/components/empty/no-data';
 import ErrorState from '@/components/error';
-import Loading from '@/components/loading';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ButtonGroup } from '@/components/ui/button-group';
@@ -221,7 +221,7 @@ function PreviewEntry({ entry, playlist }: { entry: ProbeResultData | null; play
   const { t } = useTranslation();
 
   if (entry?.extra?.isPending) {
-    return <Loading />;
+    return <DownloadOptionsSkeleton />;
   }
 
   if (entry?.extra?.isError) {
