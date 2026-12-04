@@ -106,7 +106,7 @@ public class SettingsEntity {
 		settings.setPassword("");
 		settings.setVideoPassword("");
 		settings.setTempDir("");
-		settings.setOutputTemplate("%(playlist_index)02d %(title).80B [%(id)s].%(ext)s");
+		settings.setOutputTemplate("%(title)s.%(ext)s");
 		settings.setArchiveFile("");
 		settings.setConcurrentTasks(1);
 		settings.setConcurrentFragments(4);

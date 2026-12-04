@@ -1,6 +1,6 @@
-import type { Task } from '../types/task';
+import type { Task, TaskStatus } from '../types/task';
 
-import { taskStatuses } from '../constants';
+import { Loader2 } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
 import {
@@ -20,26 +20,32 @@ interface TaskItemProps {
 }
 
 export default function TaskItem({ task }: TaskItemProps) {
-  const status = taskStatuses.find((item) => item.value === task.status);
   const total = task.totalBytes ?? 0;
   const downloaded = task.downloadedBytes ?? 0;
   const progress = total > 0 ? Math.min(100, (downloaded / total) * 100) : undefined;
 
   return (
     <Item>
-      {task.thumbnail && (
-        <ItemMedia variant="image">
-          <img alt="" src={task.thumbnail} />
-        </ItemMedia>
-      )}
+      <ItemMedia className="h-16.25 w-25">
+        <img
+          alt={task.title ?? ''}
+          className="h-full w-full rounded-md object-cover"
+          referrerPolicy="no-referrer"
+          src={task.thumbnail ?? ''}
+        />
+      </ItemMedia>
 
       <ItemContent>
         <ItemTitle>{task.title || task.url || '未命名任务'}</ItemTitle>
-        <ItemDescription>{task.filename || task.url}</ItemDescription>
+
+        <ItemDescription className="flex flex-col gap-1">
+          <span>{task.url}</span>
+          <span> {task.filename}</span>
+        </ItemDescription>
       </ItemContent>
 
       <ItemActions>
-        <Badge variant="secondary">{status?.label ?? task.status}</Badge>
+        <TaskStatusBadge status={task.status} />
       </ItemActions>
 
       {(progress != null || task.error) && (
@@ -59,4 +65,29 @@ export default function TaskItem({ task }: TaskItemProps) {
       )}
     </Item>
   );
+}
+
+interface TaskStatusBadgeProps {
+  status: TaskStatus;
+}
+function TaskStatusBadge({ status }: TaskStatusBadgeProps) {
+  switch (status) {
+    case 'QUEUED':
+      return <Badge variant="outline">排队中</Badge>;
+    case 'RUNNING':
+      return (
+        <Badge variant="secondary">
+          <Loader2 className="h-4 w-4 animate-spin" />
+          下载中...
+        </Badge>
+      );
+    case 'PAUSED':
+      return <Badge className="bg-yellow-500 text-white">暂停中</Badge>;
+    case 'FAILED':
+      return <Badge variant="destructive">下载失败</Badge>;
+    case 'SUCCEEDED':
+      return <Badge>下载成功</Badge>;
+    default:
+      return <Badge variant="secondary">{status}</Badge>;
+  }
 }

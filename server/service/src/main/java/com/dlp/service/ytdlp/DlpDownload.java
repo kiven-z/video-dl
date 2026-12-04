@@ -63,4 +63,26 @@ public class DlpDownload {
 			.toList();
 	}
 
+	public List<String> metadataArguments(String url, SettingsEntity settings) {
+		boolean login = hasText(settings.getUsername()) && hasText(settings.getPassword());
+		return new Arguments(properties.getYtDlp()).flag("-J")
+			.flag("--no-warnings")
+			.flag("--no-playlist")
+			.option("-f", settings.getFormat())
+			.option("--proxy", settings.getProxy())
+			.option("--ffmpeg-location", settings.getFfmpegPath())
+			.option("--cookies", settings.getCookieFile())
+			.option("--cookies-from-browser", settings.getCookiesFromBrowser())
+			.option("--video-password", settings.getVideoPassword())
+			.option("-u", login ? settings.getUsername() : "")
+			.option("-p", login ? settings.getPassword() : "")
+			.option("--js-runtimes", runtime("deno", settings.getDenoPath()))
+			.option("--js-runtimes", runtime("node", settings.getNodePath()))
+			.option("--js-runtimes", runtime("quickjs", settings.getQuickjsPath()))
+			.option("--js-runtimes", runtime("bun", settings.getBunPath()))
+			.flag("--")
+			.argument(url)
+			.toList();
+	}
+
 }

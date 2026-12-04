@@ -19,10 +19,10 @@ export default function TaskPage() {
   const form = useForm({
     resolver: zodResolver(taskSchema),
     defaultValues: {
-      url: '',
+      url: undefined,
       status: [],
-      title: '',
-      filename: '',
+      title: undefined,
+      filename: undefined,
       pageIndex: 1,
       pageSize: 30,
     },

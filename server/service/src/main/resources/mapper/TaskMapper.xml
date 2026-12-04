@@ -47,34 +47,36 @@
         id DESC
     </select>
 
-    <!-- 按创建时间取全局排队任务，不修改状态 -->
-    <select id="selectQueuedIds" resultType="com.dlp.service.model.task.DownloadTaskEntity">
-        SELECT
-        <include refid="taskColumns"/>
-        FROM
-        download_task
-        WHERE
-        status = 'QUEUED'
-        ORDER BY
-        created_at,
-        id
-        LIMIT
-        #{limit}
-    </select>
+    <update id="updateMetadata">
+        UPDATE download_task
+        SET title       = #{title},
+            thumbnail   = #{thumbnail},
+            total_bytes = #{totalBytes},
+            updated_at  = #{updatedAt},
+            version     = version + 1
+        WHERE id = #{id}
+          AND status = 'RUNNING'
+    </update>
 
-    <!-- 按创建时间取指定批次中的排队任务 -->
-    <select id="selectClaimable" resultType="com.dlp.service.model.task.DownloadTaskEntity">
-        SELECT id,
-               batch_id,
-               url,
-               options_json,
-               status,
-               version
-        FROM download_task
-        WHERE status = 'QUEUED'
-          AND batch_id = #{requestId}
-        ORDER BY created_at,
-                 id
-        LIMIT #{limit}
-    </select>
+    <update id="complete">
+        UPDATE download_task
+        SET filename         = #{filename},
+            status           = 'SUCCEEDED',
+            downloaded_bytes = total_bytes,
+            error            = NULL,
+            updated_at       = #{updatedAt},
+            version          = version + 1
+        WHERE id = #{id}
+          AND status = 'RUNNING'
+    </update>
+
+    <update id="fail">
+        UPDATE download_task
+        SET status     = 'FAILED',
+            error      = #{error},
+            updated_at = #{updatedAt},
+            version    = version + 1
+        WHERE id = #{id}
+          AND status = 'RUNNING'
+    </update>
 </mapper>
