@@ -20,6 +20,7 @@
         remark
     </sql>
 
+    <!-- 按条件分页查询任务 -->
     <select id="selectTaskPage" resultType="com.dlp.service.model.task.DownloadTaskVO">
         SELECT
         <include refid="taskColumns"/>
@@ -47,6 +48,45 @@
         id DESC
     </select>
 
+    <!-- 启动时把中断的下载放回队列 -->
+    <update id="requeueInterrupted">
+        UPDATE download_task
+        SET status     = 'QUEUED',
+            updated_at = #{updatedAt},
+            version    = version + 1
+        WHERE status = 'RUNNING'
+    </update>
+
+    <!-- 统计正在下载的任务数 -->
+    <select id="countRunning" resultType="long">
+        SELECT COUNT(*)
+        FROM download_task
+        WHERE status = 'RUNNING'
+    </select>
+
+    <!-- 按创建时间取最早的排队任务 -->
+    <select id="selectQueuedIds" resultType="long">
+        SELECT id
+        FROM download_task
+        WHERE status = 'QUEUED'
+        ORDER BY created_at, id
+        LIMIT #{limit}
+    </select>
+
+    <!-- 把仍在排队的任务标为下载中 -->
+    <update id="markRunning">
+        UPDATE download_task
+        SET status = 'RUNNING',
+        updated_at = #{updatedAt},
+        version = version + 1
+        WHERE status = 'QUEUED'
+        AND id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+    <!-- 写入探测到的标题、封面和总字节 -->
     <update id="updateMetadata">
         UPDATE download_task
         SET title       = #{title},
@@ -58,6 +98,7 @@
           AND status = 'RUNNING'
     </update>
 
+    <!-- 下载成功 -->
     <update id="complete">
         UPDATE download_task
         SET filename         = #{filename},
@@ -70,6 +111,7 @@
           AND status = 'RUNNING'
     </update>
 
+    <!-- 下载失败 -->
     <update id="fail">
         UPDATE download_task
         SET status     = 'FAILED',

@@ -3,6 +3,7 @@ import type { Task, TaskStatus } from '../types/task';
 import { Loader2 } from 'lucide-react';
 
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
   Item,
   ItemActions,
@@ -46,6 +47,10 @@ export default function TaskItem({ task }: TaskItemProps) {
 
       <ItemActions>
         <TaskStatusBadge status={task.status} />
+
+        <div className="flex flex-col gap-2">
+          <TaskAction status={task.status} />
+        </div>
       </ItemActions>
 
       {(progress != null || task.error) && (
@@ -67,10 +72,7 @@ export default function TaskItem({ task }: TaskItemProps) {
   );
 }
 
-interface TaskStatusBadgeProps {
-  status: TaskStatus;
-}
-function TaskStatusBadge({ status }: TaskStatusBadgeProps) {
+function TaskStatusBadge({ status }: { status: TaskStatus }) {
   switch (status) {
     case 'QUEUED':
       return <Badge variant="outline">排队中</Badge>;
@@ -89,5 +91,38 @@ function TaskStatusBadge({ status }: TaskStatusBadgeProps) {
       return <Badge>下载成功</Badge>;
     default:
       return <Badge variant="secondary">{status}</Badge>;
+  }
+}
+
+function TaskAction({ status }: { status: TaskStatus }) {
+  switch (status) {
+    case 'RUNNING':
+      return (
+        <>
+          <Button className="bg-yellow-500 text-white">暂停</Button>
+          <Button variant="destructive">删除</Button>
+        </>
+      );
+    case 'PAUSED':
+      return (
+        <>
+          <Button>继续</Button>
+          <Button variant="destructive">删除</Button>
+        </>
+      );
+    case 'FAILED':
+      return (
+        <>
+          <Button variant="secondary">重试</Button>
+          <Button variant="destructive">删除</Button>
+        </>
+      );
+    case 'QUEUED':
+    case 'SUCCEEDED':
+      return (
+        <>
+          <Button variant="destructive">删除</Button>
+        </>
+      );
   }
 }

@@ -12,6 +12,7 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
 import java.time.Instant;
+import java.util.List;
 
 /**
  * 任务映射器
@@ -36,6 +37,34 @@ public interface TaskMapper extends BaseMapper<DownloadTaskEntity> {
 	@InterceptorIgnore(blockAttack = "true")
 	@Delete("DELETE FROM download_task")
 	void truncateTable();
+
+	/**
+	 * 把中断的下载放回队列
+	 * @param updatedAt 更新时间
+	 * @return 影响行数
+	 */
+	int requeueInterrupted(@Param("updatedAt") Instant updatedAt);
+
+	/**
+	 * 统计正在下载的任务数
+	 * @return RUNNING 行数
+	 */
+	long countRunning();
+
+	/**
+	 * 按创建时间取最早的排队任务
+	 * @param limit 最多返回的行数
+	 * @return QUEUED 任务 id，创建时间早的在前
+	 */
+	List<Long> selectQueuedIds(@Param("limit") int limit);
+
+	/**
+	 * 把仍在排队的任务标为下载中
+	 * @param ids 任务 id
+	 * @param updatedAt 更新时间
+	 * @return 影响行数
+	 */
+	int markRunning(@Param("ids") List<Long> ids, @Param("updatedAt") Instant updatedAt);
 
 	/**
 	 * 写入探测到的标题、封面和总字节
