@@ -1,0 +1,28 @@
+::view-transition-old(.slide) {
+  animation: 300ms ease both slide-down;
+}
+
+::view-transition-new(.slide) {
+  animation: 300ms ease both slide-up;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes slide-down {
+  to {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.slide),
+  ::view-transition-new(.slide) {
+    animation: none;
+  }
+}

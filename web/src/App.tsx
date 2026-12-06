@@ -6,7 +6,7 @@ import { router } from '@/router';
 function App() {
   return (
     <>
-      <RouterProvider router={router} />
+      <RouterProvider future={{ v7_startTransition: true }} router={router} />
       <Toaster position="top-right" />
     </>
   );
