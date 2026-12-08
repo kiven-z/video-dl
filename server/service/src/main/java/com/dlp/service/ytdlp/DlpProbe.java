@@ -21,7 +21,8 @@ public class DlpProbe {
 	private final VideoDlProperties properties;
 
 	public List<String> arguments(ProbeRequest request) {
-		Arguments command = new Arguments(properties.getYtDlp()).flag("-J")
+		CommandBuilder command = CommandBuilder.of(properties.getYtDlp())
+			.flag("-J")
 			.flag("--no-warnings")
 			.option("--cookies", request.getCookieFile())
 			.option("--cookies-from-browser", request.getCookiesFromBrowser())
@@ -34,7 +35,7 @@ public class DlpProbe {
 			command.option("-u", request.getUsername()).option("-p", request.getPassword());
 		}
 
-		return command.flag("--").argument(request.getUrl()).toList();
+		return command.flag("--").flag(request.getUrl()).build();
 	}
 
 }

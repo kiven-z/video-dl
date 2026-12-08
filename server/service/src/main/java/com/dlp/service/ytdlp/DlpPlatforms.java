@@ -18,7 +18,7 @@ public class DlpPlatforms {
 	private final VideoDlProperties properties;
 
 	public List<String> arguments() {
-		return new Arguments(properties.getYtDlp()).flag("--list-extractors").toList();
+		return CommandBuilder.of(properties.getYtDlp()).flag("--list-extractors").build();
 	}
 
 }

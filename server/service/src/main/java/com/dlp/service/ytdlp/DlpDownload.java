@@ -27,7 +27,8 @@ public class DlpDownload {
 	public List<String> arguments(String url, SettingsEntity settings) {
 		boolean subtitles = hasText(settings.getSubtitleLangs());
 		boolean login = hasText(settings.getUsername()) && hasText(settings.getPassword());
-		return new Arguments(properties.getYtDlp()).flag("--no-playlist")
+		return CommandBuilder.of(properties.getYtDlp())
+			.flag("--no-playlist")
 			.flag("--newline")
 			.flag("--progress")
 			.option("--progress-template", "download:%(progress)j")
@@ -59,13 +60,14 @@ public class DlpDownload {
 			.option("--js-runtimes", runtime("quickjs", settings.getQuickjsPath()))
 			.option("--js-runtimes", runtime("bun", settings.getBunPath()))
 			.flag("--")
-			.argument(url)
-			.toList();
+			.flag(url)
+			.build();
 	}
 
 	public List<String> metadataArguments(String url, SettingsEntity settings) {
 		boolean login = hasText(settings.getUsername()) && hasText(settings.getPassword());
-		return new Arguments(properties.getYtDlp()).flag("-J")
+		return CommandBuilder.of(properties.getYtDlp())
+			.flag("-J")
 			.flag("--no-warnings")
 			.flag("--no-playlist")
 			.option("-f", settings.getFormat())
@@ -81,8 +83,8 @@ public class DlpDownload {
 			.option("--js-runtimes", runtime("quickjs", settings.getQuickjsPath()))
 			.option("--js-runtimes", runtime("bun", settings.getBunPath()))
 			.flag("--")
-			.argument(url)
-			.toList();
+			.flag(url)
+			.build();
 	}
 
 }

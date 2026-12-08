@@ -7,8 +7,8 @@ import com.dlp.service.mapper.TaskMapper;
 import com.dlp.service.model.settings.SettingsEntity;
 import com.dlp.service.model.task.DownloadTaskEntity;
 import com.dlp.service.service.SettingsService;
-import com.dlp.service.ytdlp.Arguments;
 import com.dlp.service.ytdlp.DlpDownload;
+import com.dlp.service.ytdlp.ProcessRunner;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
@@ -18,6 +18,7 @@ import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 import tools.jackson.databind.JsonNode;
 
+import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
 
@@ -33,9 +34,13 @@ import static com.dlp.service.model.task.DownloadTaskStatus.RUNNING;
 @Transactional(rollbackFor = Exception.class)
 public class DlpDownloadService {
 
+	private static final Duration METADATA_TIMEOUT = Duration.ofMinutes(2);
+
 	private final TaskMapper taskMapper;
 
 	private final DlpDownload download;
+
+	private final ProcessRunner processRunner;
 
 	private final SettingsService settingsService;
 
@@ -103,15 +108,18 @@ public class DlpDownloadService {
 
 		SettingsEntity settings = JsonSupport.fromJson(task.getOptionsJson(), SettingsEntity.class);
 		try {
-			JsonNode info = JsonSupport
-				.readTree(Arguments.execute(download.metadataArguments(task.getUrl(), settings)));
+			JsonNode info = JsonSupport.readTree(processRunner
+				.runOrThrow(download.metadataArguments(task.getUrl(), settings), METADATA_TIMEOUT, null)
+				.stdout());
 			task.setTitle(info.path("title").asString(null));
 			task.setThumbnail(info.path("thumbnail").asString(null));
 			task.setTotalBytes(info.path("filesize").asLong(info.path("filesize_approx").asLong()));
 			task.setUpdatedAt(Instant.now());
 			taskMapper.updateMetadata(task);
 
-			String output = Arguments.execute(download.arguments(task.getUrl(), settings)).strip();
+			String output = processRunner.runOrThrow(download.arguments(task.getUrl(), settings), null, null)
+				.stdout()
+				.strip();
 			taskMapper.complete(taskId, output.substring(output.lastIndexOf('\n') + 1), Instant.now());
 		}
 		catch (Exception exception) {

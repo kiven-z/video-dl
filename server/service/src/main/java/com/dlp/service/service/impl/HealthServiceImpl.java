@@ -7,11 +7,13 @@ import com.dlp.service.model.health.DependencyCheck;
 import com.dlp.service.model.settings.SettingsEntity;
 import com.dlp.service.service.HealthService;
 import com.dlp.service.service.SettingsService;
-import com.dlp.service.ytdlp.Arguments;
+import com.dlp.service.ytdlp.CommandBuilder;
+import com.dlp.service.ytdlp.ProcessRunner;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.Locale;
 
@@ -24,9 +26,13 @@ import java.util.Locale;
 @Service
 public class HealthServiceImpl implements HealthService {
 
+	private static final Duration VERSION_TIMEOUT = Duration.ofSeconds(10);
+
 	private final VideoDlProperties properties;
 
 	private final SettingsService settingsService;
+
+	private final ProcessRunner processRunner;
 
 	/**
 	 * {@inheritDoc}
@@ -60,7 +66,9 @@ public class HealthServiceImpl implements HealthService {
 			dependencyCheck.setName(dependency.name());
 			dependencyCheck.setPath(path);
 			try {
-				String output = Arguments.execute(new Arguments(path).flag(dependency.getFlag()).toList());
+				String output = processRunner
+					.runOrThrow(CommandBuilder.of(path).flag(dependency.getFlag()).build(), VERSION_TIMEOUT, null)
+					.stdout();
 				dependencyCheck.setVersion(output.lines().findFirst().orElse(null));
 				dependencyCheck.setOk(true);
 				return dependencyCheck;
