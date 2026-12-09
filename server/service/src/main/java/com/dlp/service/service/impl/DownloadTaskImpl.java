@@ -2,7 +2,6 @@ package com.dlp.service.service.impl;
 
 import com.baomidou.mybatisplus.core.toolkit.IdWorker;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
-import com.dlp.common.core.utils.JsonSupport;
 import com.dlp.service.converter.DownloadTaskConverter;
 import com.dlp.service.mapper.TaskMapper;
 import com.dlp.service.model.download.DownloadRequest;
@@ -10,6 +9,7 @@ import com.dlp.service.model.settings.SettingsEntity;
 import com.dlp.service.model.task.DownloadTaskEntity;
 import com.dlp.service.service.DownloadTaskService;
 import com.dlp.service.service.SettingsService;
+import com.dlp.service.support.JsonSupport;
 import com.dlp.service.ytdlp.download.DlpDownloadService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -18,8 +18,8 @@ import org.springframework.util.StringUtils;
 
 import java.util.List;
 
-import static com.dlp.common.core.constants.BatchSizes.SIZE_500;
 import static com.dlp.service.model.task.DownloadTaskStatus.QUEUED;
+import static com.dlp.service.support.BatchSizes.SIZE_500;
 
 /**
  * 下载服务实现

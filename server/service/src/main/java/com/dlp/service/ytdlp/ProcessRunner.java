@@ -3,10 +3,10 @@ package com.dlp.service.ytdlp;
 import com.dlp.service.exception.ExecuteCommandException;
 import jakarta.annotation.PreDestroy;
 import org.springframework.stereotype.Component;
+import org.springframework.util.StringUtils;
 
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.List;
@@ -89,17 +89,6 @@ public final class ProcessRunner {
 		}
 	}
 
-	private static String read(InputStream stream) throws IOException {
-		return new String(stream.readAllBytes(), StandardCharsets.UTF_8);
-	}
-
-	private static String withDetail(String message, String stderr) {
-		if (stderr == null || stderr.isBlank()) {
-			return message;
-		}
-		return message + ": " + stderr.strip();
-	}
-
 	/**
 	 * 执行命令并等到进程结束。没有行回调时，timeout 是整次执行的上限，为空则没有上限，标准输出原样返回。有行回调时，timeout
 	 * 是空闲上限：连续这么久没有新的标准输出就结束进程，并且不缓冲标准输出。
@@ -115,14 +104,16 @@ public final class ProcessRunner {
 		Process process = start(command);
 		AtomicBoolean timedOut = new AtomicBoolean();
 		AtomicLong deadline = new AtomicLong(timeout == null ? Long.MAX_VALUE : System.nanoTime() + timeout.toNanos());
-		Future<String> stderr = io.submit(() -> read(process.getErrorStream()));
+		Future<String> stderr = io
+			.submit(() -> new String(process.getErrorStream().readAllBytes(), StandardCharsets.UTF_8));
 		Future<?> watchdog = timeout == null ? null : io.submit(() -> watch(process, deadline, timedOut));
 		try {
 			String stdout = readStdout(process, onLine, deadline, timeout);
 			int exitCode = process.waitFor();
 			String error = stderr.get();
 			if (timedOut.get() && exitCode != 0) {
-				throw new ExecuteCommandException(withDetail("command timed out", error));
+				throw new ExecuteCommandException(
+						StringUtils.hasText(error) ? "command timed out: " + error.strip() : "command timed out");
 			}
 			return new Result(exitCode, stdout, error);
 		}
@@ -155,8 +146,10 @@ public final class ProcessRunner {
 	public Result runOrThrow(List<String> command, Duration timeout, Consumer<String> onLine) {
 		Result result = run(command, timeout, onLine);
 		if (result.exitCode() != 0) {
-			throw new ExecuteCommandException(
-					withDetail("command exited with code " + result.exitCode(), result.stderr()));
+			String stderr = result.stderr();
+			throw new ExecuteCommandException(StringUtils.hasText(stderr)
+					? "command exited with code " + result.exitCode() + ": " + stderr.strip()
+					: "command exited with code " + result.exitCode());
 		}
 		return result;
 	}

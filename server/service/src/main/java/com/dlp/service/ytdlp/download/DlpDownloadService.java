@@ -1,12 +1,12 @@
 package com.dlp.service.ytdlp.download;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-import com.dlp.common.core.utils.JsonSupport;
 import com.dlp.service.config.DownloadExecutor;
 import com.dlp.service.mapper.TaskMapper;
 import com.dlp.service.model.settings.SettingsEntity;
 import com.dlp.service.model.task.DownloadTaskEntity;
 import com.dlp.service.service.SettingsService;
+import com.dlp.service.support.JsonSupport;
 import com.dlp.service.ytdlp.DlpDownload;
 import com.dlp.service.ytdlp.ProcessRunner;
 import lombok.RequiredArgsConstructor;

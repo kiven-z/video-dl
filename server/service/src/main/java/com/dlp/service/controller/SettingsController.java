@@ -1,6 +1,6 @@
 package com.dlp.service.controller;
 
-import com.dlp.common.core.model.response.Result;
+import com.dlp.service.model.response.Result;
 import com.dlp.service.model.settings.SettingsEntity;
 import com.dlp.service.model.settings.SettingsRequest;
 import com.dlp.service.service.SettingsService;

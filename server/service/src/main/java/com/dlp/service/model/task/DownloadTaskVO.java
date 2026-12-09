@@ -1,6 +1,6 @@
 package com.dlp.service.model.task;
 
-import com.dlp.common.core.model.response.BaseResponse;
+import com.dlp.service.model.response.BaseResponse;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.Setter;

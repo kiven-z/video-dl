@@ -1,12 +1,11 @@
 package com.dlp.service.model.task;
 
-import java.util.List;
-
-import com.dlp.common.core.model.query.PageQueryRequest;
-
+import com.dlp.service.model.page.PageQueryRequest;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.util.List;
 
 /**
  * 下载任务查询

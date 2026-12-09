@@ -17,7 +17,6 @@
     <description>auth-admin</description>
 
     <modules>
-        <module>commons</module>
         <module>service</module>
     </modules>
 

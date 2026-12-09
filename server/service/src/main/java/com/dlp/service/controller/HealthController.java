@@ -1,7 +1,7 @@
 package com.dlp.service.controller;
 
-import com.dlp.common.core.model.response.Result;
 import com.dlp.service.model.health.DependencyCheck;
+import com.dlp.service.model.response.Result;
 import com.dlp.service.service.HealthService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
