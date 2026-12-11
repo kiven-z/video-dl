@@ -4,7 +4,7 @@ import com.dlp.service.model.probe.ProbeRequest;
 import com.dlp.service.service.ProbeService;
 import com.dlp.service.support.JsonSupport;
 import com.dlp.service.ytdlp.ProcessRunner;
-import com.dlp.service.ytdlp.download.DlpProbe;
+import com.dlp.service.ytdlp.command.DlpProbe;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.JsonNode;

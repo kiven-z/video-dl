@@ -2,7 +2,7 @@ package com.dlp.service.service.impl;
 
 import com.dlp.service.service.PlatformService;
 import com.dlp.service.ytdlp.ProcessRunner;
-import com.dlp.service.ytdlp.download.DlpPlatforms;
+import com.dlp.service.ytdlp.command.DlpPlatforms;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;

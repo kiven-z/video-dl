@@ -1,4 +1,4 @@
-package com.dlp.service.ytdlp.download;
+package com.dlp.service.ytdlp;
 
 import com.dlp.service.model.download.YtDlpFileEvent;
 import com.dlp.service.support.JsonSupport;

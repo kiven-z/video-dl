@@ -7,7 +7,7 @@ import com.dlp.service.model.settings.SettingsEntity;
 import com.dlp.service.model.task.DownloadTaskEntity;
 import com.dlp.service.service.SettingsService;
 import com.dlp.service.support.JsonSupport;
-import com.dlp.service.ytdlp.download.DlpDownload;
+import com.dlp.service.ytdlp.command.DlpDownload;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
