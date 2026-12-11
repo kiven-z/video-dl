@@ -6,11 +6,14 @@ import com.dlp.service.model.task.DownloadTaskDetailVO;
 import com.dlp.service.model.task.DownloadTaskQuery;
 import com.dlp.service.model.task.DownloadTaskVO;
 import com.dlp.service.service.TaskService;
+import com.dlp.service.ytdlp.task.TaskProgressHub;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 /**
  * 任务接口
@@ -24,6 +27,8 @@ import org.springframework.web.bind.annotation.*;
 public class TaskController {
 
 	private final TaskService taskService;
+
+	private final TaskProgressHub taskProgress;
 
 	@Operation(summary = "分页查询任务", description = "按条件分页查询下载任务")
 	@GetMapping("/page")
@@ -44,6 +49,13 @@ public class TaskController {
 	public Result<Void> deleteAll() {
 		taskService.deleteAll();
 		return Result.success();
+	}
+
+	@GetMapping(value = "progress", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+	public SseEmitter getProgress() {
+		SseEmitter sseEmitter = new SseEmitter(0L);
+		taskProgress.subscribe(sseEmitter);
+		return sseEmitter;
 	}
 
 }

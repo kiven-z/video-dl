@@ -32,7 +32,9 @@ public class DlpDownload {
 			.flag("--newline")
 			.flag("--progress")
 			.option("--progress-template", "download:%(progress)j")
-			.option("--print", "after_move:filepath")
+			.option("--print",
+					"before_dl:DLP_TOTAL:%(requested_formats.0.filesize,requested_formats.0.filesize_approx|0)s %(requested_formats.1.filesize,requested_formats.1.filesize_approx|0)s")
+			.option("--print", "after_move:DLP_FILE:%(filepath)s")
 			.option("-f", settings.getFormat())
 			.option("--merge-output-format", settings.getMergeOutputFormat())
 			.option("-o", settings.getOutputTemplate())
