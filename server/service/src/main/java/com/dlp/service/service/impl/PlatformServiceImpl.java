@@ -33,7 +33,7 @@ public class PlatformServiceImpl implements PlatformService {
 	 */
 	@Override
 	public List<String> getPlatforms(String keyword) {
-		String output = processRunner.runOrThrow(dlpPlatforms.arguments(), LIST_TIMEOUT, null).stdout();
+		String output = processRunner.run(dlpPlatforms.arguments(), LIST_TIMEOUT);
 		List<String> platforms = output.lines().map(String::trim).filter(StringUtils::hasText).toList();
 		if (!hasText(keyword)) {
 			return platforms;

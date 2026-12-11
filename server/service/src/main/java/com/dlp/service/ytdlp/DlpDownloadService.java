@@ -107,18 +107,15 @@ public class DlpDownloadService {
 
 		SettingsEntity settings = JsonSupport.fromJson(task.getOptionsJson(), SettingsEntity.class);
 		try {
-			JsonNode info = JsonSupport.readTree(processRunner
-				.runOrThrow(download.metadataArguments(task.getUrl(), settings), METADATA_TIMEOUT, null)
-				.stdout());
+			JsonNode info = JsonSupport
+				.readTree(processRunner.run(download.metadataArguments(task.getUrl(), settings), METADATA_TIMEOUT));
 			task.setTitle(info.path("title").asString(null));
 			task.setThumbnail(info.path("thumbnail").asString(null));
 			task.setTotalBytes(info.path("filesize").asLong(info.path("filesize_approx").asLong()));
 			task.setUpdatedAt(Instant.now());
 			taskMapper.updateMetadata(task);
 
-			String output = processRunner.runOrThrow(download.arguments(task.getUrl(), settings), null, null)
-				.stdout()
-				.strip();
+			String output = processRunner.run(download.arguments(task.getUrl(), settings), null).strip();
 			taskMapper.complete(taskId, output.substring(output.lastIndexOf('\n') + 1), Instant.now());
 		}
 		catch (Exception exception) {

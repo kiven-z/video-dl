@@ -1,4 +1,4 @@
-package com.dlp.service.model.download;
+package com.dlp.service.model.download.dlp;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
@@ -11,7 +11,7 @@ import lombok.Setter;
  */
 @Getter
 @Setter
-public class YtDlpFileEvent {
+public class DlpFileEvent {
 
 	private String status;
 

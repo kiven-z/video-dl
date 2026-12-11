@@ -1,21 +1,15 @@
 package com.dlp.service.ytdlp;
 
 import com.dlp.service.exception.ExecuteCommandException;
-import jakarta.annotation.PreDestroy;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 
-import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Consumer;
 
 /**
@@ -26,147 +20,103 @@ import java.util.function.Consumer;
 @Component
 public final class ProcessRunner {
 
-	private final ExecutorService io = Executors.newVirtualThreadPerTaskExecutor();
+	/**
+	 * 执行命令并等到进程结束。timeout 是整次执行的上限，为空则没有上限。
+	 * @param command 命令及参数
+	 * @param timeout 墙钟超时，可以为空
+	 * @return 标准输出
+	 */
+	public String run(List<String> command, Duration timeout) {
+		return run(command, timeout, null);
+	}
 
-	private static Process start(List<String> command) {
-		Process process = null;
+	/**
+	 * 执行命令并等到进程结束。有行回调时，每行去掉首尾空白后交给回调，并且不缓冲标准输出。
+	 * @param command 命令及参数
+	 * @param timeout 墙钟超时，可以为空
+	 * @param onLine 去掉首尾空白后的每一行；为空则只收集标准输出
+	 * @return 标准输出；有行回调时为空字符串
+	 */
+	public String run(List<String> command, Duration timeout, Consumer<String> onLine) {
+		Process process;
 		try {
 			process = new ProcessBuilder(command).start();
 			process.getOutputStream().close();
-			return process;
 		}
 		catch (IOException exception) {
-			if (process != null) {
-				process.destroyForcibly();
-			}
 			throw new ExecuteCommandException("command failed to start", exception);
 		}
-	}
 
-	private static String readStdout(Process process, Consumer<String> onLine, AtomicLong deadline, Duration timeout)
-			throws IOException, InterruptedException {
-		boolean stream = onLine != null;
-		StringBuilder stdout = stream ? null : new StringBuilder();
-		try (BufferedReader reader = process.inputReader(StandardCharsets.UTF_8)) {
-			String raw;
-			while ((raw = reader.readLine()) != null) {
-				if (Thread.currentThread().isInterrupted()) {
-					throw new InterruptedException();
-				}
-				if (stream) {
-					deadline.set(System.nanoTime() + timeout.toNanos());
-					String text = raw.strip();
-					if (!text.isEmpty()) {
-						onLine.accept(text);
-						deadline.set(System.nanoTime() + timeout.toNanos());
-					}
-					continue;
-				}
-				stdout.append(raw).append('\n');
-			}
-		}
-		return stdout == null ? "" : stdout.toString();
-	}
-
-	private static void watch(Process process, AtomicLong deadline, AtomicBoolean timedOut) {
-		try {
-			while (process.isAlive()) {
-				long remaining = deadline.get() - System.nanoTime();
-				if (remaining <= 0) {
-					if (process.isAlive()) {
+		AtomicBoolean timedOut = new AtomicBoolean();
+		Thread limit = null;
+		if (timeout != null) {
+			limit = Thread.ofVirtual().start(() -> {
+				try {
+					if (!process.waitFor(timeout.toMillis(), TimeUnit.MILLISECONDS)) {
 						timedOut.set(true);
 						process.destroyForcibly();
 					}
-					return;
 				}
-				if (process.waitFor(remaining, TimeUnit.NANOSECONDS)) {
-					return;
+				catch (InterruptedException exception) {
+					Thread.currentThread().interrupt();
 				}
-			}
+			});
 		}
-		catch (InterruptedException exception) {
-			Thread.currentThread().interrupt();
-		}
-	}
 
-	/**
-	 * 执行命令并等到进程结束。没有行回调时，timeout 是整次执行的上限，为空则没有上限，标准输出原样返回。有行回调时，timeout
-	 * 是空闲上限：连续这么久没有新的标准输出就结束进程，并且不缓冲标准输出。
-	 * @param command 命令及参数
-	 * @param timeout 墙钟超时或空闲超时；没有行回调时可以为空
-	 * @param onLine 去掉首尾空白后的每一行；为空则只收集标准输出
-	 * @return 退出码、标准输出和标准错误
-	 */
-	public Result run(List<String> command, Duration timeout, Consumer<String> onLine) {
-		if (onLine != null && timeout == null) {
-			throw new IllegalArgumentException("timeout is required when reading line by line");
-		}
-		Process process = start(command);
-		AtomicBoolean timedOut = new AtomicBoolean();
-		AtomicLong deadline = new AtomicLong(timeout == null ? Long.MAX_VALUE : System.nanoTime() + timeout.toNanos());
-		Future<String> stderr = io
-			.submit(() -> new String(process.getErrorStream().readAllBytes(), StandardCharsets.UTF_8));
-		Future<?> watchdog = timeout == null ? null : io.submit(() -> watch(process, deadline, timedOut));
-		try {
-			String stdout = readStdout(process, onLine, deadline, timeout);
-			int exitCode = process.waitFor();
-			String error = stderr.get();
-			if (timedOut.get() && exitCode != 0) {
-				throw new ExecuteCommandException(
-						StringUtils.hasText(error) ? "command timed out: " + error.strip() : "command timed out");
+		StringBuilder error = new StringBuilder();
+		Thread stderr = Thread.ofVirtual().start(() -> {
+			try (var reader = process.errorReader(StandardCharsets.UTF_8)) {
+				for (String line; (line = reader.readLine()) != null;) {
+					error.append(line).append('\n');
+				}
 			}
-			return new Result(exitCode, stdout, error);
-		}
-		catch (RuntimeException exception) {
-			process.destroyForcibly();
-			throw exception;
+			catch (IOException exception) {
+				// 超时杀掉进程时，标准错误流会一起关闭
+			}
+		});
+
+		try (var reader = process.inputReader(StandardCharsets.UTF_8)) {
+			StringBuilder output = new StringBuilder();
+			for (String line; (line = reader.readLine()) != null;) {
+				if (onLine == null) {
+					output.append(line).append('\n');
+					continue;
+				}
+				String text = line.strip();
+				if (!StringUtils.hasText(text)) {
+					continue;
+				}
+				onLine.accept(text);
+			}
+			int code = process.waitFor();
+			stderr.join();
+			String detail = error.toString().strip();
+			if (timedOut.get()) {
+				throw new ExecuteCommandException(
+						detail.isEmpty() ? "command timed out" : "command timed out: " + detail);
+			}
+			if (code != 0) {
+				throw new ExecuteCommandException(detail.isEmpty() ? "command exited with code " + code
+						: "command exited with code " + code + ": " + detail);
+			}
+			return output.toString();
 		}
 		catch (InterruptedException exception) {
-			process.destroyForcibly();
 			Thread.currentThread().interrupt();
 			throw new ExecuteCommandException("command interrupted", exception);
 		}
-		catch (Exception exception) {
-			process.destroyForcibly();
-			throw new ExecuteCommandException("command failed to read output", exception);
+		catch (IOException exception) {
+			throw new ExecuteCommandException(timedOut.get() ? "command timed out" : "command failed to read output",
+					exception);
 		}
 		finally {
-			if (watchdog != null) {
-				watchdog.cancel(true);
+			if (limit != null) {
+				limit.interrupt();
 			}
-			if (!stderr.isDone()) {
-				stderr.cancel(true);
+			if (process.isAlive()) {
+				process.destroyForcibly();
 			}
 		}
-	}
-
-	/**
-	 * 执行命令，退出码非 0 时抛出，消息包含退出码和标准错误
-	 */
-	public Result runOrThrow(List<String> command, Duration timeout, Consumer<String> onLine) {
-		Result result = run(command, timeout, onLine);
-		if (result.exitCode() != 0) {
-			String stderr = result.stderr();
-			throw new ExecuteCommandException(StringUtils.hasText(stderr)
-					? "command exited with code " + result.exitCode() + ": " + stderr.strip()
-					: "command exited with code " + result.exitCode());
-		}
-		return result;
-	}
-
-	@PreDestroy
-	public void shutdown() {
-		io.shutdown();
-	}
-
-	/**
-	 * 一次进程执行的结果。有行回调时标准输出为空字符串。
-	 *
-	 * @param exitCode 进程退出码
-	 * @param stdout 标准输出
-	 * @param stderr 标准错误
-	 */
-	public record Result(int exitCode, String stdout, String stderr) {
 	}
 
 }

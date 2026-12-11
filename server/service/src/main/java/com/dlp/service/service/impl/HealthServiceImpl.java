@@ -66,9 +66,8 @@ public class HealthServiceImpl implements HealthService {
 			dependencyCheck.setName(dependency.name());
 			dependencyCheck.setPath(path);
 			try {
-				String output = processRunner
-					.runOrThrow(CommandBuilder.of(path).flag(dependency.getFlag()).build(), VERSION_TIMEOUT, null)
-					.stdout();
+				String output = processRunner.run(CommandBuilder.of(path).flag(dependency.getFlag()).build(),
+						VERSION_TIMEOUT);
 				dependencyCheck.setVersion(output.lines().findFirst().orElse(null));
 				dependencyCheck.setOk(true);
 				return dependencyCheck;
