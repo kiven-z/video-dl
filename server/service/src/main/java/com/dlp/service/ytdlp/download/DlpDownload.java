@@ -1,7 +1,8 @@
-package com.dlp.service.ytdlp;
+package com.dlp.service.ytdlp.download;
 
 import com.dlp.service.config.VideoDlProperties;
 import com.dlp.service.model.settings.SettingsEntity;
+import com.dlp.service.ytdlp.CommandBuilder;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

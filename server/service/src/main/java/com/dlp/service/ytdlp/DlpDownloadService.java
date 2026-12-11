@@ -1,4 +1,4 @@
-package com.dlp.service.ytdlp.download;
+package com.dlp.service.ytdlp;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.dlp.service.config.DownloadExecutor;
@@ -7,8 +7,7 @@ import com.dlp.service.model.settings.SettingsEntity;
 import com.dlp.service.model.task.DownloadTaskEntity;
 import com.dlp.service.service.SettingsService;
 import com.dlp.service.support.JsonSupport;
-import com.dlp.service.ytdlp.DlpDownload;
-import com.dlp.service.ytdlp.ProcessRunner;
+import com.dlp.service.ytdlp.download.DlpDownload;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;

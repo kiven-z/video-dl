@@ -10,7 +10,7 @@ import com.dlp.service.model.task.DownloadTaskEntity;
 import com.dlp.service.service.DownloadTaskService;
 import com.dlp.service.service.SettingsService;
 import com.dlp.service.support.JsonSupport;
-import com.dlp.service.ytdlp.download.DlpDownloadService;
+import com.dlp.service.ytdlp.DlpDownloadService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
