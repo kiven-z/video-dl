@@ -5,6 +5,7 @@ import DownloadLine from '~icons/ri/download-line';
 import FolderLine from '~icons/ri/folder-line';
 import HeartPulseLine from '~icons/ri/heart-pulse-line';
 import ListCheck from '~icons/ri/list-check';
+import Progress3Line from '~icons/ri/progress-3-line';
 import MoonLine from '~icons/ri/moon-line';
 import Settings3Line from '~icons/ri/settings-3-line';
 import SunLine from '~icons/ri/sun-line';
@@ -20,6 +21,7 @@ export const OFFLINE_ICONS: Record<string, SvgIcon> = {
   'ri:folder-line': FolderLine,
   'ri:heart-pulse-line': HeartPulseLine,
   'ri:list-check': ListCheck,
+  'ri:progress-3-line': Progress3Line,
   'ri:moon-line': MoonLine,
   'ri:settings-3-line': Settings3Line,
   'ri:sun-line': SunLine,

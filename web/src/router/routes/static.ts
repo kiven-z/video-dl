@@ -22,6 +22,12 @@ export const staticRoutes: AppRoute[] = [
     meta: { title: 'routes.task', icon: 'ri:list-check' },
   },
   {
+    name: 'TaskProgress',
+    path: '/progress',
+    component: '/progress/index',
+    meta: { title: 'routes.taskProgress', icon: 'ri:progress-3-line' },
+  },
+  {
     name: 'SupportedPlatforms',
     path: '/platforms',
     component: '/platforms/index',

@@ -1,5 +1,6 @@
 package com.dlp.service.ytdlp.task;
 
+import com.dlp.service.model.task.DownloadTaskEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
@@ -12,7 +13,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 @Component
 public class TaskProgressHub {
 
-	private final Map<Long, TaskProgress> latest = new ConcurrentHashMap<>();
+	private final Map<Long, DownloadTaskEntity> latest = new ConcurrentHashMap<>();
 
 	private final List<SseEmitter> emitters = new CopyOnWriteArrayList<>();
 
@@ -21,15 +22,15 @@ public class TaskProgressHub {
 		emitter.onTimeout(() -> emitters.remove(emitter));
 		emitter.onError(error -> emitters.remove(emitter));
 		emitters.add(emitter);
-		for (TaskProgress progress : latest.values()) {
-			send(emitter, "progress", progress);
+		for (DownloadTaskEntity task : latest.values()) {
+			send(emitter, "progress", task);
 		}
 	}
 
-	public void publish(TaskProgress progress) {
-		latest.put(progress.taskId(), progress);
+	public void publish(DownloadTaskEntity task) {
+		latest.put(task.getId(), task);
 		for (SseEmitter emitter : emitters) {
-			send(emitter, "progress", progress);
+			send(emitter, "progress", task);
 		}
 	}
 
@@ -48,9 +49,6 @@ public class TaskProgressHub {
 			emitter.complete();
 			emitters.remove(emitter);
 		}
-	}
-
-	public record TaskProgress(Long taskId, long downloadedBytes, long totalBytes) {
 	}
 
 }

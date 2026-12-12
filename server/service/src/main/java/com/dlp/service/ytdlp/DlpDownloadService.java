@@ -24,9 +24,7 @@ import java.time.Instant;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
-import java.util.regex.Pattern;
 
 import static com.dlp.service.model.task.DownloadTaskStatus.RUNNING;
 
@@ -41,8 +39,6 @@ import static com.dlp.service.model.task.DownloadTaskStatus.RUNNING;
 public class DlpDownloadService {
 
 	private static final Duration METADATA_TIMEOUT = Duration.ofMinutes(2);
-
-	private static final Pattern NUM = Pattern.compile("\\d+");
 
 	private final TaskMapper taskMapper;
 
@@ -117,12 +113,13 @@ public class DlpDownloadService {
 		}
 
 		SettingsEntity settings = JsonSupport.fromJson(task.getOptionsJson(), SettingsEntity.class);
-		AtomicLong totalBytes = new AtomicLong();
 		Map<String, Long> downloadedByFile = new HashMap<>();
 		AtomicReference<String> filepath = new AtomicReference<>();
 		try {
-			JsonNode info = JsonSupport
-				.readTree(processRunner.run(download.metadataArguments(task.getUrl(), settings), METADATA_TIMEOUT));
+			List<String> command = download.metadataArguments(task.getUrl(), settings);
+			String commandRunResultJson = processRunner.run(command, METADATA_TIMEOUT);
+			JsonNode info = JsonSupport.readTree(commandRunResultJson);
+
 			task.setTitle(info.path("title").asString(null));
 			task.setThumbnail(info.path("thumbnail").asString(null));
 			task.setTotalBytes(info.path("filesize").asLong(info.path("filesize_approx").asLong()));
@@ -131,7 +128,6 @@ public class DlpDownloadService {
 
 			processRunner.run(download.arguments(task.getUrl(), settings), null, line -> {
 				if (line.startsWith("DLP_TOTAL:")) {
-					totalBytes.set(NUM.matcher(line).results().mapToLong(match -> Long.parseLong(match.group())).sum());
 					return;
 				}
 				if (line.startsWith("DLP_FILE:")) {
@@ -144,7 +140,8 @@ public class DlpDownloadService {
 				}
 				downloadedByFile.put(event.getFilename(), event.getDownloadedBytes());
 				long downloaded = downloadedByFile.values().stream().mapToLong(Long::longValue).sum();
-				taskProgressHub.publish(new TaskProgressHub.TaskProgress(taskId, downloaded, totalBytes.get()));
+				task.setDownloadedBytes(downloaded);
+				taskProgressHub.publish(task);
 			});
 			taskMapper.complete(taskId, filepath.get(), Instant.now());
 		}

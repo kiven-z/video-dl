@@ -1,4 +1,4 @@
-import type { Task, TaskStatus } from '../types/task';
+import type { Task, TaskStatus } from './types';
 
 import { Loader2 } from 'lucide-react';
 
@@ -16,11 +16,11 @@ import {
 import { Progress } from '@/components/ui/progress';
 import { formatBytes } from '@/lib/file';
 
-interface TaskItemProps {
+interface ProgressItemProps {
   task: Task;
 }
 
-export default function TaskItem({ task }: TaskItemProps) {
+export default function ProgressItem({ task }: ProgressItemProps) {
   const total = task.totalBytes ?? 0;
   const downloaded = task.downloadedBytes ?? 0;
   const progress = total > 0 ? Math.min(100, (downloaded / total) * 100) : undefined;
@@ -29,10 +29,10 @@ export default function TaskItem({ task }: TaskItemProps) {
     <Item>
       <ItemMedia className="h-16.25 w-25">
         <img
-          alt={task.title ?? ''}
+          alt={task.title ?? undefined}
           className="h-full w-full rounded-md object-cover"
           referrerPolicy="no-referrer"
-          src={task.thumbnail ?? ''}
+          src={task.thumbnail ?? undefined}
         />
       </ItemMedia>
 
@@ -53,21 +53,14 @@ export default function TaskItem({ task }: TaskItemProps) {
         </div>
       </ItemActions>
 
-      {(progress != null || task.error) && (
-        <ItemFooter>
-          <div className="flex min-w-0 flex-1 flex-col gap-1">
-            {progress != null && (
-              <>
-                <Progress value={progress} />
-                <span className="text-xs text-muted-foreground">
-                  {formatBytes(downloaded)} / {formatBytes(total)}
-                </span>
-              </>
-            )}
-            {task.error && <p className="line-clamp-2 text-xs text-destructive">{task.error}</p>}
-          </div>
-        </ItemFooter>
-      )}
+      <ItemFooter>
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          {progress && <Progress value={progress} />}
+          <span className="text-xs text-muted-foreground">
+            {formatBytes(downloaded)} / {total ? formatBytes(total) : '未知'}
+          </span>
+        </div>
+      </ItemFooter>
     </Item>
   );
 }

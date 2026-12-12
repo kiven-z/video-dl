@@ -2,5 +2,6 @@ routes:
   health: 健康检查
   download: 下载
   task: 任务
+  taskProgress: 任务进度
   platforms: 支持平台
   settings: 设置

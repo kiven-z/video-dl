@@ -2,5 +2,6 @@ routes:
   health: Health
   download: Download
   task: Tasks
+  taskProgress: Task progress
   platforms: Supported platforms
   settings: Settings
