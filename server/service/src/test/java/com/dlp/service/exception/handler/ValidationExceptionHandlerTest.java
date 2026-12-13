@@ -1,7 +1,7 @@
 package com.dlp.service.exception.handler;
 
 import com.dlp.service.exception.CommonWebErrorCodes;
-import com.dlp.service.model.response.Result;
+import com.dlp.service.model.base.response.Result;
 import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;

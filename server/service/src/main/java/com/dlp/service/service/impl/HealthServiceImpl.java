@@ -3,7 +3,7 @@ package com.dlp.service.service.impl;
 import com.dlp.service.config.VideoDlProperties;
 import com.dlp.service.exception.ExecuteCommandException;
 import com.dlp.service.model.health.Dependency;
-import com.dlp.service.model.health.DependencyCheck;
+import com.dlp.service.model.health.vo.DependencyCheckVO;
 import com.dlp.service.model.settings.SettingsEntity;
 import com.dlp.service.service.HealthService;
 import com.dlp.service.service.SettingsService;
@@ -38,18 +38,16 @@ public class HealthServiceImpl implements HealthService {
 	 * {@inheritDoc}
 	 */
 	@Override
-	public List<DependencyCheck> check(List<String> names) {
+	public List<DependencyCheckVO> check(List<String> names) {
 		SettingsEntity settings = settingsService.getSettings();
 
-		List<Dependency> selected;
+		// 为空查询全部
+		List<Dependency> selected = names.stream()
+			.map(name -> Dependency.valueOf(name.toUpperCase(Locale.ROOT)))
+			.distinct()
+			.toList();
 		if (CollectionUtils.isEmpty(names)) {
 			selected = List.of(Dependency.values());
-		}
-		else {
-			selected = names.stream()
-				.map(name -> Dependency.valueOf(name.toUpperCase(Locale.ROOT)))
-				.distinct()
-				.toList();
 		}
 
 		return selected.stream().map(dependency -> {
@@ -62,9 +60,10 @@ public class HealthServiceImpl implements HealthService {
 			};
 			String path = dependency.resolve(configured);
 
-			DependencyCheck dependencyCheck = new DependencyCheck();
+			DependencyCheckVO dependencyCheck = new DependencyCheckVO();
 			dependencyCheck.setName(dependency.name());
 			dependencyCheck.setPath(path);
+
 			try {
 				String output = processRunner.run(CommandBuilder.of(path).flag(dependency.getFlag()).build(),
 						VERSION_TIMEOUT);

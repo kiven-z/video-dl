@@ -1,6 +1,6 @@
 package com.dlp.service.model.task;
 
-import com.dlp.service.model.page.PageQueryRequest;
+import com.dlp.service.model.base.page.PageQueryRequest;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.Setter;

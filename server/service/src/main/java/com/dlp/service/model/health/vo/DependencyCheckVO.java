@@ -1,4 +1,4 @@
-package com.dlp.service.model.health;
+package com.dlp.service.model.health.vo;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
@@ -12,7 +12,7 @@ import lombok.Setter;
 @Schema(title = "依赖检测结果")
 @Getter
 @Setter
-public class DependencyCheck {
+public class DependencyCheckVO {
 
 	@Schema(title = "名称")
 	private String name;

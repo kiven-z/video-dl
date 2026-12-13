@@ -1,7 +1,7 @@
 package com.dlp.service.controller;
 
-import com.dlp.service.model.page.PageResponse;
-import com.dlp.service.model.response.Result;
+import com.dlp.service.model.base.page.PageResponse;
+import com.dlp.service.model.base.response.Result;
 import com.dlp.service.model.task.DownloadTaskDetailVO;
 import com.dlp.service.model.task.DownloadTaskQuery;
 import com.dlp.service.model.task.DownloadTaskVO;
@@ -14,6 +14,8 @@ import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
+
+import java.util.List;
 
 /**
  * 任务接口
@@ -49,6 +51,13 @@ public class TaskController {
 	public Result<Void> deleteAll() {
 		taskService.deleteAll();
 		return Result.success();
+	}
+
+	@Operation(summary = "删除当前任务")
+	@DeleteMapping()
+	public Result<String> deleteByIds(List<Long> ids) {
+		taskService.removeByIds(ids);
+		return Result.success("删除成功");
 	}
 
 	@GetMapping(value = "progress", produces = MediaType.TEXT_EVENT_STREAM_VALUE)

@@ -3,7 +3,7 @@ package com.dlp.service.exception.handler;
 import com.dlp.service.exception.BaseExceptionResponseBuilder;
 import com.dlp.service.exception.CommonWebErrorCodes;
 import com.dlp.service.exception.ExecuteCommandException;
-import com.dlp.service.model.response.Result;
+import com.dlp.service.model.base.response.Result;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

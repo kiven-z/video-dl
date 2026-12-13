@@ -1,14 +1,14 @@
 package com.dlp.service.model.health;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import org.springframework.util.StringUtils;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
 
 @Getter
-@RequiredArgsConstructor
+@AllArgsConstructor
 public enum Dependency {
 
 	FFMPEG("ffmpeg", "-version"),

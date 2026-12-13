@@ -1,7 +1,7 @@
 package com.dlp.service.service;
 
 import com.baomidou.mybatisplus.spring.service.IService;
-import com.dlp.service.model.page.PageResponse;
+import com.dlp.service.model.base.page.PageResponse;
 import com.dlp.service.model.task.DownloadTaskDetailVO;
 import com.dlp.service.model.task.DownloadTaskEntity;
 import com.dlp.service.model.task.DownloadTaskQuery;

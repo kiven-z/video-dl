@@ -1,4 +1,4 @@
-package com.dlp.service.model;
+package com.dlp.service.model.base.entity;
 
 import com.baomidou.mybatisplus.annotation.*;
 import lombok.Getter;
@@ -45,7 +45,7 @@ public class BaseEntity implements Serializable {
 	private Long version;
 
 	/**
-	 * 备注
+	 * 备注 d
 	 */
 	private String remark;
 

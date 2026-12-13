@@ -1,4 +1,4 @@
-package com.dlp.service.model.response;
+package com.dlp.service.model.base.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

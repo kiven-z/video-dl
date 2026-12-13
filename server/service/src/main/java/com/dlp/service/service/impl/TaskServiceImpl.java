@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.dlp.service.converter.DownloadTaskConverter;
 import com.dlp.service.mapper.TaskMapper;
-import com.dlp.service.model.page.PageResponse;
+import com.dlp.service.model.base.page.PageResponse;
 import com.dlp.service.model.task.DownloadTaskDetailVO;
 import com.dlp.service.model.task.DownloadTaskEntity;
 import com.dlp.service.model.task.DownloadTaskQuery;

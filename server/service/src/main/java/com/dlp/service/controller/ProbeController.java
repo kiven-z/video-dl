@@ -1,7 +1,7 @@
 package com.dlp.service.controller;
 
+import com.dlp.service.model.base.response.Result;
 import com.dlp.service.model.probe.ProbeRequest;
-import com.dlp.service.model.response.Result;
 import com.dlp.service.service.ProbeService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;

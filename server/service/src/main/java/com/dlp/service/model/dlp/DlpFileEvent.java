@@ -1,4 +1,4 @@
-package com.dlp.service.model.download.dlp;
+package com.dlp.service.model.dlp;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
