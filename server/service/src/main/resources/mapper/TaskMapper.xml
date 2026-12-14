@@ -1,31 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.dlp.service.mapper.TaskMapper">
+<mapper namespace="com.dlp.service.demo.task.mapper.TaskMapper">
 
     <sql id="taskColumns">
-        id,
-        batch_id,
-        url,
-        title,
-        thumbnail,
-        filename,
-        status,
-        error,
-        downloaded_bytes,
-        total_bytes,
-        created_at,
-        updated_at,
-        version,
-        remark
+        id, batch_id, url, title, thumbnail, filename, status, error, downloaded_bytes, total_bytes,
+        created_at, updated_at, version, remark
     </sql>
 
     <!-- 按条件分页查询任务 -->
-    <select id="selectTaskPage" resultType="com.dlp.service.model.task.DownloadTaskVO">
-        SELECT
-        <include refid="taskColumns"/>
-        FROM
-        download_task
+    <select id="selectTaskPage" resultType="com.dlp.service.demo.task.model.vo.DownloadTaskVO">
+        SELECT <include refid="taskColumns"/>
+        FROM download_task
         <where>
             <if test="query.url != null and query.url != ''">
                 AND url LIKE '%' || #{query.url} || '%'
@@ -43,17 +29,16 @@
                 AND filename LIKE '%' || #{query.filename} || '%'
             </if>
         </where>
-        ORDER BY
-        created_at DESC,
-        id DESC
+        ORDER BY created_at DESC,
+            id DESC
     </select>
 
     <!-- 启动时把中断的下载放回队列 -->
     <update id="requeueInterrupted">
         UPDATE download_task
-        SET status     = 'QUEUED',
+        SET status = 'QUEUED',
             updated_at = #{updatedAt},
-            version    = version + 1
+            version = version + 1
         WHERE status = 'RUNNING'
     </update>
 
@@ -69,7 +54,8 @@
         SELECT id
         FROM download_task
         WHERE status = 'QUEUED'
-        ORDER BY created_at, id
+        ORDER BY created_at,
+            id
         LIMIT #{limit}
     </select>
 
@@ -77,10 +63,10 @@
     <update id="markRunning">
         UPDATE download_task
         SET status = 'RUNNING',
-        updated_at = #{updatedAt},
-        version = version + 1
+            updated_at = #{updatedAt},
+            version = version + 1
         WHERE status = 'QUEUED'
-        AND id IN
+            AND id IN
         <foreach collection="ids" item="id" open="(" separator="," close=")">
             #{id}
         </foreach>
@@ -89,36 +75,36 @@
     <!-- 写入探测到的标题、封面和总字节 -->
     <update id="updateMetadata">
         UPDATE download_task
-        SET title       = #{title},
-            thumbnail   = #{thumbnail},
+        SET title = #{title},
+            thumbnail = #{thumbnail},
             total_bytes = #{totalBytes},
-            updated_at  = #{updatedAt},
-            version     = version + 1
+            updated_at = #{updatedAt},
+            version = version + 1
         WHERE id = #{id}
-          AND status = 'RUNNING'
+            AND status = 'RUNNING'
     </update>
 
     <!-- 下载成功 -->
     <update id="complete">
         UPDATE download_task
-        SET filename         = #{filename},
-            status           = 'SUCCEEDED',
+        SET filename = #{filename},
+            status = 'SUCCEEDED',
             downloaded_bytes = total_bytes,
-            error            = NULL,
-            updated_at       = #{updatedAt},
-            version          = version + 1
+            error = NULL,
+            updated_at = #{updatedAt},
+            version = version + 1
         WHERE id = #{id}
-          AND status = 'RUNNING'
+            AND status = 'RUNNING'
     </update>
 
     <!-- 下载失败 -->
     <update id="fail">
         UPDATE download_task
-        SET status     = 'FAILED',
-            error      = #{error},
+        SET status = 'FAILED',
+            error = #{error},
             updated_at = #{updatedAt},
-            version    = version + 1
+            version = version + 1
         WHERE id = #{id}
-          AND status = 'RUNNING'
+            AND status = 'RUNNING'
     </update>
 </mapper>

@@ -1,6 +1,6 @@
 package com.dlp.service.config;
 
-import com.dlp.service.model.settings.SettingsEntity;
+import com.dlp.service.demo.settings.model.entity.SettingsEntity;
 import com.dlp.service.service.SettingsService;
 import jakarta.annotation.PreDestroy;
 import org.springframework.context.event.EventListener;

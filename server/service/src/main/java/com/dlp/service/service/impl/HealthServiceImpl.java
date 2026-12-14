@@ -1,14 +1,14 @@
 package com.dlp.service.service.impl;
 
 import com.dlp.service.config.VideoDlProperties;
-import com.dlp.service.exception.ExecuteCommandException;
-import com.dlp.service.model.health.Dependency;
-import com.dlp.service.model.health.vo.DependencyCheckVO;
-import com.dlp.service.model.settings.SettingsEntity;
+import com.dlp.service.demo.settings.model.entity.SettingsEntity;
+import com.dlp.service.demo.ytdlp.command.CommandBuilder;
+import com.dlp.service.demo.ytdlp.exception.ExecuteCommandException;
+import com.dlp.service.demo.ytdlp.process.ProcessRunner;
+import com.dlp.service.model.enums.health.HealthDependency;
+import com.dlp.service.model.vo.health.HealthCheckVO;
 import com.dlp.service.service.HealthService;
 import com.dlp.service.service.SettingsService;
-import com.dlp.service.ytdlp.ProcessRunner;
-import com.dlp.service.ytdlp.command.CommandBuilder;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
@@ -38,16 +38,16 @@ public class HealthServiceImpl implements HealthService {
 	 * {@inheritDoc}
 	 */
 	@Override
-	public List<DependencyCheckVO> check(List<String> names) {
+	public List<HealthCheckVO> check(List<String> names) {
 		SettingsEntity settings = settingsService.getSettings();
 
 		// 为空查询全部
-		List<Dependency> selected = names.stream()
-			.map(name -> Dependency.valueOf(name.toUpperCase(Locale.ROOT)))
+		List<HealthDependency> selected = names.stream()
+			.map(name -> HealthDependency.valueOf(name.toUpperCase(Locale.ROOT)))
 			.distinct()
 			.toList();
 		if (CollectionUtils.isEmpty(names)) {
-			selected = List.of(Dependency.values());
+			selected = List.of(HealthDependency.values());
 		}
 
 		return selected.stream().map(dependency -> {
@@ -60,7 +60,7 @@ public class HealthServiceImpl implements HealthService {
 			};
 			String path = dependency.resolve(configured);
 
-			DependencyCheckVO dependencyCheck = new DependencyCheckVO();
+			HealthCheckVO dependencyCheck = new HealthCheckVO();
 			dependencyCheck.setName(dependency.name());
 			dependencyCheck.setPath(path);
 

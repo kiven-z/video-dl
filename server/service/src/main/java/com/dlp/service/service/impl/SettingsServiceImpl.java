@@ -2,9 +2,9 @@ package com.dlp.service.service.impl;
 
 import com.dlp.service.config.DownloadExecutor;
 import com.dlp.service.config.VideoDlProperties;
-import com.dlp.service.converter.SettingsConverter;
-import com.dlp.service.model.settings.SettingsEntity;
-import com.dlp.service.model.settings.SettingsRequest;
+import com.dlp.service.demo.settings.converter.SettingsConverter;
+import com.dlp.service.demo.settings.model.entity.SettingsEntity;
+import com.dlp.service.demo.settings.model.request.SettingsRequest;
 import com.dlp.service.service.SettingsService;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.io.FileUtils;

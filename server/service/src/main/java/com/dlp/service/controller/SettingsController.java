@@ -1,8 +1,8 @@
 package com.dlp.service.controller;
 
-import com.dlp.service.model.base.response.Result;
-import com.dlp.service.model.settings.SettingsEntity;
-import com.dlp.service.model.settings.SettingsRequest;
+import com.dlp.service.common.model.response.Result;
+import com.dlp.service.demo.settings.model.entity.SettingsEntity;
+import com.dlp.service.demo.settings.model.request.SettingsRequest;
 import com.dlp.service.service.SettingsService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
