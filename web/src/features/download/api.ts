@@ -3,7 +3,8 @@ import type { ProbeRequest, ProbeResult } from '@/features/download/types/probe'
 
 import { api } from '@/lib/api/client';
 
-interface DownloadOverrides {
+interface DownloadRequest {
+  urls: string[];
   saveDir?: string;
   format?: string;
   mergeOutputFormat?: string;
@@ -15,11 +16,6 @@ interface DownloadOverrides {
   username?: string;
   password?: string;
   videoPassword?: string;
-}
-
-interface DownloadRequest {
-  urls: string[];
-  overrides: DownloadOverrides;
 }
 
 /**
@@ -41,4 +37,4 @@ async function submit(body: DownloadRequest): Promise<null> {
 }
 
 export { probe, submit };
-export type { DownloadOverrides, DownloadRequest, ProbeRequest, ProbeResult };
+export type { DownloadRequest, ProbeRequest, ProbeResult };

@@ -1,7 +1,7 @@
 package com.dlp.service.controller;
 
-import com.dlp.service.model.base.response.Result;
-import com.dlp.service.model.download.DownloadRequest;
+import com.dlp.service.common.model.response.ApiResponse;
+import com.dlp.service.model.request.download.DownloadRequest;
 import com.dlp.service.service.DownloadTaskService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -27,9 +27,9 @@ public class DownloadController {
 
 	@Operation(summary = "提交下载", description = "按 URL 创建下载任务后立即返回")
 	@PostMapping
-	public Result<Void> submit(@RequestBody @Valid DownloadRequest request) {
+	public ApiResponse<Void> submit(@RequestBody @Valid DownloadRequest request) {
 		downloadTaskService.submit(request);
-		return Result.success();
+		return ApiResponse.success();
 	}
 
 }

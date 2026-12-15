@@ -83,12 +83,12 @@ function DownloadPageForm({ settings, refresh }: DownloadPageFormProps) {
 
   const submitMutation = useMutation(downloadQuery.submit());
   const onSubmit = form.handleSubmit((values) => {
-    const { url, ...overrides } = values;
+    const { url, ...options } = values;
 
     submitMutation.mutate(
       {
         urls: selectedUrls.length > 0 ? selectedUrls : [url],
-        overrides,
+        ...options,
       },
       {
         onSuccess: () => {
