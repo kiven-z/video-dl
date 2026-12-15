@@ -1,6 +1,6 @@
 package com.dlp.service.converter;
 
-import com.dlp.service.model.dto.settings.SettingsDTO;
+import com.dlp.service.model.dto.SettingsDTO;
 import com.dlp.service.model.po.SettingsPO;
 import com.dlp.service.model.request.SettingsRequest;
 import org.mapstruct.Mapper;

@@ -1,6 +1,6 @@
 package com.dlp.service.service;
 
-import com.dlp.service.model.vo.health.HealthCheckResponse;
+import com.dlp.service.model.response.HealthCheckResponse;
 
 import java.util.List;
 

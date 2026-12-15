@@ -3,7 +3,7 @@ package com.dlp.service.service.impl;
 import com.dlp.service.config.DownloadExecutor;
 import com.dlp.service.config.VideoDlProperties;
 import com.dlp.service.converter.SettingsConverter;
-import com.dlp.service.model.dto.settings.SettingsDTO;
+import com.dlp.service.model.dto.SettingsDTO;
 import com.dlp.service.model.po.SettingsPO;
 import com.dlp.service.model.request.SettingsRequest;
 import com.dlp.service.service.SettingsService;

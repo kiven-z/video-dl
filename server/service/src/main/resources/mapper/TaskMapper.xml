@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.dlp.service.demo.task.mapper.TaskMapper">
+<mapper namespace="com.dlp.service.mapper.TaskMapper">
 
     <sql id="taskColumns">
         id, batch_id, url, title, thumbnail, filename, status, error, downloaded_bytes, total_bytes,
@@ -9,7 +9,7 @@
     </sql>
 
     <!-- 按条件分页查询任务 -->
-    <select id="selectTaskPage" resultType="com.dlp.service.demo.task.model.vo.DownloadTaskVO">
+    <select id="selectTaskPage" resultType="com.dlp.service.model.response.download.DownloadTaskResponse">
         SELECT <include refid="taskColumns"/>
         FROM download_task
         <where>

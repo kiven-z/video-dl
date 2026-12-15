@@ -1,4 +1,4 @@
-package com.dlp.service.model.dto.settings;
+package com.dlp.service.model.dto;
 
 import com.dlp.service.common.model.response.BaseResponse;
 import io.swagger.v3.oas.annotations.media.Schema;

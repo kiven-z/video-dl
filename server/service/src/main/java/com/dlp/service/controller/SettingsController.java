@@ -2,7 +2,7 @@ package com.dlp.service.controller;
 
 import com.dlp.service.common.model.response.ApiResponse;
 import com.dlp.service.model.request.SettingsRequest;
-import com.dlp.service.model.dto.settings.SettingsDTO;
+import com.dlp.service.model.dto.SettingsDTO;
 import com.dlp.service.service.SettingsService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;

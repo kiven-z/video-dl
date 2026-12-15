@@ -1,4 +1,4 @@
-package com.dlp.service.model.vo.health;
+package com.dlp.service.model.response;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
