@@ -9,7 +9,7 @@ import com.dlp.service.model.request.DownloadRequest;
 import com.dlp.service.model.response.download.DownloadTaskDetailResponse;
 import com.dlp.service.model.response.download.DownloadTaskResponse;
 import com.dlp.service.service.TaskService;
-import com.dlp.service.supports.TaskProgressHub;
+import com.dlp.service.support.TaskProgressHub;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;

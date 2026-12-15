@@ -1,9 +1,9 @@
 package com.dlp.service.service.impl;
 
 import com.dlp.service.common.support.JsonSupport;
+import com.dlp.service.common.support.process.CommandBuilder;
+import com.dlp.service.common.support.process.ProcessRunner;
 import com.dlp.service.config.VideoDlProperties;
-import com.dlp.service.demo.ytdlp.command.CommandBuilder;
-import com.dlp.service.demo.ytdlp.process.ProcessRunner;
 import com.dlp.service.model.request.ProbeRequest;
 import com.dlp.service.service.ProbeService;
 import lombok.RequiredArgsConstructor;

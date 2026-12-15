@@ -1,9 +1,9 @@
 package com.dlp.service.service.impl;
 
+import com.dlp.service.common.exception.ExecuteCommandException;
+import com.dlp.service.common.support.process.CommandBuilder;
+import com.dlp.service.common.support.process.ProcessRunner;
 import com.dlp.service.config.VideoDlProperties;
-import com.dlp.service.demo.ytdlp.command.CommandBuilder;
-import com.dlp.service.demo.ytdlp.exception.ExecuteCommandException;
-import com.dlp.service.demo.ytdlp.process.ProcessRunner;
 import com.dlp.service.model.dto.SettingsDTO;
 import com.dlp.service.model.enums.health.HealthDependency;
 import com.dlp.service.model.response.HealthCheckResponse;
