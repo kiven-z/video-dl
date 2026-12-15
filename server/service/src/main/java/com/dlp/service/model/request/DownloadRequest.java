@@ -1,4 +1,4 @@
-package com.dlp.service.model.request.download;
+package com.dlp.service.model.request;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Min;

@@ -1,7 +1,7 @@
 package com.dlp.service.controller;
 
 import com.dlp.service.common.model.response.ApiResponse;
-import com.dlp.service.model.request.download.DownloadRequest;
+import com.dlp.service.model.request.DownloadRequest;
 import com.dlp.service.service.DownloadTaskService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;

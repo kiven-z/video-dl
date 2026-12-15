@@ -1,6 +1,6 @@
 package com.dlp.service.controller;
 
-import com.dlp.service.model.base.response.Result;
+import com.dlp.service.common.model.response.ApiResponse;
 import com.dlp.service.service.PlatformService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -27,9 +27,10 @@ public class PlatformController {
 
 	@Operation(summary = "获取平台列表", description = "获取平台列表")
 	@GetMapping("list")
-	public Result<List<String>> getPlatforms(@RequestParam(required = false) String keyword) {
+	public ApiResponse<List<String>> getPlatforms(@RequestParam(required = false) String keyword) {
 		List<String> platforms = platformService.getPlatforms(keyword);
-		return Result.success(platforms);
+		return ApiResponse.success(platforms);
+
 	}
 
 }

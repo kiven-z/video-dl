@@ -8,7 +8,7 @@ import com.dlp.service.demo.task.mapper.TaskMapper;
 import com.dlp.service.demo.task.model.po.DownloadTaskPO;
 import com.dlp.service.demo.ytdlp.service.DlpDownloadService;
 import com.dlp.service.model.dto.settings.SettingsDTO;
-import com.dlp.service.model.request.download.DownloadRequest;
+import com.dlp.service.model.request.DownloadRequest;
 import com.dlp.service.service.DownloadTaskService;
 import com.dlp.service.service.SettingsService;
 import lombok.RequiredArgsConstructor;

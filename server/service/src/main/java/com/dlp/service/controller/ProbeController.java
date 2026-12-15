@@ -1,7 +1,7 @@
 package com.dlp.service.controller;
 
-import com.dlp.service.model.base.response.Result;
-import com.dlp.service.model.probe.ProbeRequest;
+import com.dlp.service.common.model.response.ApiResponse;
+import com.dlp.service.model.request.ProbeRequest;
 import com.dlp.service.service.ProbeService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -28,10 +28,10 @@ public class ProbeController {
 
 	@Operation(summary = "探测 URL", description = "同步返回 yt-dlp 元数据，播放列表是否只列出条目由 extractFlat 决定")
 	@PostMapping
-	public Result<JsonNode> probe(@RequestBody @Valid ProbeRequest request) {
+	public ApiResponse<JsonNode> probe(@RequestBody @Valid ProbeRequest request) {
 		JsonNode result = probeService.probe(request);
 
-		return Result.success(result);
+		return ApiResponse.success(result);
 	}
 
 }

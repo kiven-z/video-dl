@@ -2,7 +2,7 @@ package com.dlp.service.service;
 
 import com.baomidou.mybatisplus.spring.service.IService;
 import com.dlp.service.demo.task.model.po.DownloadTaskPO;
-import com.dlp.service.model.request.download.DownloadRequest;
+import com.dlp.service.model.request.DownloadRequest;
 
 /**
  * 下载服务
