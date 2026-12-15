@@ -42,12 +42,12 @@ public class HealthServiceImpl implements HealthService {
 		SettingsDTO settings = settingsService.getSettings();
 
 		// 为空查询全部
-		List<HealthDependency> selected = names.stream()
-			.map(name -> HealthDependency.valueOf(name.toUpperCase(Locale.ROOT)))
-			.distinct()
-			.toList();
-		if (CollectionUtils.isEmpty(names)) {
-			selected = List.of(HealthDependency.values());
+		List<HealthDependency> selected = List.of(HealthDependency.values());
+		if (!CollectionUtils.isEmpty(names)) {
+			selected = names.stream()
+				.map(name -> HealthDependency.valueOf(name.toUpperCase(Locale.ROOT)))
+				.distinct()
+				.toList();
 		}
 
 		return selected.stream().map(dependency -> {

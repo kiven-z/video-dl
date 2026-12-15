@@ -7,6 +7,11 @@ import org.springframework.util.StringUtils;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+/**
+ * 健康检查依赖
+ *
+ * @author Kiven
+ */
 @Getter
 @AllArgsConstructor
 public enum HealthDependency {

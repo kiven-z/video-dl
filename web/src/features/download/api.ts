@@ -31,7 +31,7 @@ async function probe(body: ProbeRequest): Promise<ProbeResult> {
  * 按 URL 创建下载任务
  */
 async function submit(body: DownloadRequest): Promise<null> {
-  const { data } = await api.post<ApiResponse<null>>('/download', body);
+  const { data } = await api.post<ApiResponse<null>>('/task', body);
 
   return data.data;
 }
