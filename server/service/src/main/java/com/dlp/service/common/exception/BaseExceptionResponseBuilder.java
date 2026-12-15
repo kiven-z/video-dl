@@ -1,6 +1,6 @@
 package com.dlp.service.common.exception;
 
-import com.dlp.service.common.model.response.Result;
+import com.dlp.service.common.model.response.ApiResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,10 +24,11 @@ public abstract class BaseExceptionResponseBuilder {
 	 * @param message 消息
 	 * @return 响应实体
 	 */
-	protected ResponseEntity<Result<Object>> respond(HttpStatus status, Integer code, String error, String message) {
+	protected ResponseEntity<ApiResponse<Object>> respond(HttpStatus status, Integer code, String error,
+			String message) {
 		int finalCode = Objects.requireNonNullElse(code, status.value());
 		String finalMessage = StringUtils.hasText(message) ? message : status.getReasonPhrase();
-		return ResponseEntity.status(status).body(Result.error(finalCode, error, finalMessage));
+		return ResponseEntity.status(status).body(ApiResponse.error(finalCode, error, finalMessage));
 	}
 
 	/**
@@ -40,7 +41,7 @@ public abstract class BaseExceptionResponseBuilder {
 	 * @param logMessage 日志消息
 	 * @return 响应实体
 	 */
-	protected ResponseEntity<Result<Object>> warn(HttpStatus status, Integer code, String error, String message,
+	protected ResponseEntity<ApiResponse<Object>> warn(HttpStatus status, Integer code, String error, String message,
 			Throwable exception, String logMessage) {
 		log.warn("{}: {}", logMessage, exception.getMessage(), exception);
 		return respond(status, code, error, message);
@@ -56,7 +57,7 @@ public abstract class BaseExceptionResponseBuilder {
 	 * @param logMessage 日志消息
 	 * @return 响应实体
 	 */
-	protected ResponseEntity<Result<Object>> error(HttpStatus status, Integer code, String error, String message,
+	protected ResponseEntity<ApiResponse<Object>> error(HttpStatus status, Integer code, String error, String message,
 			Throwable exception, String logMessage) {
 		log.error("{}: {}", logMessage, exception.getMessage(), exception);
 		return respond(status, code, error, message);

@@ -1,6 +1,6 @@
 package com.dlp.service.controller;
 
-import com.dlp.service.common.model.response.Result;
+import com.dlp.service.common.model.response.ApiResponse;
 import com.dlp.service.demo.settings.model.entity.SettingsEntity;
 import com.dlp.service.demo.settings.model.request.SettingsRequest;
 import com.dlp.service.service.SettingsService;
@@ -25,30 +25,30 @@ public class SettingsController {
 
 	@Operation(summary = "获取默认设置", description = "获取服务的默认设置")
 	@GetMapping("/defaults")
-	public Result<SettingsEntity> getDefaultSettings() {
+	public ApiResponse<SettingsEntity> getDefaultSettings() {
 		SettingsEntity defaultSettings = settingsService.defaultSettings();
-		return Result.success(defaultSettings);
+		return ApiResponse.success(defaultSettings);
 	}
 
 	@Operation(summary = "更新默认设置", description = "更新服务的默认设置")
 	@PutMapping("/defaults")
-	public Result<String> updateDefaultSettings() {
+	public ApiResponse<String> updateDefaultSettings() {
 		settingsService.updateDefaultSettings();
-		return Result.success();
+		return ApiResponse.success();
 	}
 
 	@Operation(summary = "更新设置", description = "更新服务的设置")
 	@PutMapping()
-	public Result<SettingsEntity> updateSettings(@Validated @RequestBody SettingsRequest settingsRequest) {
+	public ApiResponse<SettingsEntity> updateSettings(@Validated @RequestBody SettingsRequest settingsRequest) {
 		SettingsEntity settingsEntity = settingsService.updateSettings(settingsRequest);
-		return Result.success(settingsEntity);
+		return ApiResponse.success(settingsEntity);
 	}
 
 	@Operation(summary = "获取设置", description = "获取服务的设置")
 	@GetMapping
-	public Result<SettingsEntity> getSettings() {
+	public ApiResponse<SettingsEntity> getSettings() {
 		SettingsEntity settings = settingsService.getSettings();
-		return Result.success(settings);
+		return ApiResponse.success(settings);
 	}
 
 }

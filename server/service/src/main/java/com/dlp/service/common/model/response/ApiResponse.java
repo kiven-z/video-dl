@@ -18,7 +18,7 @@ import java.io.Serializable;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class Result<T> implements Serializable {
+public class ApiResponse<T> implements Serializable {
 
 	/**
 	 * 全项目统一的业务成功码（与 HTTP 2xx 配合使用；失败码由各模块枚举定义，非 0）
@@ -41,10 +41,10 @@ public class Result<T> implements Serializable {
 
 	private long timestamp = System.currentTimeMillis();
 
-	protected static <T> Result<T> build(T data) {
-		Result<T> result = new Result<>();
-		result.setData(data);
-		return result;
+	protected static <T> ApiResponse<T> build(T data) {
+		ApiResponse<T> response = new ApiResponse<>();
+		response.setData(data);
+		return response;
 	}
 
 	/**
@@ -54,26 +54,26 @@ public class Result<T> implements Serializable {
 	 * @param message 消息
 	 * @return 返回体
 	 */
-	public static <T> Result<T> build(T body, Integer code, String message) {
-		Result<T> result = build(body);
-		result.setCode(code);
-		result.setMessage(message);
-		result.setData(body);
-		return result;
+	public static <T> ApiResponse<T> build(T body, Integer code, String message) {
+		ApiResponse<T> response = build(body);
+		response.setCode(code);
+		response.setMessage(message);
+		response.setData(body);
+		return response;
 	}
 
 	/**
 	 * 业务成功，携带数据
 	 * @param data 数据
 	 */
-	public static <T> Result<T> success(T data) {
+	public static <T> ApiResponse<T> success(T data) {
 		return build(data, SUCCESS_CODE, "success");
 	}
 
 	/**
 	 * 无负载的业务成功
 	 */
-	public static <T> Result<T> success() {
+	public static <T> ApiResponse<T> success() {
 		return build(null, SUCCESS_CODE, "success");
 	}
 
@@ -82,15 +82,15 @@ public class Result<T> implements Serializable {
 	 * @param data 返回体
 	 * @param message 提示信息
 	 */
-	public static <T> Result<T> success(T data, String message) {
+	public static <T> ApiResponse<T> success(T data, String message) {
 		return build(data, SUCCESS_CODE, message);
 	}
 
 	/**
 	 * 失败，不设置状态码和消息
 	 */
-	public static <T> Result<T> error() {
-		return Result.build(null);
+	public static <T> ApiResponse<T> error() {
+		return ApiResponse.build(null);
 	}
 
 	/**
@@ -99,7 +99,7 @@ public class Result<T> implements Serializable {
 	 * @param code 状态码
 	 * @param message 消息
 	 */
-	public static <T> Result<T> error(T data, Integer code, String message) {
+	public static <T> ApiResponse<T> error(T data, Integer code, String message) {
 		return build(data, code, message);
 	}
 
@@ -108,7 +108,7 @@ public class Result<T> implements Serializable {
 	 * @param data 数据
 	 * @param message 消息
 	 */
-	public static <T> Result<T> error(T data, String message) {
+	public static <T> ApiResponse<T> error(T data, String message) {
 		return build(data, 500, message);
 	}
 
@@ -117,7 +117,7 @@ public class Result<T> implements Serializable {
 	 * @param code 状态码
 	 * @param message 消息
 	 */
-	public static <T> Result<T> error(Integer code, String message) {
+	public static <T> ApiResponse<T> error(Integer code, String message) {
 		return build(null, code, message);
 	}
 
@@ -127,17 +127,17 @@ public class Result<T> implements Serializable {
 	 * @param error 稳定错误标识
 	 * @param message 消息
 	 */
-	public static <T> Result<T> error(Integer code, String error, String message) {
-		Result<T> result = build(null, code, message);
-		result.setError(error);
-		return result;
+	public static <T> ApiResponse<T> error(Integer code, String error, String message) {
+		ApiResponse<T> response = build(null, code, message);
+		response.setError(error);
+		return response;
 	}
 
 	/**
 	 * 失败，自定义消息（状态码 500）
 	 * @param message 消息
 	 */
-	public static <T> Result<T> error(String message) {
+	public static <T> ApiResponse<T> error(String message) {
 		return build(null, 500, message);
 	}
 

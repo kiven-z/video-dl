@@ -3,7 +3,7 @@ package com.dlp.service.common.exception.handler;
 import com.dlp.service.common.exception.BaseExceptionResponseBuilder;
 import com.dlp.service.common.exception.CommonWebErrorCodes;
 import com.dlp.service.common.exception.ExceptionCauseUtil;
-import com.dlp.service.common.model.response.Result;
+import com.dlp.service.common.model.response.ApiResponse;
 import jakarta.validation.ConstraintViolationException;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.core.Ordered;
@@ -43,7 +43,7 @@ public class ValidationExceptionHandler extends BaseExceptionResponseBuilder {
 	 * @return 响应实体
 	 */
 	@ExceptionHandler(BindException.class)
-	public ResponseEntity<@NotNull Result<Object>> handleBindException(BindException exception) {
+	public ResponseEntity<@NotNull ApiResponse<Object>> handleBindException(BindException exception) {
 		// Spring 绑定阶段类型转换失败时的错误码
 		String typeMismatch = "typeMismatch";
 
@@ -75,7 +75,7 @@ public class ValidationExceptionHandler extends BaseExceptionResponseBuilder {
 	 * @return 响应实体
 	 */
 	@ExceptionHandler(MethodArgumentTypeMismatchException.class)
-	public ResponseEntity<Result<Object>> handleMethodArgumentTypeMismatch(
+	public ResponseEntity<ApiResponse<Object>> handleMethodArgumentTypeMismatch(
 			MethodArgumentTypeMismatchException exception) {
 		return validationFailed(exception.getName() + ": " + INVALID_VALUE_FORMAT, exception);
 	}
@@ -86,7 +86,7 @@ public class ValidationExceptionHandler extends BaseExceptionResponseBuilder {
 	 * @return 响应实体
 	 */
 	@ExceptionHandler({ ServletRequestBindingException.class, })
-	public ResponseEntity<Result<Object>> handleServletRequestBinding(ServletRequestBindingException exception) {
+	public ResponseEntity<ApiResponse<Object>> handleServletRequestBinding(ServletRequestBindingException exception) {
 		String details;
 		if (exception instanceof MissingServletRequestParameterException missingParam) {
 			details = missingParam.getParameterName() + ": required";
@@ -103,7 +103,7 @@ public class ValidationExceptionHandler extends BaseExceptionResponseBuilder {
 	 * @return 响应实体
 	 */
 	@ExceptionHandler(ConstraintViolationException.class)
-	public ResponseEntity<Result<Object>> handleConstraintViolation(ConstraintViolationException exception) {
+	public ResponseEntity<ApiResponse<Object>> handleConstraintViolation(ConstraintViolationException exception) {
 		String details = exception.getConstraintViolations()
 			.stream()
 			.map(v -> v.getPropertyPath() + ": " + v.getMessage())
@@ -118,7 +118,7 @@ public class ValidationExceptionHandler extends BaseExceptionResponseBuilder {
 	 * @return 响应实体
 	 */
 	@ExceptionHandler(HttpMessageNotReadableException.class)
-	public ResponseEntity<Result<Object>> handleHttpMessageNotReadable(HttpMessageNotReadableException exception) {
+	public ResponseEntity<ApiResponse<Object>> handleHttpMessageNotReadable(HttpMessageNotReadableException exception) {
 		Throwable root = ExceptionCauseUtil.rootCause(exception);
 		String rootName = root != null ? root.getClass().getSimpleName() : "Unknown";
 
@@ -137,7 +137,7 @@ public class ValidationExceptionHandler extends BaseExceptionResponseBuilder {
 	/**
 	 * 构建 400 校验失败响应
 	 */
-	private ResponseEntity<Result<Object>> validationFailed(String details, Throwable exception) {
+	private ResponseEntity<ApiResponse<Object>> validationFailed(String details, Throwable exception) {
 		String validationFailedPrefix = "Validation failed: ";
 
 		return warn(HttpStatus.BAD_REQUEST, 400, CommonWebErrorCodes.VALIDATION_FAILED,

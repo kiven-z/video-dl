@@ -1,7 +1,7 @@
 package com.dlp.service.common.exception.handler;
 
 import com.dlp.service.common.exception.CommonWebErrorCodes;
-import com.dlp.service.common.model.response.Result;
+import com.dlp.service.common.model.response.ApiResponse;
 import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -41,7 +41,7 @@ class ValidationExceptionHandlerTest {
 	void handleBindException_typeMismatchLong_returnsInvalidValueFormatMessage() {
 		BindException exception = bindExceptionWithTypeMismatch();
 
-		ResponseEntity<@NotNull Result<Object>> response = handler.handleBindException(exception);
+		ResponseEntity<@NotNull ApiResponse<Object>> response = handler.handleBindException(exception);
 
 		assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
 		assertNotNull(response.getBody());
@@ -62,7 +62,7 @@ class ValidationExceptionHandlerTest {
 		MethodParameter parameter = new MethodParameter(endpoint, 0);
 		MethodArgumentNotValidException exception = new MethodArgumentNotValidException(parameter, bindingResult);
 
-		ResponseEntity<@NotNull Result<Object>> response = handler.handleBindException(exception);
+		ResponseEntity<@NotNull ApiResponse<Object>> response = handler.handleBindException(exception);
 
 		assertEquals(CommonWebErrorCodes.VALIDATION_FAILED, Objects.requireNonNull(response.getBody()).getError());
 		assertEquals("Validation failed: jobId: invalid value format", response.getBody().getMessage());
@@ -74,7 +74,7 @@ class ValidationExceptionHandlerTest {
 		MethodArgumentTypeMismatchException exception = new MethodArgumentTypeMismatchException("abc", Long.class,
 				"jobId", null, null);
 
-		ResponseEntity<@NotNull Result<Object>> response = handler.handleMethodArgumentTypeMismatch(exception);
+		ResponseEntity<@NotNull ApiResponse<Object>> response = handler.handleMethodArgumentTypeMismatch(exception);
 
 		assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
 		assertNotNull(response.getBody());
@@ -88,7 +88,7 @@ class ValidationExceptionHandlerTest {
 		MissingServletRequestParameterException exception = new MissingServletRequestParameterException("taskType",
 				"String");
 
-		ResponseEntity<@NotNull Result<Object>> response = handler.handleServletRequestBinding(exception);
+		ResponseEntity<@NotNull ApiResponse<Object>> response = handler.handleServletRequestBinding(exception);
 
 		assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
 		assertNotNull(response.getBody());
@@ -106,7 +106,7 @@ class ValidationExceptionHandlerTest {
 				"must not be blank"));
 		BindException exception = new BindException(bindingResult);
 
-		ResponseEntity<@NotNull Result<Object>> response = handler.handleBindException(exception);
+		ResponseEntity<@NotNull ApiResponse<Object>> response = handler.handleBindException(exception);
 
 		assertEquals(CommonWebErrorCodes.VALIDATION_FAILED, Objects.requireNonNull(response.getBody()).getError());
 		assertEquals("Validation failed: name: must not be blank", response.getBody().getMessage());

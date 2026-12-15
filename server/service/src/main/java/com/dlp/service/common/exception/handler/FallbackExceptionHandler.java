@@ -2,7 +2,7 @@ package com.dlp.service.common.exception.handler;
 
 import com.dlp.service.common.exception.BaseExceptionResponseBuilder;
 import com.dlp.service.common.exception.CommonWebErrorCodes;
-import com.dlp.service.common.model.response.Result;
+import com.dlp.service.common.model.response.ApiResponse;
 import jakarta.servlet.ServletException;
 import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NotNull;
@@ -33,7 +33,7 @@ public class FallbackExceptionHandler extends BaseExceptionResponseBuilder {
 		.compile("Request method '(.*?)' is not supported");
 
 	@ExceptionHandler({ ServletException.class, Exception.class })
-	public ResponseEntity<@NotNull Result<Object>> handleAny(Exception exception) {
+	public ResponseEntity<@NotNull ApiResponse<Object>> handleAny(Exception exception) {
 		// 静态资源不存在是客户端路径错误，按 404 返回
 		if (exception instanceof NoResourceFoundException noResourceFoundException) {
 			log.debug("Static resource not found: {}", noResourceFoundException.getResourcePath());

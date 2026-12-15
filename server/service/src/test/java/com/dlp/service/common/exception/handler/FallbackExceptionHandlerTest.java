@@ -1,7 +1,7 @@
 package com.dlp.service.common.exception.handler;
 
 import com.dlp.service.common.exception.CommonWebErrorCodes;
-import com.dlp.service.common.model.response.Result;
+import com.dlp.service.common.model.response.ApiResponse;
 import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -26,7 +26,7 @@ class FallbackExceptionHandlerTest {
 	@Test
 	@DisplayName("未捕获异常返回 INTERNAL_ERROR，不泄露异常原文")
 	void handleAny_unhandled_returnsInternalError() {
-		ResponseEntity<@NotNull Result<Object>> response = handler
+		ResponseEntity<@NotNull ApiResponse<Object>> response = handler
 			.handleAny(new RuntimeException("secret stack detail"));
 
 		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR);
@@ -44,7 +44,7 @@ class FallbackExceptionHandlerTest {
 				"/.well-known/appspecific/com.chrome.devtools.json",
 				".well-known/appspecific/com.chrome.devtools.json");
 
-		ResponseEntity<@NotNull Result<Object>> response = handler.handleAny(exception);
+		ResponseEntity<@NotNull ApiResponse<Object>> response = handler.handleAny(exception);
 
 		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
 		assertThat(response.getBody()).isNotNull();
@@ -59,7 +59,7 @@ class FallbackExceptionHandlerTest {
 	void handleAny_methodNotSupported_returnsMethodNotAllowed() {
 		HttpRequestMethodNotSupportedException exception = new HttpRequestMethodNotSupportedException("DELETE");
 
-		ResponseEntity<@NotNull Result<Object>> response = handler.handleAny(exception);
+		ResponseEntity<@NotNull ApiResponse<Object>> response = handler.handleAny(exception);
 
 		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.METHOD_NOT_ALLOWED);
 		assertThat(response.getBody()).isNotNull();

@@ -3,7 +3,7 @@ package com.dlp.service.common.exception.handler;
 import com.dlp.service.common.exception.BaseExceptionResponseBuilder;
 import com.dlp.service.common.exception.CommonWebErrorCodes;
 import com.dlp.service.common.exception.ExceptionCauseUtil;
-import com.dlp.service.common.model.response.Result;
+import com.dlp.service.common.model.response.ApiResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.ibatis.exceptions.PersistenceException;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
@@ -46,7 +46,7 @@ public class MyBatisDatabaseExceptionHandler extends BaseExceptionResponseBuilde
 	 * @return 响应实体
 	 */
 	@ExceptionHandler(PersistenceException.class)
-	public ResponseEntity<Result<Object>> handlePersistenceException(PersistenceException exception) {
+	public ResponseEntity<ApiResponse<Object>> handlePersistenceException(PersistenceException exception) {
 		return handleDatabaseThrowable(exception, "MyBatis PersistenceException");
 	}
 
@@ -54,7 +54,7 @@ public class MyBatisDatabaseExceptionHandler extends BaseExceptionResponseBuilde
 	 * 处理Spring DataAccessException异常
 	 */
 	@ExceptionHandler({ DataAccessException.class })
-	public ResponseEntity<Result<Object>> handleDataAccess(DataAccessException exception) {
+	public ResponseEntity<ApiResponse<Object>> handleDataAccess(DataAccessException exception) {
 		return handleDatabaseThrowable(exception, "Spring DataAccessException");
 	}
 
@@ -64,7 +64,7 @@ public class MyBatisDatabaseExceptionHandler extends BaseExceptionResponseBuilde
 	 * @param logTag 日志标签
 	 * @return 响应实体
 	 */
-	protected ResponseEntity<Result<Object>> handleDatabaseThrowable(Throwable exception, String logTag) {
+	protected ResponseEntity<ApiResponse<Object>> handleDatabaseThrowable(Throwable exception, String logTag) {
 		SQLException sqlException = ExceptionCauseUtil.firstSqlException(exception);
 		if (sqlException == null) {
 			return error(HttpStatus.INTERNAL_SERVER_ERROR, 500, CommonWebErrorCodes.DATABASE_UNAVAILABLE,
@@ -80,7 +80,7 @@ public class MyBatisDatabaseExceptionHandler extends BaseExceptionResponseBuilde
 	 * @param logTag 日志标签
 	 * @return 响应实体
 	 */
-	protected ResponseEntity<Result<Object>> handleSqlException(SQLException sqlException, Throwable wrapper,
+	protected ResponseEntity<ApiResponse<Object>> handleSqlException(SQLException sqlException, Throwable wrapper,
 			String logTag) {
 		String message = sqlException.getMessage();
 		if (StringUtils.hasText(message)) {

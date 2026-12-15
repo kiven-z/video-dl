@@ -1,7 +1,7 @@
 package com.dlp.service.common.exception.handler;
 
 import com.dlp.service.common.exception.CommonWebErrorCodes;
-import com.dlp.service.common.model.response.Result;
+import com.dlp.service.common.model.response.ApiResponse;
 import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -29,7 +29,7 @@ class MyBatisDatabaseExceptionHandlerTest {
 		DataAccessException exception = new DataAccessException("connection refused") {
 		};
 
-		ResponseEntity<@NotNull Result<Object>> response = handler.handleDataAccess(exception);
+		ResponseEntity<@NotNull ApiResponse<Object>> response = handler.handleDataAccess(exception);
 
 		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR);
 		assertThat(response.getBody()).isNotNull();
@@ -46,7 +46,7 @@ class MyBatisDatabaseExceptionHandlerTest {
 		DataAccessException exception = new DataAccessException("sql", sqlException) {
 		};
 
-		ResponseEntity<@NotNull Result<Object>> response = handler.handleDataAccess(exception);
+		ResponseEntity<@NotNull ApiResponse<Object>> response = handler.handleDataAccess(exception);
 
 		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.PAYLOAD_TOO_LARGE);
 		assertThat(response.getBody()).isNotNull();
@@ -62,7 +62,7 @@ class MyBatisDatabaseExceptionHandlerTest {
 		DataAccessException exception = new DataAccessException("sql", sqlException) {
 		};
 
-		ResponseEntity<@NotNull Result<Object>> response = handler.handleDataAccess(exception);
+		ResponseEntity<@NotNull ApiResponse<Object>> response = handler.handleDataAccess(exception);
 
 		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.CONFLICT);
 		assertThat(response.getBody()).isNotNull();
@@ -79,7 +79,7 @@ class MyBatisDatabaseExceptionHandlerTest {
 		DataAccessException exception = new DataAccessException("sql", sqlException) {
 		};
 
-		ResponseEntity<@NotNull Result<Object>> response = handler.handleDataAccess(exception);
+		ResponseEntity<@NotNull ApiResponse<Object>> response = handler.handleDataAccess(exception);
 
 		assertThat(response.getStatusCode()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR);
 		assertThat(response.getBody()).isNotNull();

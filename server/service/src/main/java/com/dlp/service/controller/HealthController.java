@@ -1,6 +1,6 @@
 package com.dlp.service.controller;
 
-import com.dlp.service.common.model.response.Result;
+import com.dlp.service.common.model.response.ApiResponse;
 import com.dlp.service.model.vo.health.HealthCheckVO;
 import com.dlp.service.service.HealthService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -34,15 +34,15 @@ public class HealthController {
 
 	@Operation(summary = "接口健康检查", description = "检查接口是否运行")
 	@GetMapping("/api/health")
-	public Result<String> apiHealth() {
-		return Result.success("ok");
+	public ApiResponse<String> apiHealth() {
+		return ApiResponse.success("ok");
 	}
 
 	@Operation(summary = "依赖检测", description = "不传 names 时检测全部，传入时只检测指定项")
 	@GetMapping("/api/health/dependencies")
-	public Result<List<HealthCheckVO>> dependenciesHealth(@RequestParam(required = false) List<String> names) {
+	public ApiResponse<List<HealthCheckVO>> dependenciesHealth(@RequestParam(required = false) List<String> names) {
 		List<HealthCheckVO> list = healthService.check(names);
-		return Result.success(list);
+		return ApiResponse.success(list);
 	}
 
 }
