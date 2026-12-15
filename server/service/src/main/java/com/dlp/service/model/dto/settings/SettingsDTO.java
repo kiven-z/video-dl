@@ -1,4 +1,4 @@
-package com.dlp.service.model.settings;
+package com.dlp.service.model.dto.settings;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
@@ -12,7 +12,7 @@ import lombok.Setter;
 @Schema(title = "设置", description = "下载设置")
 @Getter
 @Setter
-public class SettingsEntity {
+public class SettingsDTO {
 
 	@Schema(title = "保存目录", description = "完成后文件的保存目录")
 	private String saveDir;
@@ -88,35 +88,5 @@ public class SettingsEntity {
 
 	@Schema(title = "代理", description = "空表示不使用代理")
 	private String proxy;
-
-	public static SettingsEntity defaults(String saveDir) {
-		SettingsEntity settings = new SettingsEntity();
-		settings.setSaveDir(saveDir);
-		settings.setFormat("bv*+ba/b");
-		settings.setMergeOutputFormat("mp4");
-		settings.setAudioCodec("");
-		settings.setIncludeAutoSubtitles(false);
-		settings.setEmbedSubtitles(true);
-		settings.setEmbedThumbnail(true);
-		settings.setSubtitleLangs("zh.*,en.*");
-		settings.setRateLimitKbps(0);
-		settings.setCookieFile("");
-		settings.setCookiesFromBrowser("");
-		settings.setUsername("");
-		settings.setPassword("");
-		settings.setVideoPassword("");
-		settings.setTempDir("");
-		settings.setOutputTemplate("%(title).150B [%(id)s].%(ext)s");
-		settings.setArchiveFile("");
-		settings.setConcurrentTasks(1);
-		settings.setConcurrentFragments(4);
-		settings.setFfmpegPath("");
-		settings.setDenoPath("");
-		settings.setNodePath("");
-		settings.setBunPath("");
-		settings.setQuickjsPath("");
-		settings.setProxy("");
-		return settings;
-	}
 
 }

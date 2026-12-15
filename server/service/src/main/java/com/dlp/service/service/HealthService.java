@@ -1,6 +1,6 @@
 package com.dlp.service.service;
 
-import com.dlp.service.model.vo.health.HealthCheckVO;
+import com.dlp.service.model.vo.health.HealthCheckResponse;
 
 import java.util.List;
 
@@ -16,6 +16,6 @@ public interface HealthService {
 	 * @param names 依赖名称列表
 	 * @return 依赖检查结果列表
 	 */
-	List<HealthCheckVO> check(List<String> names);
+	List<HealthCheckResponse> check(List<String> names);
 
 }

@@ -2,9 +2,10 @@ package com.dlp.service.service.impl;
 
 import com.dlp.service.config.DownloadExecutor;
 import com.dlp.service.config.VideoDlProperties;
-import com.dlp.service.demo.settings.converter.SettingsConverter;
-import com.dlp.service.demo.settings.model.entity.SettingsEntity;
+import com.dlp.service.converter.SettingsConverter;
+import com.dlp.service.demo.settings.model.po.SettingsPO;
 import com.dlp.service.demo.settings.model.request.SettingsRequest;
+import com.dlp.service.model.dto.settings.SettingsDTO;
 import com.dlp.service.service.SettingsService;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.io.FileUtils;
@@ -37,8 +38,9 @@ public class SettingsServiceImpl implements SettingsService {
 	 * {@inheritDoc}
 	 */
 	@Override
-	public SettingsEntity defaultSettings() {
-		return SettingsEntity.defaults(properties.getDownloadDir());
+	public SettingsDTO defaultSettings() {
+		SettingsPO defaults = SettingsPO.defaults(properties.getDownloadDir());
+		return SettingsConverter.INSTANCE.toDTO(defaults);
 	}
 
 	/**
@@ -46,7 +48,7 @@ public class SettingsServiceImpl implements SettingsService {
 	 */
 	@Override
 	public void updateDefaultSettings() {
-		SettingsEntity defaults = SettingsEntity.defaults(properties.getDownloadDir());
+		SettingsPO defaults = SettingsPO.defaults(properties.getDownloadDir());
 		write(defaults);
 	}
 
@@ -54,23 +56,24 @@ public class SettingsServiceImpl implements SettingsService {
 	 * {@inheritDoc}
 	 */
 	@Override
-	public SettingsEntity updateSettings(SettingsRequest request) {
-		SettingsEntity settings = SettingsConverter.INSTANCE.toEntity(request);
+	public SettingsDTO updateSettings(SettingsRequest request) {
+		SettingsPO settings = SettingsConverter.INSTANCE.toPO(request);
 		write(settings);
-		return settings;
+		return SettingsConverter.INSTANCE.toDTO(settings);
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	@Override
-	public SettingsEntity getSettings() {
+	public SettingsDTO getSettings() {
 		Path path = settingsPath();
 		if (Files.notExists(path)) {
 			return defaultSettings();
 		}
 		try {
-			return jsonMapper.readValue(path.toFile(), SettingsEntity.class);
+			SettingsPO settings = jsonMapper.readValue(path.toFile(), SettingsPO.class);
+			return SettingsConverter.INSTANCE.toDTO(settings);
 		}
 		catch (JacksonException e) {
 			throw new IllegalStateException("Failed to read settings", e);
@@ -81,14 +84,15 @@ public class SettingsServiceImpl implements SettingsService {
 	 * 把设置写入文件
 	 * @param settings 设置
 	 */
-	private void write(SettingsEntity settings) {
+	private void write(SettingsPO settings) {
 		Path path = settingsPath();
 		Path temporary = path.resolveSibling("settings.json.tmp");
 		try {
 			FileUtils.forceMkdirParent(path.toFile());
 			jsonMapper.writeValue(temporary.toFile(), settings);
 			Files.move(temporary, path, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-			eventPublisher.publishEvent(new DownloadExecutor.SettingsSaved(settings));
+			SettingsDTO dto = SettingsConverter.INSTANCE.toDTO(settings);
+			eventPublisher.publishEvent(new DownloadExecutor.SettingsSaved(dto));
 		}
 		catch (IOException | JacksonException e) {
 			throw new IllegalStateException("Failed to write settings", e);

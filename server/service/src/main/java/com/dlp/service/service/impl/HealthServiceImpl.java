@@ -1,12 +1,12 @@
 package com.dlp.service.service.impl;
 
 import com.dlp.service.config.VideoDlProperties;
-import com.dlp.service.demo.settings.model.entity.SettingsEntity;
 import com.dlp.service.demo.ytdlp.command.CommandBuilder;
 import com.dlp.service.demo.ytdlp.exception.ExecuteCommandException;
 import com.dlp.service.demo.ytdlp.process.ProcessRunner;
+import com.dlp.service.model.dto.settings.SettingsDTO;
 import com.dlp.service.model.enums.health.HealthDependency;
-import com.dlp.service.model.vo.health.HealthCheckVO;
+import com.dlp.service.model.vo.health.HealthCheckResponse;
 import com.dlp.service.service.HealthService;
 import com.dlp.service.service.SettingsService;
 import lombok.RequiredArgsConstructor;
@@ -38,8 +38,8 @@ public class HealthServiceImpl implements HealthService {
 	 * {@inheritDoc}
 	 */
 	@Override
-	public List<HealthCheckVO> check(List<String> names) {
-		SettingsEntity settings = settingsService.getSettings();
+	public List<HealthCheckResponse> check(List<String> names) {
+		SettingsDTO settings = settingsService.getSettings();
 
 		// 为空查询全部
 		List<HealthDependency> selected = names.stream()
@@ -60,13 +60,13 @@ public class HealthServiceImpl implements HealthService {
 			};
 			String path = dependency.resolve(configured);
 
-			HealthCheckVO dependencyCheck = new HealthCheckVO();
+			HealthCheckResponse dependencyCheck = new HealthCheckResponse();
 			dependencyCheck.setName(dependency.name());
 			dependencyCheck.setPath(path);
 
 			try {
-				String output = processRunner.run(CommandBuilder.of(path).flag(dependency.getFlag()).build(),
-						VERSION_TIMEOUT);
+				List<String> commandBuild = CommandBuilder.of(path).flag(dependency.getFlag()).build();
+				String output = processRunner.run(commandBuild, VERSION_TIMEOUT);
 				dependencyCheck.setVersion(output.lines().findFirst().orElse(null));
 				dependencyCheck.setOk(true);
 				return dependencyCheck;

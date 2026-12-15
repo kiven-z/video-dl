@@ -1,7 +1,8 @@
 package com.dlp.service.converter;
 
-import com.dlp.service.model.settings.SettingsEntity;
-import com.dlp.service.model.settings.SettingsRequest;
+import com.dlp.service.demo.settings.model.po.SettingsPO;
+import com.dlp.service.demo.settings.model.request.SettingsRequest;
+import com.dlp.service.model.dto.settings.SettingsDTO;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
 
@@ -16,10 +17,17 @@ public interface SettingsConverter {
 	SettingsConverter INSTANCE = Mappers.getMapper(SettingsConverter.class);
 
 	/**
-	 * 请求转实体
+	 * 请求转持久化对象
 	 * @param request 请求
-	 * @return 实体
+	 * @return 持久化对象
 	 */
-	SettingsEntity toEntity(SettingsRequest request);
+	SettingsPO toPO(SettingsRequest request);
+
+	/**
+	 * 持久化对象转传输对象
+	 * @param po 持久化对象
+	 * @return 传输对象
+	 */
+	SettingsDTO toDTO(SettingsPO po);
 
 }

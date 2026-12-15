@@ -1,6 +1,6 @@
 package com.dlp.service.config;
 
-import com.dlp.service.demo.settings.model.entity.SettingsEntity;
+import com.dlp.service.model.dto.settings.SettingsDTO;
 import com.dlp.service.service.SettingsService;
 import jakarta.annotation.PreDestroy;
 import org.springframework.context.event.EventListener;
@@ -54,7 +54,7 @@ public class DownloadExecutor {
 		executor.shutdown();
 	}
 
-	public record SettingsSaved(SettingsEntity settings) {
+	public record SettingsSaved(SettingsDTO settings) {
 	}
 
 }

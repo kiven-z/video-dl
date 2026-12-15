@@ -12,7 +12,7 @@ import lombok.Setter;
 @Schema(title = "依赖检测结果")
 @Getter
 @Setter
-public class HealthCheckVO {
+public class HealthCheckResponse {
 
 	@Schema(title = "名称")
 	private String name;
