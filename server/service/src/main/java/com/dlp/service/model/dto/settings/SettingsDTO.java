@@ -1,5 +1,6 @@
 package com.dlp.service.model.dto.settings;
 
+import com.dlp.service.common.model.response.BaseResponse;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.Setter;
@@ -12,7 +13,7 @@ import lombok.Setter;
 @Schema(title = "设置", description = "下载设置")
 @Getter
 @Setter
-public class SettingsDTO {
+public class SettingsDTO extends BaseResponse {
 
 	@Schema(title = "保存目录", description = "完成后文件的保存目录")
 	private String saveDir;

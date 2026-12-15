@@ -69,45 +69,17 @@ Response，直接使用 DTO 作为返回。
 | HTTP 输出与 DTO 完全一致，且没有独立边界需求 | 允许直接复用 DTO |
 
 - 使用 `Request` 并不强制要求使用 `Response`，但这组命名更直观、统一。
-- 如果团队选择 VO 表示 View Object，也可以统一使用 `Request + VO`。
+- 如果选择 VO 表示 View Object，也可以统一使用 `Request + VO`。
 - **项目统一选择一套命名，不应由不同开发者随意选择。**
 
-## 规定对象在各层之间如何流转
+## 各层职责流转
 
 > [!NOTE]
-> Service 可以调用其他 Service。跨模块调用必须依赖目标模块公开的 Service 接口，参数及返回值使用 DTO、Query
-或明确的基础类型，不得依赖目标模块的 Mapper、ServiceImpl 和持久化对象。模块内部可按需使用 PO、Entity，但不得将其无意暴露为跨模块契约。跨模块
-DTO 由提供方维护，业务规则由所属模块负责，模块依赖不得形成循环。
-
-### 推荐标准路径
-
-```mermaid
-flowchart TD
-    A[HTTP 请求] --> B[Request / Query]
-    B --> C[Controller]
-    C --> D[DTO / Query]
-    D --> E[Service]
-    E --> F[PO / 查询投影 DTO]
-    F --> G[Mapper]
-    G --> H[(数据库)]
-```
-
-### 返回方向
-
-```mermaid
-flowchart TD
-    A[Mapper 返回 PO 或查询投影 DTO] --> B[Service 返回 DTO]
-    B --> C[Controller 按需转换为 Response]
-    C --> D["ApiResponse&lt;Response&gt;"]
-```
-
-### 具体规则如下
-
-- Query 可以作为 Controller 和 Service 共用的查询条件，但必须保持简单、稳定，不包含 Servlet、HTTP Header、RequestContext 等
-  Web 依赖。
-- **写操作默认分开**：Request 表达接口输入，DTO 表达服务操作需要的数据。
-- **查询条件允许复用 Query**：前提是其结构同时适合接口和服务。
-- **输出优先使用 Response**：如果 DTO 与接口输出完全一致、没有敏感字段，且不存在独立演进需求，可以直接输出 DTO。
+> Service 可以调用其他 Service。
+> 跨模块调用必须依赖目标模块公开的 Service 接口，参数及返回值使用 DTO、Query 或明确的基础类型，不得依赖目标模块的
+Mapper、ServiceImpl 和持久化对象。
+> 模块内部可按需使用 PO、Entity，但不得将其无意暴露为跨模块契约。
+> 跨模块 DTO 由提供方维护，业务规则由所属模块负责，模块依赖不得形成循环。
 
 | 场景                             | 推荐对象                   | 说明                              |
 |----------------------------------|----------------------------|-----------------------------------|
@@ -121,7 +93,27 @@ flowchart TD
 | Mapper 联表、统计查询            | 专用查询 DTO               | 避免先组装 PO 再转换              |
 | 对前端输出                       | Response，或满足条件的 DTO | 不直接暴露 PO                     |
 
-## 业务模块目录
+### 请求方向
+
+```mermaid
+flowchart LR
+    A[HTTP 请求] --> B[Request / Query]
+    B --> C[Controller]
+    C --> D[DTO / Query]
+    D --> E[Service]
+    E --> F[PO / 查询投影 DTO]
+    F --> G[Mapper]
+    G --> H[(数据库)]
+```
+
+### 返回方向
+
+```mermaid
+flowchart LR
+    A[Mapper 返回 PO 或查询投影 DTO] --> B[Service 返回 DTO]
+    B --> C[Controller 按需转换为 Response]
+    C --> D["ApiResponse&lt;Response&gt;"]
+```
 
 ### 示例目录
 
@@ -182,13 +174,11 @@ MyBatis XML 可以对应放置在：
 src/main/resources/mapper/order/WorkOrderMapper.xml
 ```
 
-### Converter 说明
+### 业务对象 Converter
 
 > [!NOTE] Converter
 > - Converter 默认按业务对象聚合，复杂后按转换边界拆分；不按方法数量机械拆分。
 > - `XxxConverter` → 按需拆成 `XxxWebConverter` 和 `XxxModelConverter`。
-
-#### 业务对象 Converter
 
 模块较小时，一个业务对象一个 Converter，示例如下：
 
@@ -221,7 +211,7 @@ settings
 
 不要让 `SettingsConverter` 逐渐成为整个模块所有转换方法的集合。
 
-#### 复杂后按转换边界拆分
+### 复杂 Converter 边界拆分
 
 当同一业务对象的转换明显分为不同职责时，推荐：
 

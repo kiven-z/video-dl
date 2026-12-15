@@ -1,7 +1,7 @@
 package com.dlp.service.service;
 
-import com.dlp.service.demo.settings.model.request.SettingsRequest;
 import com.dlp.service.model.dto.settings.SettingsDTO;
+import com.dlp.service.model.request.SettingsRequest;
 
 /**
  * 设置服务
