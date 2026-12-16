@@ -4,6 +4,7 @@ import com.dlp.service.model.dto.SettingsDTO;
 import com.dlp.service.model.po.SettingsPO;
 import com.dlp.service.model.request.SettingsRequest;
 import org.mapstruct.Mapper;
+import org.mapstruct.ReportingPolicy;
 import org.mapstruct.factory.Mappers;
 
 /**
@@ -11,7 +12,7 @@ import org.mapstruct.factory.Mappers;
  *
  * @author Kiven
  */
-@Mapper
+@Mapper(unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface SettingsConverter {
 
 	SettingsConverter INSTANCE = Mappers.getMapper(SettingsConverter.class);
