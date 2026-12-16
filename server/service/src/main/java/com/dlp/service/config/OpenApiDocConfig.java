@@ -26,7 +26,7 @@ public class OpenApiDocConfig {
 
 	private static final String LICENSE_NAME = "MIT";
 
-	private static final String LICENSE_URL = "https://www.apache.org/licenses/LICENSE-2.0";
+	private static final String LICENSE_URL = "https://opensource.org/licenses/MIT";
 
 	/**
 	 * 文档元信息

@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.toolkit.IdWorker;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
-import com.dlp.service.common.model.page.PageResponse;
+import com.dlp.service.common.model.response.PageResponse;
 import com.dlp.service.common.support.JsonSupport;
 import com.dlp.service.converter.DownloadTaskConverter;
 import com.dlp.service.mapper.TaskMapper;

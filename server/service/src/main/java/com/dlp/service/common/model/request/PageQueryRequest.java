@@ -1,4 +1,4 @@
-package com.dlp.service.common.model.page;
+package com.dlp.service.common.model.request;
 
 import lombok.Getter;
 import lombok.Setter;

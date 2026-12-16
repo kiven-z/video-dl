@@ -1,4 +1,4 @@
-package com.dlp.service.common.model.page;
+package com.dlp.service.common.model.response;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import lombok.*;

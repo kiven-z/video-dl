@@ -1,6 +1,6 @@
 package com.dlp.service.model.query;
 
-import com.dlp.service.common.model.page.PageQueryRequest;
+import com.dlp.service.common.model.request.PageQueryRequest;
 import com.dlp.service.model.enums.download.TaskStatus;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
