@@ -18,26 +18,30 @@ import { formatBytes } from '@/lib/file';
 
 interface ProgressItemProps {
   task: Task;
+  showProgress?: boolean;
 }
 
-export default function ProgressItem({ task }: ProgressItemProps) {
+export default function ProgressItem({ task, showProgress = true }: ProgressItemProps) {
   const total = task.totalBytes ?? 0;
   const downloaded = task.downloadedBytes ?? 0;
   const progress = total > 0 ? Math.min(100, (downloaded / total) * 100) : undefined;
 
   return (
     <Item>
-      <ItemMedia className="h-16.25 w-25">
+      <ItemMedia className="h-auto w-25">
         <img
           alt={task.title ?? undefined}
-          className="h-full w-full rounded-md object-cover"
+          className="h-auto w-full rounded-md object-cover"
           referrerPolicy="no-referrer"
           src={task.thumbnail ?? undefined}
         />
       </ItemMedia>
 
       <ItemContent>
-        <ItemTitle>{task.title || task.url || '未命名任务'}</ItemTitle>
+        <ItemTitle>
+          {task.title || task.url || '未命名任务'}
+          <span className="font-normal text-muted-foreground">· {formatBytes(total)}</span>
+        </ItemTitle>
 
         <ItemDescription className="flex flex-col gap-1">
           <span>{task.url}</span>
@@ -53,14 +57,16 @@ export default function ProgressItem({ task }: ProgressItemProps) {
         </div>
       </ItemActions>
 
-      <ItemFooter>
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          {progress && <Progress value={progress} />}
-          <span className="text-xs text-muted-foreground">
-            {formatBytes(downloaded)} / {total ? formatBytes(total) : '未知'}
-          </span>
-        </div>
-      </ItemFooter>
+      {showProgress && (
+        <ItemFooter>
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            {progress && <Progress value={progress} />}
+            <span className="text-xs text-muted-foreground">
+              {formatBytes(downloaded)} / {total ? formatBytes(total) : '未知'}
+            </span>
+          </div>
+        </ItemFooter>
+      )}
     </Item>
   );
 }

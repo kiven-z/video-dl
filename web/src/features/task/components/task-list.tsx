@@ -45,7 +45,7 @@ export default function TaskList(props: TaskListProps) {
     <TaskListCard data={props.data} onPageChange={props.onPageChange} onPageSizeChange={props.onPageSizeChange}>
       <div className="flex flex-col gap-4">
         {props.data.list.map((task) => (
-          <ProgressItem key={task.id} task={task} />
+          <ProgressItem key={task.id} showProgress={false} task={task} />
         ))}
       </div>
     </TaskListCard>
