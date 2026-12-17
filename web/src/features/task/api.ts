@@ -29,6 +29,39 @@ async function getTask(id: string): Promise<TaskDetail> {
 }
 
 /**
+ * 暂停任务
+ * @param id 任务 ID
+ */
+async function pauseTask(id: string): Promise<null> {
+  const { data } = await api.put<ApiResponse<null>>(`/task/pause/${id}`);
+
+  return data.data;
+}
+
+/**
+ * 恢复任务
+ * @param id 任务 ID
+ */
+async function resumeTask(id: string): Promise<null> {
+  const { data } = await api.put<ApiResponse<null>>(`/task/resume/${id}`);
+
+  return data.data;
+}
+
+/**
+ * 批量删除任务
+ * @param ids 任务 ID 列表
+ */
+async function deleteTasks(ids: string[]): Promise<string> {
+  const { data } = await api.delete<ApiResponse<string>>('/task', {
+    params: { ids },
+    paramsSerializer: { indexes: false },
+  });
+
+  return data.data;
+}
+
+/**
  * 删除全部任务
  */
 async function deleteAllTasks(): Promise<null> {
@@ -37,4 +70,4 @@ async function deleteAllTasks(): Promise<null> {
   return data.data;
 }
 
-export { deleteAllTasks, getTask, getTaskPage };
+export { deleteAllTasks, deleteTasks, getTask, getTaskPage, pauseTask, resumeTask };

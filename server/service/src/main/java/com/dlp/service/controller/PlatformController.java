@@ -30,7 +30,6 @@ public class PlatformController {
 	public ApiResponse<List<String>> getPlatforms(@RequestParam(required = false) String keyword) {
 		List<String> platforms = platformService.getPlatforms(keyword);
 		return ApiResponse.success(platforms);
-
 	}
 
 }

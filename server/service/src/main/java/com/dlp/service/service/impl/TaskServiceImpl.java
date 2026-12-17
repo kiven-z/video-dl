@@ -20,6 +20,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.CollectionUtils;
 import org.springframework.util.StringUtils;
 
 import java.util.List;
@@ -81,7 +82,7 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, DownloadTaskPO> imp
 	@Override
 	@Transactional(propagation = Propagation.NOT_SUPPORTED)
 	public void pause(Long id) {
-		DownloadTaskPO task = getById(id);
+		DownloadTaskPO task = super.getById(id);
 		if (task == null) {
 			return;
 		}
@@ -110,7 +111,7 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, DownloadTaskPO> imp
 	 */
 	@Override
 	public void resume(Long id) {
-		DownloadTaskPO task = getById(id);
+		DownloadTaskPO task = super.getById(id);
 		if (task == null) {
 			return;
 		}
@@ -132,9 +133,10 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, DownloadTaskPO> imp
 	@Override
 	@Transactional(propagation = Propagation.NOT_SUPPORTED)
 	public void deleteByIds(List<Long> ids) {
-		if (ids == null || ids.isEmpty()) {
+		if (CollectionUtils.isEmpty(ids)) {
 			return;
 		}
+
 		List<DownloadTaskPO> tasks = listByIds(ids);
 		dlpDownloadService.stop(ids);
 		dlpDownloadService.cleanupTempDirs(tasks, false);

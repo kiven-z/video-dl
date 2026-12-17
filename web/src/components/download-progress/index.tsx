@@ -1,7 +1,11 @@
 import type { Task, TaskStatus } from './types';
 
+import { useMutation } from '@tanstack/react-query';
 import { Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
 
+import { queryClient } from '@/app/tan-query';
+import { useDialog } from '@/components/dialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -14,6 +18,7 @@ import {
   ItemTitle,
 } from '@/components/ui/item';
 import { Progress } from '@/components/ui/progress';
+import { deleteTasks, pauseTask, resumeTask } from '@/features/task/api';
 import { formatBytes } from '@/lib/file';
 
 interface ProgressItemProps {
@@ -53,7 +58,7 @@ export default function ProgressItem({ task, showProgress = true }: ProgressItem
         <TaskStatusBadge status={task.status} />
 
         <div className="flex flex-col gap-2">
-          <TaskAction status={task.status} />
+          <TaskAction status={task.status} taskId={task.id} />
         </div>
       </ItemActions>
 
@@ -93,35 +98,89 @@ function TaskStatusBadge({ status }: { status: TaskStatus }) {
   }
 }
 
-function TaskAction({ status }: { status: TaskStatus }) {
-  switch (status) {
-    case 'RUNNING':
-      return (
-        <>
-          <Button className="bg-yellow-500 text-white">暂停</Button>
-          <Button variant="destructive">删除</Button>
-        </>
-      );
-    case 'PAUSED':
-      return (
-        <>
-          <Button>继续</Button>
-          <Button variant="destructive">删除</Button>
-        </>
-      );
-    case 'FAILED':
-      return (
-        <>
-          <Button variant="secondary">重试</Button>
-          <Button variant="destructive">删除</Button>
-        </>
-      );
-    case 'QUEUED':
-    case 'SUCCEEDED':
-      return (
-        <>
-          <Button variant="destructive">删除</Button>
-        </>
-      );
-  }
+function TaskAction({ status, taskId }: { status: TaskStatus; taskId: string }) {
+  const confirm = useDialog();
+
+  const invalidateTasks = () => queryClient.invalidateQueries({ queryKey: ['tasks', 'page'] });
+
+  const pauseMutation = useMutation({
+    mutationFn: () => pauseTask(taskId),
+    onSuccess() {
+      invalidateTasks();
+      toast.success('任务已暂停');
+    },
+    onError(error) {
+      toast.error(error instanceof Error ? error.message : '暂停任务失败');
+    },
+  });
+
+  const resumeMutation = useMutation({
+    mutationFn: () => resumeTask(taskId),
+    onSuccess() {
+      invalidateTasks();
+      toast.success('任务已恢复');
+    },
+    onError(error) {
+      toast.error(error instanceof Error ? error.message : '恢复任务失败');
+    },
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: () => deleteTasks([taskId]),
+    onSuccess() {
+      invalidateTasks();
+      toast.success('任务已删除');
+    },
+    onError(error) {
+      toast.error(error instanceof Error ? error.message : '删除任务失败');
+    },
+  });
+
+  const isBusy = pauseMutation.isPending || resumeMutation.isPending || deleteMutation.isPending;
+
+  const renderPrimaryAction = () => {
+    switch (status) {
+      case 'RUNNING':
+        return (
+          <Button className="bg-yellow-500 text-white" disabled={isBusy} onClick={() => pauseMutation.mutate()}>
+            {pauseMutation.isPending ? <Loader2 className="animate-spin" /> : '暂停'}
+          </Button>
+        );
+      case 'PAUSED':
+        return (
+          <Button disabled={isBusy} onClick={() => resumeMutation.mutate()}>
+            {resumeMutation.isPending ? <Loader2 className="animate-spin" /> : '继续'}
+          </Button>
+        );
+      case 'FAILED':
+        return (
+          <Button disabled={isBusy} variant="secondary" onClick={() => resumeMutation.mutate()}>
+            {resumeMutation.isPending ? <Loader2 className="animate-spin" /> : '重试'}
+          </Button>
+        );
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <>
+      {renderPrimaryAction()}
+      <Button
+        disabled={isBusy}
+        variant="destructive"
+        onClick={() => {
+          confirm.warning({
+            title: '删除任务',
+            content: '将停止下载并清理未完成的分片文件，确认删除？',
+            async onOk() {
+              await deleteMutation.mutateAsync();
+            },
+          });
+        }}
+      >
+        {deleteMutation.isPending ? <Loader2 className="animate-spin" /> : '删除'}
+      </Button>
+    </>
+  );
 }

@@ -66,7 +66,7 @@ public class HealthServiceImpl implements HealthService {
 
 			try {
 				List<String> commandBuild = CommandBuilder.of(path).flag(dependency.getFlag()).build();
-				String output = processRunner.run(commandBuild, VERSION_TIMEOUT, null);
+				String output = processRunner.run(commandBuild, VERSION_TIMEOUT, null, null);
 				dependencyCheck.setVersion(output.lines().findFirst().orElse(null));
 				dependencyCheck.setOk(true);
 				return dependencyCheck;

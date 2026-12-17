@@ -36,7 +36,7 @@ public class PlatformServiceImpl implements PlatformService {
 	public List<String> getPlatforms(String keyword) {
 		List<String> command = CommandBuilder.of(properties.getYtDlp()).flag("--list-extractors").build();
 
-		String output = processRunner.run(command, LIST_TIMEOUT, null);
+		String output = processRunner.run(command, LIST_TIMEOUT, null, null);
 		List<String> platforms = output.lines().map(String::trim).filter(StringUtils::hasText).toList();
 		if (!hasText(keyword)) {
 			return platforms;

@@ -36,7 +36,7 @@ public class ProbeServiceImpl implements ProbeService {
 	@Override
 	public JsonNode probe(ProbeRequest request) {
 		List<String> arguments = arguments(request);
-		String output = processRunner.run(arguments, PROBE_TIMEOUT, null);
+		String output = processRunner.run(arguments, PROBE_TIMEOUT, null, null);
 
 		return JsonSupport.readTree(output);
 	}

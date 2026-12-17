@@ -49,17 +49,6 @@ public final class ProcessRunner {
 	 * @param command 命令及参数
 	 * @param timeout 墙钟超时，可以为空
 	 * @param onLine 去掉首尾空白后的每一行；为空则只收集标准输出
-	 * @return 标准输出；有行回调时为空字符串
-	 */
-	public String run(List<String> command, Duration timeout, Consumer<String> onLine) {
-		return run(command, timeout, onLine, null);
-	}
-
-	/**
-	 * 执行命令并等到进程结束。有行回调时，每行去掉首尾空白后交给回调，并且不缓冲标准输出。
-	 * @param command 命令及参数
-	 * @param timeout 墙钟超时，可以为空
-	 * @param onLine 去掉首尾空白后的每一行；为空则只收集标准输出
 	 * @param onStart 进程启动后的回调，可用于登记进程句柄以支持主动取消
 	 * @return 标准输出；有行回调时为空字符串
 	 */

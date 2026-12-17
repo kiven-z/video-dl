@@ -30,7 +30,6 @@ public class ProbeController {
 	@PostMapping
 	public ApiResponse<JsonNode> probe(@RequestBody @Valid ProbeRequest request) {
 		JsonNode result = probeService.probe(request);
-
 		return ApiResponse.success(result);
 	}
 
