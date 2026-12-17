@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.annotation.InterceptorIgnore;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.dlp.service.model.enums.download.TaskStatus;
 import com.dlp.service.model.po.DownloadTaskPO;
 import com.dlp.service.model.query.DownloadTaskQuery;
 import com.dlp.service.model.response.download.DownloadTaskResponse;
@@ -39,11 +40,18 @@ public interface TaskMapper extends BaseMapper<DownloadTaskPO> {
 	void truncateTable();
 
 	/**
+	 * 按 id 和状态查询一条下载任务
+	 * @param id 任务 id
+	 * @param status 任务状态
+	 * @return 匹配的任务，没有则 null
+	 */
+	DownloadTaskPO selectOneByStatusAndId(@Param("id") Long id, @Param("status") TaskStatus status);
+
+	/**
 	 * 把中断的下载放回队列
-	 * @param updatedAt 更新时间
 	 * @return 影响行数
 	 */
-	int requeueInterrupted(@Param("updatedAt") Instant updatedAt);
+	int requeueInterrupted();
 
 	/**
 	 * 统计正在下载的任务数
@@ -65,30 +73,5 @@ public interface TaskMapper extends BaseMapper<DownloadTaskPO> {
 	 * @return 影响行数
 	 */
 	int markRunning(@Param("ids") List<Long> ids, @Param("updatedAt") Instant updatedAt);
-
-	/**
-	 * 写入探测到的标题、封面和总字节
-	 * @param task 含 id、title、thumbnail、totalBytes、updatedAt
-	 * @return 影响行数
-	 */
-	int updateMetadata(DownloadTaskPO task);
-
-	/**
-	 * 下载成功
-	 * @param id 任务 ID
-	 * @param filename 成品路径
-	 * @param updatedAt 更新时间
-	 * @return 影响行数
-	 */
-	int complete(@Param("id") Long id, @Param("filename") String filename, @Param("updatedAt") Instant updatedAt);
-
-	/**
-	 * 下载失败
-	 * @param id 任务 ID
-	 * @param error 错误信息
-	 * @param updatedAt 更新时间
-	 * @return 影响行数
-	 */
-	int fail(@Param("id") Long id, @Param("error") String error, @Param("updatedAt") Instant updatedAt);
 
 }

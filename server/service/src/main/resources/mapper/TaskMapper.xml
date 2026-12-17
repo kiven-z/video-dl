@@ -5,7 +5,7 @@
 
     <sql id="taskColumns">
         id, batch_id, url, title, thumbnail, filename, status, error, downloaded_bytes, total_bytes,
-        created_at, updated_at, version, remark
+        options_json, created_at, updated_at, version, remark
     </sql>
 
     <!-- 按条件分页查询任务 -->
@@ -37,7 +37,7 @@
     <update id="requeueInterrupted">
         UPDATE download_task
         SET status = 'QUEUED',
-            updated_at = #{updatedAt},
+            updated_at = CAST (unixepoch('now', 'subsec') * 1000 AS INTEGER),
             version = version + 1
         WHERE status = 'RUNNING'
     </update>
@@ -59,6 +59,14 @@
         LIMIT #{limit}
     </select>
 
+    <!-- 按 id 和状态查询一条下载任务 -->
+    <select id="selectOneByStatusAndId" resultType="com.dlp.service.model.po.DownloadTaskPO">
+        SELECT <include refid="taskColumns"/>
+        FROM download_task
+        WHERE id = #{id}
+            AND status = #{status}
+    </select>
+
     <!-- 把仍在排队的任务标为下载中 -->
     <update id="markRunning">
         UPDATE download_task
@@ -70,41 +78,5 @@
         <foreach collection="ids" item="id" open="(" separator="," close=")">
             #{id}
         </foreach>
-    </update>
-
-    <!-- 写入探测到的标题、封面和总字节 -->
-    <update id="updateMetadata">
-        UPDATE download_task
-        SET title = #{title},
-            thumbnail = #{thumbnail},
-            total_bytes = #{totalBytes},
-            updated_at = #{updatedAt},
-            version = version + 1
-        WHERE id = #{id}
-            AND status = 'RUNNING'
-    </update>
-
-    <!-- 下载成功 -->
-    <update id="complete">
-        UPDATE download_task
-        SET filename = #{filename},
-            status = 'SUCCEEDED',
-            downloaded_bytes = total_bytes,
-            error = NULL,
-            updated_at = #{updatedAt},
-            version = version + 1
-        WHERE id = #{id}
-            AND status = 'RUNNING'
-    </update>
-
-    <!-- 下载失败 -->
-    <update id="fail">
-        UPDATE download_task
-        SET status = 'FAILED',
-            error = #{error},
-            updated_at = #{updatedAt},
-            version = version + 1
-        WHERE id = #{id}
-            AND status = 'RUNNING'
     </update>
 </mapper>

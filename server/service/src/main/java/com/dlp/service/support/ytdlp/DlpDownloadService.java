@@ -1,6 +1,5 @@
 package com.dlp.service.support.ytdlp;
 
-import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.dlp.service.common.support.JsonSupport;
 import com.dlp.service.common.support.process.ProcessRunner;
 import com.dlp.service.config.DownloadExecutor;
@@ -26,7 +25,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 
-import static com.dlp.service.model.enums.download.TaskStatus.RUNNING;
+import static com.dlp.service.model.enums.download.TaskStatus.*;
 
 /**
  * 下载调度
@@ -57,7 +56,7 @@ public class DlpDownloadService {
 	 */
 	@EventListener(ApplicationReadyEvent.class)
 	public void recover() {
-		taskMapper.requeueInterrupted(Instant.now());
+		taskMapper.requeueInterrupted();
 		fill();
 	}
 
@@ -105,9 +104,7 @@ public class DlpDownloadService {
 	}
 
 	private void downloadOne(Long taskId) {
-		DownloadTaskPO task = taskMapper.selectOne(Wrappers.<DownloadTaskPO>lambdaQuery()
-			.eq(DownloadTaskPO::getId, taskId)
-			.eq(DownloadTaskPO::getStatus, RUNNING));
+		DownloadTaskPO task = taskMapper.selectOneByStatusAndId(taskId, RUNNING);
 		if (task == null) {
 			return;
 		}
@@ -123,8 +120,7 @@ public class DlpDownloadService {
 			task.setTitle(info.path("title").asString(null));
 			task.setThumbnail(info.path("thumbnail").asString(null));
 			task.setTotalBytes(info.path("filesize").asLong(info.path("filesize_approx").asLong()));
-			task.setUpdatedAt(Instant.now());
-			taskMapper.updateMetadata(task);
+			taskMapper.updateById(task);
 
 			processRunner.run(download.arguments(task.getUrl(), settings), null, line -> {
 				if (line.startsWith("DLP_TOTAL:")) {
@@ -143,10 +139,16 @@ public class DlpDownloadService {
 				task.setDownloadedBytes(downloaded);
 				taskProgressHub.publish(task);
 			});
-			taskMapper.complete(taskId, filepath.get(), Instant.now());
+
+			task.setStatus(SUCCEEDED);
+			task.setFilename(filepath.get());
+			task.setDownloadedBytes(task.getTotalBytes());
+			taskMapper.updateById(task);
 		}
 		catch (Exception exception) {
-			taskMapper.fail(taskId, exception.getMessage(), Instant.now());
+			task.setStatus(FAILED);
+			task.setError(exception.getMessage());
+			taskMapper.updateById(task);
 		}
 		finally {
 			taskProgressHub.finish(taskId);
