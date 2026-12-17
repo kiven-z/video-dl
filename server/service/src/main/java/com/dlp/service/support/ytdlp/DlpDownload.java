@@ -25,7 +25,7 @@ public class DlpDownload {
 		return hasText(path) ? name + ":" + path : name;
 	}
 
-	public List<String> arguments(String url, SettingsDTO settings) {
+	public List<String> arguments(String url, SettingsDTO settings, String tempDir) {
 		boolean subtitles = hasText(settings.getSubtitleLangs());
 		boolean login = hasText(settings.getUsername()) && hasText(settings.getPassword());
 		return CommandBuilder.of(properties.getYtDlp())
@@ -40,7 +40,7 @@ public class DlpDownload {
 			.option("--merge-output-format", settings.getMergeOutputFormat())
 			.option("-o", settings.getOutputTemplate())
 			.option("-P", "home:" + settings.getSaveDir())
-			.option("-P", hasText(settings.getTempDir()) ? "temp:" + settings.getTempDir() : "")
+			.option("-P", hasText(tempDir) ? "temp:" + tempDir : "")
 			.option("-N", String.valueOf(settings.getConcurrentFragments()))
 			.option("--download-archive", settings.getArchiveFile())
 			.option("--proxy", settings.getProxy())

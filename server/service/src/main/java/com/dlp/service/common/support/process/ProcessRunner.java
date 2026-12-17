@@ -21,6 +21,30 @@ import java.util.function.Consumer;
 public final class ProcessRunner {
 
 	/**
+	 * 终止进程及其所有子进程，并等待短暂时间以确保释放文件句柄。
+	 * @param process 目标进程
+	 */
+	public static void destroyTree(Process process) {
+		if (process == null) {
+			return;
+		}
+		process.descendants().forEach(ProcessHandle::destroy);
+		process.destroy();
+		try {
+			if (!process.waitFor(2, TimeUnit.SECONDS)) {
+				process.descendants().forEach(ProcessHandle::destroyForcibly);
+				process.destroyForcibly();
+				process.waitFor(2, TimeUnit.SECONDS);
+			}
+		}
+		catch (InterruptedException exception) {
+			Thread.currentThread().interrupt();
+			process.descendants().forEach(ProcessHandle::destroyForcibly);
+			process.destroyForcibly();
+		}
+	}
+
+	/**
 	 * 执行命令并等到进程结束。有行回调时，每行去掉首尾空白后交给回调，并且不缓冲标准输出。
 	 * @param command 命令及参数
 	 * @param timeout 墙钟超时，可以为空
@@ -28,6 +52,18 @@ public final class ProcessRunner {
 	 * @return 标准输出；有行回调时为空字符串
 	 */
 	public String run(List<String> command, Duration timeout, Consumer<String> onLine) {
+		return run(command, timeout, onLine, null);
+	}
+
+	/**
+	 * 执行命令并等到进程结束。有行回调时，每行去掉首尾空白后交给回调，并且不缓冲标准输出。
+	 * @param command 命令及参数
+	 * @param timeout 墙钟超时，可以为空
+	 * @param onLine 去掉首尾空白后的每一行；为空则只收集标准输出
+	 * @param onStart 进程启动后的回调，可用于登记进程句柄以支持主动取消
+	 * @return 标准输出；有行回调时为空字符串
+	 */
+	public String run(List<String> command, Duration timeout, Consumer<String> onLine, Consumer<Process> onStart) {
 		Process process;
 		try {
 			process = new ProcessBuilder(command).start();
@@ -35,6 +71,9 @@ public final class ProcessRunner {
 		}
 		catch (IOException exception) {
 			throw new ExecuteCommandException("command failed to start", exception);
+		}
+		if (onStart != null) {
+			onStart.accept(process);
 		}
 
 		AtomicBoolean timedOut = new AtomicBoolean();
@@ -104,7 +143,7 @@ public final class ProcessRunner {
 				limit.interrupt();
 			}
 			if (process.isAlive()) {
-				process.destroyForcibly();
+				destroyTree(process);
 			}
 		}
 	}

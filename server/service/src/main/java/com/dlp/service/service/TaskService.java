@@ -7,6 +7,8 @@ import com.dlp.service.model.query.DownloadTaskQuery;
 import com.dlp.service.model.request.DownloadRequest;
 import com.dlp.service.model.response.download.DownloadTaskResponse;
 
+import java.util.List;
+
 /**
  * 任务服务
  *
@@ -38,6 +40,12 @@ public interface TaskService extends IService<DownloadTaskPO> {
 	 * @param id 任务 ID
 	 */
 	void resume(Long id);
+
+	/**
+	 * 批量删除任务（终止运行中的任务并清理分片临时文件）
+	 * @param ids 任务 ID 列表
+	 */
+	void deleteByIds(List<Long> ids);
 
 	/**
 	 * 删除全部任务

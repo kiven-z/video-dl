@@ -82,8 +82,8 @@ public class TaskController {
 
 	@Operation(summary = "删除当前任务")
 	@DeleteMapping()
-	public ApiResponse<String> deleteByIds(List<Long> ids) {
-		taskService.removeByIds(ids);
+	public ApiResponse<String> deleteByIds(@RequestParam List<Long> ids) {
+		taskService.deleteByIds(ids);
 		return ApiResponse.success("删除成功");
 	}
 
