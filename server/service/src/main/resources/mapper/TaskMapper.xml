@@ -42,18 +42,11 @@
         WHERE status = 'RUNNING'
     </update>
 
-    <!-- 统计正在下载的任务数 -->
-    <select id="countRunning" resultType="long">
-        SELECT COUNT(*)
-        FROM download_task
-        WHERE status = 'RUNNING'
-    </select>
-
-    <!-- 按创建时间取最早的排队任务 -->
-    <select id="selectQueuedIds" resultType="long">
+    <!-- 按状态查询任务 id，创建时间早的在前 -->
+    <select id="selectIdsByStatus" resultType="long">
         SELECT id
         FROM download_task
-        WHERE status = 'QUEUED'
+        WHERE status = #{status}
         ORDER BY created_at,
             id
         LIMIT #{limit}

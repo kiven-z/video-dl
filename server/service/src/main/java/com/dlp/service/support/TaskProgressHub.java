@@ -5,6 +5,7 @@ import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
+import org.springframework.util.CollectionUtils;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import java.io.IOException;
@@ -46,7 +47,7 @@ public class TaskProgressHub {
 		});
 		flusher.scheduleWithFixedDelay(() -> {
 			try {
-				if (emitters.isEmpty()) {
+				if (CollectionUtils.isEmpty(emitters)) {
 					dirty.clear();
 					return;
 				}

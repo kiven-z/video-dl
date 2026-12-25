@@ -54,17 +54,12 @@ public interface TaskMapper extends BaseMapper<DownloadTaskPO> {
 	int requeueInterrupted();
 
 	/**
-	 * 统计正在下载的任务数
-	 * @return RUNNING 行数
-	 */
-	long countRunning();
-
-	/**
-	 * 按创建时间取最早的排队任务
+	 * 按状态查询任务 id，创建时间早的在前
+	 * @param status 任务状态
 	 * @param limit 最多返回的行数
-	 * @return QUEUED 任务 id，创建时间早的在前
+	 * @return 任务 id 列表，创建时间早的在前
 	 */
-	List<Long> selectQueuedIds(@Param("limit") int limit);
+	List<Long> selectIdsByStatus(@Param("status") TaskStatus status, @Param("limit") int limit);
 
 	/**
 	 * 把仍在排队的任务标为下载中

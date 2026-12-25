@@ -19,6 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
+import org.springframework.util.CollectionUtils;
 import org.springframework.util.StringUtils;
 import tools.jackson.databind.JsonNode;
 
@@ -89,13 +90,14 @@ public class DlpDownloadService {
 		if (deletingAll) {
 			return;
 		}
-		int slots = settingsService.getSettings().getConcurrentTasks() - Math.toIntExact(taskMapper.countRunning());
+		int concurrentTasks = settingsService.getSettings().getConcurrentTasks();
+		int slots = concurrentTasks - taskMapper.selectIdsByStatus(RUNNING, concurrentTasks).size();
 		if (slots <= 0) {
 			return;
 		}
 
-		List<Long> ids = taskMapper.selectQueuedIds(slots);
-		if (ids.isEmpty()) {
+		List<Long> ids = taskMapper.selectIdsByStatus(QUEUED, slots);
+		if (CollectionUtils.isEmpty(ids)) {
 			return;
 		}
 
@@ -104,7 +106,7 @@ public class DlpDownloadService {
 	}
 
 	private void start(List<Long> taskIds) {
-		if (taskIds.isEmpty()) {
+		if (CollectionUtils.isEmpty(taskIds)) {
 			return;
 		}
 
@@ -132,7 +134,7 @@ public class DlpDownloadService {
 	 * @param taskIds 任务 ID 集合
 	 */
 	public void stop(Collection<Long> taskIds) {
-		if (taskIds == null || taskIds.isEmpty()) {
+		if (CollectionUtils.isEmpty(taskIds)) {
 			return;
 		}
 		for (Long taskId : taskIds) {
@@ -171,7 +173,7 @@ public class DlpDownloadService {
 	 * @param cleanRootOrphans 是否同时清理默认临时目录下残留的 task-* 目录
 	 */
 	public void cleanupTempDirs(Collection<DownloadTaskPO> tasks, boolean cleanRootOrphans) {
-		if (tasks != null) {
+		if (!CollectionUtils.isEmpty(tasks)) {
 			for (DownloadTaskPO task : tasks) {
 				if (task == null || task.getId() == null) {
 					continue;
