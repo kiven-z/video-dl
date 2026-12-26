@@ -5,13 +5,20 @@
 		}
 	],
 	"settings": {
-		"i18n-ally.localesPaths": ["web/locales"],
+		"editor.formatOnSave": true,
+		"i18n-ally.localesPaths": [
+			"web/locales"
+		],
 		"i18n-ally.pathMatcher": "{locale}/*.{ext}",
 		"i18n-ally.namespace": false,
 		"i18n-ally.keystyle": "nested",
 		"i18n-ally.dirStructure": "dir",
-		"i18n-ally.enabledParsers": ["yaml"],
-		"i18n-ally.enabledFrameworks": ["react-i18next"],
+		"i18n-ally.enabledParsers": [
+			"yaml"
+		],
+		"i18n-ally.enabledFrameworks": [
+			"react-i18next"
+		],
 		"i18n-ally.sourceLanguage": "zh-CN",
 		"i18n-ally.displayLanguage": "zh-CN",
 		"i18n-ally.annotations": true,

@@ -22,7 +22,7 @@ async function getTaskPage(query: TaskQuery): Promise<TaskPage> {
  * @param id 任务 ID
  * @returns 任务详情
  */
-async function getTask(id: string): Promise<TaskDetail> {
+async function getTask(id: string | null): Promise<TaskDetail> {
   const { data } = await api.get<ApiResponse<TaskDetail>>(`/task/${id}`);
 
   return data.data;

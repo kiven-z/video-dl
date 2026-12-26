@@ -1,6 +1,6 @@
 import { queryOptions } from '@tanstack/react-query';
 
-import { getTaskPage } from './api';
+import { getTask, getTaskPage } from './api';
 import { TaskQuery } from './types/task';
 
 const taskQuery = {
@@ -10,6 +10,14 @@ const taskQuery = {
       queryFn() {
         return getTaskPage(query);
       },
+    });
+  },
+
+  detail(id: string | null) {
+    return queryOptions({
+      queryKey: ['tasks', 'detail', { id }] as const,
+      queryFn: () => getTask(id),
+      enabled: Boolean(id),
     });
   },
 };

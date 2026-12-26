@@ -3,6 +3,7 @@ import type { Task, TaskStatus } from './types';
 import { useMutation } from '@tanstack/react-query';
 import { Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { useState } from 'react';
 
 import { queryClient } from '@/app/tan-query';
 import { useDialog } from '@/components/dialog';
@@ -19,6 +20,7 @@ import {
 } from '@/components/ui/item';
 import { Progress } from '@/components/ui/progress';
 import { deleteTasks, pauseTask, resumeTask } from '@/features/task/api';
+import TaskDetailDialog from '@/features/task/components/task-detail-dialog';
 import { formatBytes } from '@/lib/file';
 
 interface ProgressItemProps {
@@ -100,7 +102,7 @@ function TaskStatusBadge({ status }: { status: TaskStatus }) {
 
 function TaskAction({ status, taskId }: { status: TaskStatus; taskId: string }) {
   const confirm = useDialog();
-
+  const [showDetailDialog, setShowDetailDialog] = useState(false);
   const invalidateTasks = () => queryClient.invalidateQueries({ queryKey: ['tasks', 'page'] });
 
   const pauseMutation = useMutation({
@@ -165,6 +167,8 @@ function TaskAction({ status, taskId }: { status: TaskStatus; taskId: string }) 
 
   return (
     <>
+      <TaskDetailDialog open={showDetailDialog} taskId={taskId} onOpenChange={setShowDetailDialog} />
+
       {renderPrimaryAction()}
       <Button
         disabled={isBusy}
@@ -180,6 +184,9 @@ function TaskAction({ status, taskId }: { status: TaskStatus; taskId: string }) 
         }}
       >
         {deleteMutation.isPending ? <Loader2 className="animate-spin" /> : '删除'}
+      </Button>
+      <Button variant="secondary" onClick={() => setShowDetailDialog(true)}>
+        详情
       </Button>
     </>
   );

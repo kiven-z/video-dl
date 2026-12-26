@@ -134,7 +134,7 @@ export function Dialog({
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
         </DialogHeader>
-        <div className="text-sm">{children}</div>
+        <div className="min-h-0 min-w-0 flex-1 overflow-auto text-sm">{children}</div>
         {hideFooter ? null : (
           <DialogFooter>
             {showCancel ? (

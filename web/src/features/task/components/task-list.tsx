@@ -2,7 +2,8 @@ import type { TaskPage } from '../types/task';
 
 import { ReactNode } from 'react';
 
-import ProgressItem from '@/components/download-progress';
+import TaskItem from './taask-item';
+
 import NoData from '@/components/empty/no-data';
 import Loading from '@/components/loading';
 import { DataTablePagination } from '@/components/table/data-table';
@@ -45,7 +46,7 @@ export default function TaskList(props: TaskListProps) {
     <TaskListCard data={props.data} onPageChange={props.onPageChange} onPageSizeChange={props.onPageSizeChange}>
       <div className="flex flex-col gap-4">
         {props.data.list.map((task) => (
-          <ProgressItem key={task.id} showProgress={false} task={task} />
+          <TaskItem key={task.id} task={task} />
         ))}
       </div>
     </TaskListCard>
