@@ -18,7 +18,6 @@ import com.dlp.service.service.TaskService;
 import com.dlp.service.support.ytdlp.DlpDownloadService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.StringUtils;
@@ -80,29 +79,34 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, DownloadTaskPO> imp
 	 * {@inheritDoc}
 	 */
 	@Override
-	@Transactional(propagation = Propagation.NOT_SUPPORTED)
 	public void pause(Long id) {
 		DownloadTaskPO task = super.getById(id);
 		if (task == null) {
 			return;
 		}
-		if (task.getStatus() == QUEUED) {
-			boolean pausedQueued = lambdaUpdate().eq(DownloadTaskPO::getId, id)
-				.eq(DownloadTaskPO::getStatus, QUEUED)
-				.set(DownloadTaskPO::getStatus, PAUSED)
-				.update();
-			if (pausedQueued) {
-				return;
+
+		switch (task.getStatus()) {
+			case QUEUED -> {
+				boolean pausedQueued = lambdaUpdate().eq(DownloadTaskPO::getId, id)
+					.eq(DownloadTaskPO::getStatus, QUEUED)
+					.set(DownloadTaskPO::getStatus, PAUSED)
+					.update();
+				if (pausedQueued) {
+					return;
+				}
+				// CAS 失败说明任务刚被调度线程改为 RUNNING，重读状态后再分发处理
+				task = getById(id);
 			}
-			task = getById(id);
-		}
-		if (task != null && task.getStatus() == RUNNING) {
-			dlpDownloadService.stop(List.of(id));
-			lambdaUpdate().eq(DownloadTaskPO::getId, id)
-				.eq(DownloadTaskPO::getStatus, RUNNING)
-				.set(DownloadTaskPO::getStatus, PAUSED)
-				.update();
-			dlpDownloadService.fill();
+			case RUNNING -> {
+				dlpDownloadService.stop(List.of(id));
+				lambdaUpdate().eq(DownloadTaskPO::getId, id)
+					.eq(DownloadTaskPO::getStatus, RUNNING)
+					.set(DownloadTaskPO::getStatus, PAUSED)
+					.update();
+				dlpDownloadService.fill();
+			}
+			default -> {
+			}
 		}
 	}
 
@@ -131,13 +135,12 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, DownloadTaskPO> imp
 	 * {@inheritDoc}
 	 */
 	@Override
-	@Transactional(propagation = Propagation.NOT_SUPPORTED)
 	public void deleteByIds(List<Long> ids) {
 		if (CollectionUtils.isEmpty(ids)) {
 			return;
 		}
 
-		List<DownloadTaskPO> tasks = listByIds(ids);
+		List<DownloadTaskPO> tasks = super.listByIds(ids);
 		dlpDownloadService.stop(ids);
 		dlpDownloadService.cleanupTempDirs(tasks, false);
 		super.removeByIds(ids);
@@ -148,7 +151,6 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, DownloadTaskPO> imp
 	 * {@inheritDoc}
 	 */
 	@Override
-	@Transactional(propagation = Propagation.NOT_SUPPORTED)
 	public void deleteAll() {
 		List<DownloadTaskPO> tasks = list();
 		dlpDownloadService.stopAllAndRun(() -> {
