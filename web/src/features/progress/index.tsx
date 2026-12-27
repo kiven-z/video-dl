@@ -3,8 +3,10 @@ import type { Task } from '@/components/task';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { TaskItemCard } from '@/components/task';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import ProgressItem from '@/features/progress/components/item.tsx';
+import { Progress } from '@/components/ui/progress';
+import { formatBytes } from '@/lib/file';
 
 export default function TaskProgressPage() {
   const { t } = useTranslation();
@@ -44,9 +46,26 @@ export default function TaskProgressPage() {
         <CardDescription>{list.length}个正在下载</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        {list.map((task) => (
-          <ProgressItem key={task.id} task={task} />
-        ))}
+        {list.map((task) => {
+          const total = task.totalBytes ?? 0;
+          const downloaded = task.downloadedBytes ?? 0;
+          const progress = total > 0 ? Math.min(100, (downloaded / total) * 100) : undefined;
+
+          return (
+            <TaskItemCard
+              key={task.id}
+              footer={
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                  {progress !== undefined && <Progress value={progress} />}
+                  <span className="text-xs text-muted-foreground">
+                    {formatBytes(downloaded)} / {total ? formatBytes(total) : '未知'}
+                  </span>
+                </div>
+              }
+              task={task}
+            />
+          );
+        })}
       </CardContent>
     </Card>
   );
