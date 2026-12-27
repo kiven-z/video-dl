@@ -18,6 +18,7 @@ import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.ServletRequestBindingException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.context.request.async.AsyncRequestNotUsableException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 import org.sqlite.SQLiteErrorCode;
@@ -165,6 +166,15 @@ public class GlobalExceptionHandler {
 	public ResponseEntity<@NotNull ApiResponse<Object>> handleExecuteCommand(ExecuteCommandException exception) {
 		log.error("yt-dlp command failed: {}", exception.getMessage(), exception);
 		return respond(HttpStatus.BAD_GATEWAY, 502, CommonWebErrorCodes.UPSTREAM_UNAVAILABLE, exception.getMessage());
+	}
+
+	/**
+	 * 处理异步请求客户端断开异常（如 SSE 连接关闭）
+	 * @param exception 异常
+	 */
+	@ExceptionHandler(AsyncRequestNotUsableException.class)
+	public void handleAsyncRequestNotUsable(AsyncRequestNotUsableException exception) {
+		log.debug("Async request client disconnected: {}", exception.getMessage());
 	}
 
 	/**

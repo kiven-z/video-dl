@@ -110,8 +110,8 @@ public class TaskProgressHub {
 				emitter.send(SseEmitter.event().name(name).data(data));
 			}
 		}
-		catch (IOException exception) {
-			emitter.complete();
+		catch (IOException | IllegalStateException exception) {
+			// 客户端已断开或异步上下文已进入错误状态，直接移除，不再调用 complete() 触发二次 dispatch
 			emitters.remove(emitter);
 		}
 	}

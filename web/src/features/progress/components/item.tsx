@@ -3,6 +3,7 @@ import type { Task, TaskStatus } from '@/components/task';
 import { useMutation } from '@tanstack/react-query';
 import { Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
+import { type ComponentProps } from 'react';
 
 import { DeleteTaskButton, TaskItemCard, useDeleteTask } from '@/components/task';
 import { queryClient } from '@/app/tan-query';
@@ -10,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { pauseTask, resumeTask } from '@/features/task/api';
 import { formatBytes } from '@/lib/file';
+import { Badge } from '@/components/ui/badge.tsx';
 
 interface ProgressItemProps {
   task: Task;
@@ -39,7 +41,7 @@ export default function ProgressItem({ task }: ProgressItemProps) {
 interface PrimaryAction {
   label: string;
   pending: boolean;
-  variant?: 'secondary';
+  variant?: ComponentProps<typeof Badge>['variant'];
   run: () => void;
 }
 
@@ -75,11 +77,13 @@ function TaskAction({ status, taskId }: { status: TaskStatus; taskId: string }) 
   const primaryActions: Partial<Record<TaskStatus, PrimaryAction>> = {
     RUNNING: {
       label: '暂停',
+      variant: 'outline',
       pending: pauseMutation.isPending,
       run: () => pauseMutation.mutate(),
     },
     PAUSED: {
       label: '继续',
+      variant: 'secondary',
       pending: resumeMutation.isPending,
       run: () => resumeMutation.mutate(),
     },
