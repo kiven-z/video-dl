@@ -15,7 +15,7 @@ import com.dlp.service.model.request.DownloadRequest;
 import com.dlp.service.model.response.download.DownloadTaskResponse;
 import com.dlp.service.service.SettingsService;
 import com.dlp.service.service.TaskService;
-import com.dlp.service.support.ytdlp.DlpDownloadService;
+import com.dlp.service.support.ytdlp.YtDlpTaskScheduler;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -39,7 +39,7 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, DownloadTaskPO> imp
 
 	private final SettingsService settingsService;
 
-	private final DlpDownloadService dlpDownloadService;
+	private final YtDlpTaskScheduler ytDlpTaskScheduler;
 
 	/**
 	 * {@inheritDoc}
@@ -61,7 +61,7 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, DownloadTaskPO> imp
 		}).toList();
 		super.saveBatch(list, SIZE_500);
 
-		dlpDownloadService.fill();
+		ytDlpTaskScheduler.fill();
 	}
 
 	/**
@@ -81,31 +81,32 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, DownloadTaskPO> imp
 	@Override
 	public void pause(Long id) {
 		DownloadTaskPO task = super.getById(id);
-		if (task == null) {
-			return;
-		}
 
-		switch (task.getStatus()) {
-			case QUEUED -> {
-				boolean pausedQueued = lambdaUpdate().eq(DownloadTaskPO::getId, id)
-					.eq(DownloadTaskPO::getStatus, QUEUED)
-					.set(DownloadTaskPO::getStatus, PAUSED)
-					.update();
-				if (pausedQueued) {
+		while (task != null) {
+			switch (task.getStatus()) {
+				case QUEUED -> {
+					boolean pausedQueued = lambdaUpdate().eq(DownloadTaskPO::getId, id)
+						.eq(DownloadTaskPO::getStatus, QUEUED)
+						.set(DownloadTaskPO::getStatus, PAUSED)
+						.update();
+					if (pausedQueued) {
+						return;
+					}
+					// CAS 失败后重读状态，再按最新状态分发
+					task = super.getById(id);
+				}
+				case RUNNING -> {
+					ytDlpTaskScheduler.stop(List.of(id));
+					lambdaUpdate().eq(DownloadTaskPO::getId, id)
+						.eq(DownloadTaskPO::getStatus, RUNNING)
+						.set(DownloadTaskPO::getStatus, PAUSED)
+						.update();
+					ytDlpTaskScheduler.fill();
 					return;
 				}
-				// CAS 失败说明任务刚被调度线程改为 RUNNING，重读状态后再分发处理
-				task = getById(id);
-			}
-			case RUNNING -> {
-				dlpDownloadService.stop(List.of(id));
-				lambdaUpdate().eq(DownloadTaskPO::getId, id)
-					.eq(DownloadTaskPO::getStatus, RUNNING)
-					.set(DownloadTaskPO::getStatus, PAUSED)
-					.update();
-				dlpDownloadService.fill();
-			}
-			default -> {
+				default -> {
+					return;
+				}
 			}
 		}
 	}
@@ -126,7 +127,7 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, DownloadTaskPO> imp
 				.set(DownloadTaskPO::getError, null)
 				.update();
 			if (resumed) {
-				dlpDownloadService.fill();
+				ytDlpTaskScheduler.fill();
 			}
 		}
 	}
@@ -141,10 +142,10 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, DownloadTaskPO> imp
 		}
 
 		List<DownloadTaskPO> tasks = super.listByIds(ids);
-		dlpDownloadService.stop(ids);
-		dlpDownloadService.cleanupTempDirs(tasks, false);
+		ytDlpTaskScheduler.stop(ids);
+		ytDlpTaskScheduler.cleanupTempDirs(tasks, false);
 		super.removeByIds(ids);
-		dlpDownloadService.fill();
+		ytDlpTaskScheduler.fill();
 	}
 
 	/**
@@ -153,8 +154,8 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, DownloadTaskPO> imp
 	@Override
 	public void deleteAll() {
 		List<DownloadTaskPO> tasks = list();
-		dlpDownloadService.stopAllAndRun(() -> {
-			dlpDownloadService.cleanupTempDirs(tasks, true);
+		ytDlpTaskScheduler.stopAllAndRun(() -> {
+			ytDlpTaskScheduler.cleanupTempDirs(tasks, true);
 			baseMapper.truncateTable();
 		});
 	}

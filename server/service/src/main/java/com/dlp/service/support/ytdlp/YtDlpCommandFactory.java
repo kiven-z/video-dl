@@ -11,13 +11,13 @@ import java.util.List;
 import static org.springframework.util.StringUtils.hasText;
 
 /**
- * 下载命令
+ * yt-dlp 命令行参数构建工厂
  *
  * @author Kiven
  */
 @RequiredArgsConstructor
 @Component
-public class DlpDownload {
+public class YtDlpCommandFactory {
 
 	private final VideoDlProperties properties;
 
@@ -25,7 +25,14 @@ public class DlpDownload {
 		return hasText(path) ? name + ":" + path : name;
 	}
 
-	public List<String> arguments(String url, SettingsDTO settings, String tempDir) {
+	/**
+	 * 构建视频下载命令参数
+	 * @param url 视频链接
+	 * @param settings 下载设置快照
+	 * @param tempDir 任务临时目录
+	 * @return 完整命令行参数列表
+	 */
+	public List<String> buildDownloadCommand(String url, SettingsDTO settings, String tempDir) {
 		boolean subtitles = hasText(settings.getSubtitleLangs());
 		boolean login = hasText(settings.getUsername()) && hasText(settings.getPassword());
 		return CommandBuilder.of(properties.getYtDlp())
@@ -67,7 +74,13 @@ public class DlpDownload {
 			.build();
 	}
 
-	public List<String> metadataArguments(String url, SettingsDTO settings) {
+	/**
+	 * 构建元数据查询命令参数（-J）
+	 * @param url 视频链接
+	 * @param settings 下载设置快照
+	 * @return 完整命令行参数列表
+	 */
+	public List<String> buildMetadataCommand(String url, SettingsDTO settings) {
 		boolean login = hasText(settings.getUsername()) && hasText(settings.getPassword());
 		return CommandBuilder.of(properties.getYtDlp())
 			.flag("-J")
