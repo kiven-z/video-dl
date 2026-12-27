@@ -1,4 +1,4 @@
-import type { TaskStatus } from '../types/task';
+import type { TaskStatus } from '@/components/task';
 
 import { Controller, useFormContext } from 'react-hook-form';
 

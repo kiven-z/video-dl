@@ -9,6 +9,7 @@ import com.dlp.service.common.support.JsonSupport;
 import com.dlp.service.converter.DownloadTaskConverter;
 import com.dlp.service.mapper.TaskMapper;
 import com.dlp.service.model.dto.SettingsDTO;
+import com.dlp.service.model.enums.download.TaskStatus;
 import com.dlp.service.model.po.DownloadTaskPO;
 import com.dlp.service.model.query.DownloadTaskQuery;
 import com.dlp.service.model.request.DownloadRequest;
@@ -120,7 +121,9 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, DownloadTaskPO> imp
 		if (task == null) {
 			return;
 		}
-		if (task.getStatus() == PAUSED || task.getStatus() == FAILED) {
+
+		TaskStatus status = task.getStatus();
+		if (status == PAUSED || status == FAILED) {
 			boolean resumed = lambdaUpdate().eq(DownloadTaskPO::getId, id)
 				.in(DownloadTaskPO::getStatus, PAUSED, FAILED)
 				.set(DownloadTaskPO::getStatus, QUEUED)

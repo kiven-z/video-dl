@@ -69,7 +69,12 @@ public class YtDlpTaskRunner {
 			if (execution.isInterrupted() || executionRegistry.isDeletingAll()) {
 				return;
 			}
-			markSucceeded(task, filepath);
+
+			// 标记任务执行成功并更新数据库
+			task.setStatus(SUCCEEDED);
+			task.setFilename(filepath);
+			task.setDownloadedBytes(task.getTotalBytes());
+			taskMapper.updateById(task);
 			tempDirManager.deleteTaskDirQuietly(taskTempDir);
 		}
 		catch (Exception exception) {
@@ -77,7 +82,9 @@ public class YtDlpTaskRunner {
 				log.debug("任务 {} 已主动暂停或取消，忽略进程异常", taskId);
 			}
 			else {
-				markFailed(task, exception);
+				task.setStatus(FAILED);
+				task.setError(exception.getMessage());
+				taskMapper.updateById(task);
 			}
 		}
 		finally {
@@ -130,29 +137,6 @@ public class YtDlpTaskRunner {
 			});
 		}, execution::bind);
 		return tracker.getOutputFilePath();
-	}
-
-	/**
-	 * 标记任务执行成功并更新数据库
-	 * @param task 下载任务
-	 * @param filepath 最终文件路径
-	 */
-	private void markSucceeded(DownloadTaskPO task, String filepath) {
-		task.setStatus(SUCCEEDED);
-		task.setFilename(filepath);
-		task.setDownloadedBytes(task.getTotalBytes());
-		taskMapper.updateById(task);
-	}
-
-	/**
-	 * 标记任务执行失败并记录错误信息
-	 * @param task 下载任务
-	 * @param exception 异常信息
-	 */
-	private void markFailed(DownloadTaskPO task, Exception exception) {
-		task.setStatus(FAILED);
-		task.setError(exception.getMessage());
-		taskMapper.updateById(task);
 	}
 
 }

@@ -1,10 +1,10 @@
-import type { Task } from '@/components/download-progress/types';
+import type { Task } from '@/components/task';
 
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import ProgressItem from '@/components/download-progress';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import ProgressItem from '@/features/progress/components/item.tsx';
 
 export default function TaskProgressPage() {
   const { t } = useTranslation();
