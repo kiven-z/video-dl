@@ -1,6 +1,8 @@
 package com.dlp.service.support;
 
+import com.dlp.service.converter.DownloadTaskConverter;
 import com.dlp.service.model.po.DownloadTaskPO;
+import com.dlp.service.model.response.download.DownloadTaskResponse;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import lombok.extern.slf4j.Slf4j;
@@ -11,7 +13,10 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 import java.io.IOException;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 /**
  * 任务进度推送
@@ -57,8 +62,9 @@ public class TaskProgressHub {
 					if (task == null) {
 						continue;
 					}
+					DownloadTaskResponse response = DownloadTaskConverter.INSTANCE.toResponse(task);
 					for (SseEmitter emitter : emitters.keySet()) {
-						send(emitter, "progress", task);
+						send(emitter, "progress", response);
 					}
 				}
 			}
@@ -80,7 +86,7 @@ public class TaskProgressHub {
 		emitter.onError(error -> emitters.remove(emitter));
 		emitters.put(emitter, new Object());
 		for (DownloadTaskPO task : latest.values()) {
-			send(emitter, "progress", task);
+			send(emitter, "progress", DownloadTaskConverter.INSTANCE.toResponse(task));
 		}
 	}
 
@@ -95,7 +101,7 @@ public class TaskProgressHub {
 		latest.remove(taskId);
 		dirty.remove(taskId);
 		for (SseEmitter emitter : emitters.keySet()) {
-			send(emitter, "done", taskId);
+			send(emitter, "done", taskId.toString());
 		}
 	}
 

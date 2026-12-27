@@ -4,11 +4,8 @@ import com.dlp.service.model.dto.SettingsDTO;
 import com.dlp.service.model.po.DownloadTaskPO;
 import com.dlp.service.model.request.DownloadRequest;
 import com.dlp.service.model.response.download.DownloadTaskDetailResponse;
-import org.mapstruct.BeanMapping;
-import org.mapstruct.Mapper;
-import org.mapstruct.MappingTarget;
-import org.mapstruct.NullValuePropertyMappingStrategy;
-import org.mapstruct.ReportingPolicy;
+import com.dlp.service.model.response.download.DownloadTaskResponse;
+import org.mapstruct.*;
 import org.mapstruct.factory.Mappers;
 
 /**
@@ -28,6 +25,13 @@ public interface DownloadTaskConverter {
 	 */
 	@BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
 	void apply(DownloadRequest request, @MappingTarget SettingsDTO settings);
+
+	/**
+	 * 将下载任务实体转换为下载任务响应对象
+	 * @param entity 下载任务实体
+	 * @return 下载任务响应对象
+	 */
+	DownloadTaskResponse toResponse(DownloadTaskPO entity);
 
 	/**
 	 * 将下载任务实体转换为下载任务详情响应对象

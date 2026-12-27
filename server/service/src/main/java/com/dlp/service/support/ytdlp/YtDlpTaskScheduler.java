@@ -5,9 +5,9 @@ import com.dlp.service.mapper.TaskMapper;
 import com.dlp.service.model.po.DownloadTaskPO;
 import com.dlp.service.service.SettingsService;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
@@ -27,7 +27,6 @@ import static com.dlp.service.model.enums.download.TaskStatus.RUNNING;
  * @author Kiven
  */
 @RequiredArgsConstructor
-@Slf4j
 @Service
 public class YtDlpTaskScheduler {
 
@@ -50,6 +49,16 @@ public class YtDlpTaskScheduler {
 	@Transactional(rollbackFor = Exception.class)
 	public void recover() {
 		taskMapper.requeueInterrupted();
+		fill();
+	}
+
+	/**
+	 * 并发上限变化后按新的空闲槽继续领取排队任务
+	 */
+	@EventListener
+	@Order(1)
+	@Transactional(rollbackFor = Exception.class)
+	public void onSettingsSaved(DownloadExecutor.SettingsSaved event) {
 		fill();
 	}
 

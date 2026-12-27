@@ -4,6 +4,7 @@ import com.dlp.service.model.dto.SettingsDTO;
 import com.dlp.service.service.SettingsService;
 import jakarta.annotation.PreDestroy;
 import org.springframework.context.event.EventListener;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.util.concurrent.LinkedBlockingQueue;
@@ -29,6 +30,7 @@ public class DownloadExecutor {
 		executor.execute(task);
 	}
 
+	@Order(0)
 	@EventListener
 	public void onSettingsSaved(SettingsSaved event) {
 		resize(event.settings().getConcurrentTasks());

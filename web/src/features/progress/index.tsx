@@ -17,13 +17,12 @@ export default function TaskProgressPage() {
 
     source.addEventListener('progress', (event) => {
       const task = JSON.parse(event.data) as Task;
-      const id = String(task.id);
 
-      setTasks((current) => ({ ...current, [id]: { ...task, id } }));
+      setTasks((current) => ({ ...current, [task.id]: task }));
     });
 
     source.addEventListener('done', (event) => {
-      const id = String(JSON.parse(event.data));
+      const id = event.data;
 
       setTasks((current) => {
         const next = { ...current };
