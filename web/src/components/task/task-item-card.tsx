@@ -1,9 +1,11 @@
 import type { ComponentProps, ReactNode } from 'react';
 import type { Task, TaskStatus } from './task';
 
+import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
 
 import { TaskStatusBadge } from './task-status-badge';
+import { TaskUpdateDialog } from './task-update-dialog';
 import { useTaskActions } from './use-task-actions';
 
 import { useDialog } from '@/components/dialog';
@@ -40,6 +42,7 @@ interface TaskItemCardProps {
 export function TaskItemCard({ task, actions, footer }: TaskItemCardProps) {
   const total = task.totalBytes ?? 0;
   const confirm = useDialog();
+  const [updateOpen, setUpdateOpen] = useState(false);
   const { pause, resume, remove, busy } = useTaskActions(task.id);
   const primary = PRIMARY_ACTION_META[task.status];
   const primaryMutation = primary?.key === 'pause' ? pause : resume;
@@ -70,14 +73,16 @@ export function TaskItemCard({ task, actions, footer }: TaskItemCardProps) {
 
       <ItemActions>
         {actions}
+        <Button disabled={busy} variant="secondary" onClick={() => setUpdateOpen(true)}>
+          修改
+        </Button>
         {primary && (
-          <Button disabled={busy} size="sm" variant={primary.variant} onClick={() => primaryMutation.mutate()}>
+          <Button disabled={busy} variant={primary.variant} onClick={() => primaryMutation.mutate()}>
             {primaryMutation.isPending ? <Loader2 className="animate-spin" /> : primary.label}
           </Button>
         )}
         <Button
           disabled={busy}
-          size="sm"
           variant="destructive"
           onClick={() => {
             confirm.warning({
@@ -94,6 +99,7 @@ export function TaskItemCard({ task, actions, footer }: TaskItemCardProps) {
       </ItemActions>
 
       {footer && <ItemFooter>{footer}</ItemFooter>}
+      <TaskUpdateDialog open={updateOpen} taskId={task.id} onOpenChange={setUpdateOpen} />
     </Item>
   );
 }

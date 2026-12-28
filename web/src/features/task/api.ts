@@ -1,5 +1,5 @@
 import type { ApiResponse } from '@/lib/api/type';
-import type { TaskDetail, TaskPage, TaskQuery } from './types/task';
+import type { TaskDetail, TaskPage, TaskQuery, TaskUpdateRequest } from './types/task';
 
 import { api } from '@/lib/api/client';
 
@@ -49,6 +49,16 @@ async function resumeTask(id: string): Promise<null> {
 }
 
 /**
+ * 修改任务
+ * @param payload 任务修改请求
+ */
+async function updateTask(payload: TaskUpdateRequest): Promise<null> {
+  const { data } = await api.put<ApiResponse<null>>('/task', payload);
+
+  return data.data;
+}
+
+/**
  * 批量删除任务
  * @param ids 任务 ID 列表
  */
@@ -70,4 +80,4 @@ async function deleteAllTasks(): Promise<null> {
   return data.data;
 }
 
-export { deleteAllTasks, deleteTasks, getTask, getTaskPage, pauseTask, resumeTask };
+export { deleteAllTasks, deleteTasks, getTask, getTaskPage, pauseTask, resumeTask, updateTask };

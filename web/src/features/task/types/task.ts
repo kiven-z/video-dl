@@ -20,4 +20,10 @@ interface TaskQuery extends ApiPageQuery {
   filename?: string;
 }
 
-export type { TaskDetail, TaskPage, TaskQuery };
+interface TaskUpdateRequest {
+  id: string;
+  optionsJson?: string;
+  remark?: string;
+}
+
+export type { TaskDetail, TaskPage, TaskQuery, TaskUpdateRequest };

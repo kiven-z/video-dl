@@ -13,6 +13,7 @@ import com.dlp.service.model.enums.download.TaskStatus;
 import com.dlp.service.model.po.DownloadTaskPO;
 import com.dlp.service.model.query.DownloadTaskQuery;
 import com.dlp.service.model.request.DownloadRequest;
+import com.dlp.service.model.request.TaskUpdateRequest;
 import com.dlp.service.model.response.download.DownloadTaskResponse;
 import com.dlp.service.service.SettingsService;
 import com.dlp.service.service.TaskService;
@@ -133,6 +134,35 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, DownloadTaskPO> imp
 				ytDlpTaskScheduler.fill();
 			}
 		}
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	@Override
+	public void updateById(TaskUpdateRequest request) {
+		Long id = request.getId();
+		DownloadTaskPO task = super.getById(id);
+		if (task == null) {
+			return;
+		}
+
+		if (request.getOptionsJson() != null) {
+			JsonSupport.readObjectTree(request.getOptionsJson());
+		}
+
+		if (task.getStatus() == RUNNING) {
+			ytDlpTaskScheduler.stop(List.of(id));
+		}
+
+		DownloadTaskPO taskPO = new DownloadTaskPO();
+		taskPO.setId(id);
+		taskPO.setStatus(QUEUED);
+		taskPO.setOptionsJson(request.getOptionsJson());
+		taskPO.setRemark(request.getRemark());
+		super.updateById(taskPO);
+
+		ytDlpTaskScheduler.fill();
 	}
 
 	/**

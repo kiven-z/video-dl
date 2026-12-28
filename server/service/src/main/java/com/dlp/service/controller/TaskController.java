@@ -6,6 +6,7 @@ import com.dlp.service.converter.DownloadTaskConverter;
 import com.dlp.service.model.po.DownloadTaskPO;
 import com.dlp.service.model.query.DownloadTaskQuery;
 import com.dlp.service.model.request.DownloadRequest;
+import com.dlp.service.model.request.TaskUpdateRequest;
 import com.dlp.service.model.response.download.DownloadTaskDetailResponse;
 import com.dlp.service.model.response.download.DownloadTaskResponse;
 import com.dlp.service.service.TaskService;
@@ -77,6 +78,13 @@ public class TaskController {
 	@PutMapping("/resume/{id}")
 	public ApiResponse<Void> resume(@PathVariable Long id) {
 		taskService.resume(id);
+		return ApiResponse.success();
+	}
+
+	@Operation(summary = "修改任务")
+	@PutMapping
+	public ApiResponse<Void> updateById(@RequestBody @Valid TaskUpdateRequest request) {
+		taskService.updateById(request);
 		return ApiResponse.success();
 	}
 
