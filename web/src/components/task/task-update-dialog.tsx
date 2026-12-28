@@ -120,7 +120,7 @@ function TaskUpdateForm({ detail, open, onOpenChange }: TaskUpdateFormProps) {
           render={({ field }) => (
             <Field>
               <FieldLabel htmlFor={field.name}>ID</FieldLabel>
-              <Input {...field} readOnly id={field.name} />
+              <Input {...field} disabled readOnly id={field.name} />
             </Field>
           )}
         />

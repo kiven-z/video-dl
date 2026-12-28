@@ -1,5 +1,8 @@
+import type { TaskQuery } from './types/task';
+
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 
@@ -13,30 +16,39 @@ import { queryClient } from '@/app/tan-query';
 import { useDialog } from '@/components/dialog';
 import { Button } from '@/components/ui/button';
 
+const defaultQuery: TaskQuery = {
+  url: undefined,
+  status: [],
+  title: undefined,
+  filename: undefined,
+  pageIndex: 1,
+  pageSize: 30,
+};
+
 export default function TaskPage() {
   const confirm = useDialog();
 
   const form = useForm({
     resolver: zodResolver(taskSchema),
     defaultValues: {
-      url: undefined,
+      url: '',
       status: [],
-      title: undefined,
-      filename: undefined,
-      pageIndex: 1,
-      pageSize: 30,
+      title: '',
+      filename: '',
     },
     mode: 'onChange',
   });
 
-  const taskPageQuery = useQuery(taskQuery.page(form.getValues()));
+  const [query, setQuery] = useState<TaskQuery>(defaultQuery);
+  const taskPageQuery = useQuery(taskQuery.page(query));
 
   const clearAllTasks = useMutation({
     mutationFn: deleteAllTasks,
     onSuccess() {
-      queryClient.invalidateQueries({ queryKey: ['tasks', 'page'] });
+      void queryClient.invalidateQueries({ queryKey: ['tasks', 'page'] });
       toast.success('清空全部下载记录成功');
       form.reset();
+      setQuery(defaultQuery);
     },
     onError(error) {
       toast.error(error instanceof Error ? error.message : '清空全部下载记录失败');
@@ -53,10 +65,14 @@ export default function TaskPage() {
         <TaskForm
           onReset={() => {
             form.reset();
-            taskPageQuery.refetch();
+            setQuery(defaultQuery);
           }}
-          onSubmit={form.handleSubmit(() => {
-            taskPageQuery.refetch();
+          onSubmit={form.handleSubmit((values) => {
+            setQuery({
+              ...values,
+              pageIndex: 1,
+              pageSize: query.pageSize,
+            });
           })}
         />
 
@@ -82,10 +98,13 @@ export default function TaskPage() {
           error={taskPageQuery.error}
           isError={taskPageQuery.isError}
           isFetching={taskPageQuery.isFetching}
-          onPageChange={(pageIndex) => form.setValue('pageIndex', pageIndex)}
+          pageIndex={query.pageIndex}
+          pageSize={query.pageSize}
+          onPageChange={(pageIndex) => {
+            setQuery((prev) => ({ ...prev, pageIndex }));
+          }}
           onPageSizeChange={(pageSize) => {
-            form.setValue('pageSize', pageSize);
-            form.setValue('pageIndex', 1);
+            setQuery((prev) => ({ ...prev, pageSize, pageIndex: 1 }));
           }}
         />
       </FormProvider>

@@ -15,16 +15,25 @@ interface TaskListProps {
   error: Error | null;
   isError: boolean;
   isFetching: boolean;
+  pageIndex: number;
+  pageSize: number;
   onPageChange: (pageIndex: number) => void;
   onPageSizeChange: (pageSize: number) => void;
 }
 
 export default function TaskList(props: TaskListProps) {
   const [detailTaskId, setDetailTaskId] = useState<string | null>(null);
+  const pagination = {
+    data: props.data,
+    pageIndex: props.pageIndex,
+    pageSize: props.pageSize,
+    onPageChange: props.onPageChange,
+    onPageSizeChange: props.onPageSizeChange,
+  };
 
   if (props.isFetching) {
     return (
-      <TaskListCard data={props.data} onPageChange={props.onPageChange} onPageSizeChange={props.onPageSizeChange}>
+      <TaskListCard {...pagination}>
         <Loading />
       </TaskListCard>
     );
@@ -32,7 +41,7 @@ export default function TaskList(props: TaskListProps) {
 
   if (props.isError) {
     return (
-      <TaskListCard data={props.data} onPageChange={props.onPageChange} onPageSizeChange={props.onPageSizeChange}>
+      <TaskListCard {...pagination}>
         <div>{props.error?.message}</div>
       </TaskListCard>
     );
@@ -40,14 +49,14 @@ export default function TaskList(props: TaskListProps) {
 
   if (!props.data?.list.length) {
     return (
-      <TaskListCard data={props.data} onPageChange={props.onPageChange} onPageSizeChange={props.onPageSizeChange}>
+      <TaskListCard {...pagination}>
         <NoData />
       </TaskListCard>
     );
   }
 
   return (
-    <TaskListCard data={props.data} onPageChange={props.onPageChange} onPageSizeChange={props.onPageSizeChange}>
+    <TaskListCard {...pagination}>
       <div className="flex flex-col gap-4">
         {props.data.list.map((task) => (
           <TaskItemCard
@@ -76,12 +85,14 @@ export default function TaskList(props: TaskListProps) {
 
 interface TaskListCardProps {
   data?: TaskPage;
+  pageIndex: number;
+  pageSize: number;
   onPageChange: (pageIndex: number) => void;
   onPageSizeChange: (pageSize: number) => void;
   children: ReactNode;
 }
 
-function TaskListCard({ data, onPageChange, onPageSizeChange, children }: TaskListCardProps) {
+function TaskListCard({ data, pageIndex, pageSize, onPageChange, onPageSizeChange, children }: TaskListCardProps) {
   return (
     <div className="rounded-lg border p-4 shadow-sm">
       {children}
@@ -89,8 +100,8 @@ function TaskListCard({ data, onPageChange, onPageSizeChange, children }: TaskLi
         <div className="mt-4 border-t pt-4">
           <DataTablePagination
             pagination={{
-              currentPage: data.pageNo,
-              pageSize: data.pageSize,
+              currentPage: pageIndex,
+              pageSize,
               total: data.total,
             }}
             onPageCurrentChange={onPageChange}

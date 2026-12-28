@@ -1,4 +1,4 @@
-import { queryOptions } from '@tanstack/react-query';
+import { keepPreviousData, queryOptions } from '@tanstack/react-query';
 
 import { getTask, getTaskPage } from './api';
 import { TaskQuery } from './types/task';
@@ -10,6 +10,7 @@ const taskQuery = {
       queryFn() {
         return getTaskPage(query);
       },
+      placeholderData: keepPreviousData,
     });
   },
 

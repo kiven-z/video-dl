@@ -7,8 +7,6 @@ const taskSchema = z.object({
   status: z.array(z.enum(taskStatuses.map((status) => status.value))).optional(),
   title: z.string().optional(),
   filename: z.string().optional(),
-  pageIndex: z.number(),
-  pageSize: z.number(),
 });
 
 export { taskSchema };
