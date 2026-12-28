@@ -1,10 +1,7 @@
 package com.dlp.service.model.request;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -89,7 +86,8 @@ public class SettingsRequest {
 	private String archiveFile;
 
 	@Schema(title = "并发任务数")
-	@Min(1)
+	@Max(value = 20, message = "Concurrent tasks must not exceed 20")
+	@Min(value = 1, message = "Concurrent tasks must be at least 1")
 	@NotNull
 	private Integer concurrentTasks;
 

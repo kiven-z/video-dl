@@ -12,7 +12,7 @@ import OutputSection from './components/output-section';
 import RuntimeSection from './components/runtime-section';
 import SubtitleSection from './components/subtitle-section';
 import { settingQuery } from './queries';
-import { settingsSchema } from './schema';
+import { createSettingsSchema } from './schema';
 
 import { queryClient } from '@/app/tan-query';
 import { useDialog } from '@/components/dialog';
@@ -53,7 +53,12 @@ function SettingsForm({ settings, refetch }: SettingsFormProps) {
   const { confirm } = useDialog();
 
   const form = useForm<Settings>({
-    resolver: zodResolver(settingsSchema),
+    resolver: zodResolver(
+      createSettingsSchema({
+        concurrentTasksMin: t('settings.network.concurrentTasksMin', { min: 1 }),
+        concurrentTasksMax: t('settings.network.concurrentTasksMax', { max: 20 }),
+      })
+    ),
     defaultValues: settings,
     values: settings,
     mode: 'onChange',

@@ -81,6 +81,7 @@ export default function NetworkSection() {
                 {...field}
                 aria-invalid={fieldState.invalid}
                 id={field.name}
+                max={20}
                 min={1}
                 step={1}
                 type="number"

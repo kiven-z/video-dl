@@ -44,6 +44,8 @@ settings:
     rateLimitKbps: 限速（KiB/s）
     concurrentFragments: 并发分片数
     concurrentTasks: 并发任务数
+    concurrentTasksMin: 并发任务数不能小于 {{min}}
+    concurrentTasksMax: 并发任务数不能超过 {{max}}
   runtime:
     title: 运行时
     description: 本机可执行文件路径

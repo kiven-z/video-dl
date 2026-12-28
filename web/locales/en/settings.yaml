@@ -44,6 +44,8 @@ settings:
     rateLimitKbps: Rate limit (KiB/s)
     concurrentFragments: Concurrent fragments
     concurrentTasks: Concurrent tasks
+    concurrentTasksMin: Concurrent tasks must be at least {{min}}
+    concurrentTasksMax: Concurrent tasks must not exceed {{max}}
   runtime:
     title: Runtime
     description: Paths to local executables
