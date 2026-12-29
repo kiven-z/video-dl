@@ -1,11 +1,10 @@
+import type { ReactNode } from 'react';
+
 import { useQuery } from '@tanstack/react-query';
-import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { taskQuery } from '../queries';
-
 import { Dialog } from '@/components/dialog';
-import NoData from '@/components/empty/no-data.tsx';
+import NoData from '@/components/empty/no-data';
 import Loading from '@/components/loading';
 import {
   CodeBlock,
@@ -15,24 +14,27 @@ import {
   CodeBlockHeader,
   CodeBlockTitle,
 } from '@/components/ui/code-block';
+import { taskQuery } from '@/features/task/queries';
 import { formatBytes } from '@/lib/file';
 
 interface TaskDetailDialogProps {
   open: boolean;
-  taskId: string | null;
+  taskId: string;
   onOpenChange: (open: boolean) => void;
 }
 
-export default function TaskDetailDialog(props: TaskDetailDialogProps) {
+export function TaskDetailDialog({ open, taskId, onOpenChange }: TaskDetailDialogProps) {
   const { t } = useTranslation();
 
-  const { open, taskId, onOpenChange } = props;
-  const detailQuery = useQuery(taskQuery.detail(taskId));
+  const detailQuery = useQuery({
+    ...taskQuery.detail(taskId),
+    enabled: open,
+  });
   const detail = detailQuery.data;
 
   if (detailQuery.isFetching) {
     return (
-      <TaskDetailCard open={open} taskId={taskId} onOpenChange={onOpenChange}>
+      <TaskDetailCard open={open} onOpenChange={onOpenChange}>
         <Loading />
       </TaskDetailCard>
     );
@@ -40,7 +42,7 @@ export default function TaskDetailDialog(props: TaskDetailDialogProps) {
 
   if (detailQuery.isError) {
     return (
-      <TaskDetailCard open={open} taskId={taskId} onOpenChange={onOpenChange}>
+      <TaskDetailCard open={open} onOpenChange={onOpenChange}>
         <div>{t('error.withMessage', { message: detailQuery.error.message })}</div>
       </TaskDetailCard>
     );
@@ -48,7 +50,7 @@ export default function TaskDetailDialog(props: TaskDetailDialogProps) {
 
   if (!detail) {
     return (
-      <TaskDetailCard open={open} taskId={taskId} onOpenChange={onOpenChange}>
+      <TaskDetailCard open={open} onOpenChange={onOpenChange}>
         <NoData />
       </TaskDetailCard>
     );
@@ -58,7 +60,7 @@ export default function TaskDetailDialog(props: TaskDetailDialogProps) {
   const optionsText = JSON.stringify(JSON.parse(detail.optionsJson || ''), null, 2);
 
   return (
-    <TaskDetailCard open={open} taskId={taskId} onOpenChange={onOpenChange}>
+    <TaskDetailCard open={open} onOpenChange={onOpenChange}>
       <ul className="flex min-w-0 flex-col gap-2 wrap-anywhere">
         <li>ID：{detail.id}</li>
         <li>标题：{detail.title || '-'}</li>
@@ -92,16 +94,16 @@ export default function TaskDetailDialog(props: TaskDetailDialogProps) {
   );
 }
 
-interface TaskDetailCardProps extends TaskDetailDialogProps {
+interface TaskDetailCardProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
   children?: ReactNode;
 }
 
-function TaskDetailCard(props: TaskDetailCardProps) {
-  const { open, onOpenChange } = props;
-
+function TaskDetailCard({ open, onOpenChange, children }: TaskDetailCardProps) {
   return (
     <Dialog hideFooter open={open} size="cover" title="任务详情" onOpenChange={onOpenChange}>
-      {props.children}
+      {children}
     </Dialog>
   );
 }

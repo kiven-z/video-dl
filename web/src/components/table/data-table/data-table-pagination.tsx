@@ -72,7 +72,7 @@ export function DataTablePagination({ pagination, onPageCurrentChange, onPageSiz
           onPageSizeChange?.(Number(value));
         }}
       >
-        <SelectTrigger aria-label={t('table.pageSizeLabel')} className="w-36" size="sm">
+        <SelectTrigger aria-label={t('table.pageSizeLabel')} className="w-36">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

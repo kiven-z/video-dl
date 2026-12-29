@@ -22,7 +22,7 @@ const defaultQuery: TaskQuery = {
   title: undefined,
   filename: undefined,
   pageIndex: 1,
-  pageSize: 30,
+  pageSize: 10,
 };
 
 export default function TaskPage() {

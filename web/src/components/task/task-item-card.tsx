@@ -4,6 +4,7 @@ import type { Task, TaskStatus } from './task';
 import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
 
+import { TaskDetailDialog } from './task-detail-dialog';
 import { TaskStatusBadge } from './task-status-badge';
 import { TaskUpdateDialog } from './task-update-dialog';
 import { useTaskActions } from './use-task-actions';
@@ -35,13 +36,13 @@ const PRIMARY_ACTION_META: Partial<Record<TaskStatus, PrimaryActionMeta>> = {
 
 interface TaskItemCardProps {
   task: Task;
-  actions?: ReactNode;
   footer?: ReactNode;
 }
 
-export function TaskItemCard({ task, actions, footer }: TaskItemCardProps) {
+export function TaskItemCard({ task, footer }: TaskItemCardProps) {
   const total = task.totalBytes ?? 0;
   const confirm = useDialog();
+  const [detailOpen, setDetailOpen] = useState(false);
   const [updateOpen, setUpdateOpen] = useState(false);
   const { pause, resume, remove, busy } = useTaskActions(task.id);
   const primary = PRIMARY_ACTION_META[task.status];
@@ -72,7 +73,9 @@ export function TaskItemCard({ task, actions, footer }: TaskItemCardProps) {
       </ItemContent>
 
       <ItemActions>
-        {actions}
+        <Button variant="secondary" onClick={() => setDetailOpen(true)}>
+          详情
+        </Button>
         <Button disabled={busy} variant="secondary" onClick={() => setUpdateOpen(true)}>
           修改
         </Button>
@@ -99,6 +102,7 @@ export function TaskItemCard({ task, actions, footer }: TaskItemCardProps) {
       </ItemActions>
 
       {footer && <ItemFooter>{footer}</ItemFooter>}
+      <TaskDetailDialog open={detailOpen} taskId={task.id} onOpenChange={setDetailOpen} />
       <TaskUpdateDialog open={updateOpen} taskId={task.id} onOpenChange={setUpdateOpen} />
     </Item>
   );
