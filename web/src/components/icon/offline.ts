@@ -3,6 +3,7 @@ import type { ComponentType, SVGProps } from 'react';
 import ComputerLine from '~icons/ri/computer-line';
 import DownloadLine from '~icons/ri/download-line';
 import FolderLine from '~icons/ri/folder-line';
+import GlobalLine from '~icons/ri/global-line';
 import HeartPulseLine from '~icons/ri/heart-pulse-line';
 import ListCheck from '~icons/ri/list-check';
 import Progress3Line from '~icons/ri/progress-3-line';
@@ -19,6 +20,7 @@ export const OFFLINE_ICONS: Record<string, SvgIcon> = {
   'ri:computer-line': ComputerLine,
   'ri:download-line': DownloadLine,
   'ri:folder-line': FolderLine,
+  'ri:global-line': GlobalLine,
   'ri:heart-pulse-line': HeartPulseLine,
   'ri:list-check': ListCheck,
   'ri:progress-3-line': Progress3Line,
