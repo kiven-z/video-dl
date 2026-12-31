@@ -13,29 +13,32 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from '@/components/ui/sidebar';
+import { usePreferences } from '@/config/preferences-provider';
 import { usePreferencesDrawer } from '@/layouts/_shared/preferences-drawer';
 import { LayoutSidebarNavMain } from '@/layouts/layout-sidebar/components/nav-main.tsx';
-import { useDirectionPreferencesStore } from '@/store/preferences/direction-preferences';
 import { useLayoutPreferencesStore } from '@/store/preferences/layout-preferences';
 
 export function LayoutSidebar() {
   const { t } = useTranslation();
   const { setOpen: setPreferencesOpen } = usePreferencesDrawer();
-  const direction = useDirectionPreferencesStore((state) => state.direction);
+  const { preferences } = usePreferences();
   const layout = useLayoutPreferencesStore((state) => state.layout);
-  const tooltipSide = direction === 'rtl' ? 'left' : 'right';
 
   return (
     <Sidebar
       collapsible={layout === 'offcanvas' ? 'offcanvas' : 'icon'}
-      dir={direction}
-      side={direction === 'rtl' ? 'right' : 'left'}
+      dir={preferences.direction}
+      side={preferences.direction === 'rtl' ? 'right' : 'left'}
       variant="inset"
     >
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild size="lg" tooltip={{ children: t('app.name'), side: tooltipSide }}>
+            <SidebarMenuButton
+              asChild
+              size="lg"
+              tooltip={{ children: t('app.name'), side: preferences.direction === 'rtl' ? 'left' : 'right' }}
+            >
               <Link to="/">
                 <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
                   <span
@@ -61,7 +64,10 @@ export function LayoutSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton
-              tooltip={{ children: t('panel.systemSettings'), side: tooltipSide }}
+              tooltip={{
+                children: t('panel.systemSettings'),
+                side: preferences.direction === 'rtl' ? 'left' : 'right',
+              }}
               onClick={() => setPreferencesOpen(true)}
             >
               <Settings3Line />

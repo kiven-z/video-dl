@@ -1,7 +1,9 @@
+import type { AppConfig, Preferences } from './type';
+
 import LayoutOffcanvas from '@/assets/layout/layout-horizontal.svg?react';
 import LayoutIcon from '@/assets/layout/layout-vertical.svg?react';
 
-const APP_CONFIG = {
+const APP_CONFIG: AppConfig = {
   defaultColorScheme: 'system',
   themes: [
     { id: 'light', icon: 'ri:sun-line' },
@@ -22,4 +24,13 @@ const APP_CONFIG = {
   ],
 };
 
-export { APP_CONFIG };
+const DEFAULT_PREFERENCES: Preferences = {
+  colorScheme: APP_CONFIG.defaultColorScheme,
+  locale: APP_CONFIG.locales[0].locale,
+  layout: APP_CONFIG.layouts[0].id,
+  direction: APP_CONFIG.directionItems[0].id,
+  grey: false,
+  weak: false,
+};
+
+export { APP_CONFIG, DEFAULT_PREFERENCES };

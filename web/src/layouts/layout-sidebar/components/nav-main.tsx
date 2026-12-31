@@ -18,9 +18,9 @@ import {
   SidebarMenuSubItem,
   useSidebar,
 } from '@/components/ui/sidebar.tsx';
+import { usePreferences } from '@/config/preferences-provider';
 import { isNavHrefActive } from '@/layouts/_shared/utils/nav-href.ts';
 import { staticMenu } from '@/router/routes/static.ts';
-import { useDirectionPreferencesStore } from '@/store/preferences/direction-preferences.ts';
 
 function NavGroup({
   item,
@@ -77,8 +77,8 @@ export function LayoutSidebarNavMain() {
   const { t } = useTranslation();
   const pathname = useLocation().pathname;
   const { setOpenMobile } = useSidebar();
-  const direction = useDirectionPreferencesStore((state) => state.direction);
-  const tooltipSide = direction === 'rtl' ? 'left' : 'right';
+  const { preferences } = usePreferences();
+  const tooltipSide = preferences.direction === 'rtl' ? 'left' : 'right';
 
   return (
     <SidebarGroup>
