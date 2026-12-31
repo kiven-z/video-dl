@@ -30,11 +30,10 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    const handleChange = (event: MediaQueryListEvent) => {
-      setOsPrefersDark(event.matches);
-    };
-
     setOsPrefersDark(mediaQueryList.matches);
+
+    const handleChange = () => setOsPrefersDark(mediaQueryList.matches);
+
     mediaQueryList.addEventListener('change', handleChange);
 
     return () => {
@@ -51,18 +50,10 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     html.classList.toggle('dark', dark);
     html.classList.toggle('light', !dark);
     html.setAttribute('data-theme', resolvedTheme);
-  }, [dark, resolvedTheme]);
-
-  useEffect(() => {
-    document.documentElement.dir = preferences.direction;
-  }, [preferences.direction]);
-
-  useEffect(() => {
-    const html = document.documentElement;
-
+    html.dir = preferences.direction;
     html.classList.toggle('html-grey', preferences.grey);
     html.classList.toggle('html-weakness', preferences.weak);
-  }, [preferences.grey, preferences.weak]);
+  }, [dark, resolvedTheme, preferences.direction, preferences.grey, preferences.weak]);
 
   useEffect(() => {
     void i18n.changeLanguage(preferences.locale).then(() => {
