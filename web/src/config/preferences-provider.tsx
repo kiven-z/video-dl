@@ -21,6 +21,13 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     document.documentElement.dir = preferences.direction;
   }, [preferences.direction]);
 
+  useEffect(() => {
+    const html = document.documentElement;
+
+    html.classList.toggle('html-grey', preferences.grey);
+    html.classList.toggle('html-weakness', preferences.weak);
+  }, [preferences.grey, preferences.weak]);
+
   const updatePreferences = useCallback((patch: Partial<Preferences>) => {
     setPreferences((prev) => {
       const next = { ...prev, ...patch };

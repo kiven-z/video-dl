@@ -15,7 +15,6 @@ import { Switch } from '@/components/ui/switch';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { APP_CONFIG } from '@/config/app-config';
 import { usePreferences } from '@/config/preferences-provider';
-import { useDisplayPreferencesStore } from '@/store/preferences/display-preferences';
 import { useLayoutPreferencesStore } from '@/store/preferences/layout-preferences';
 import { useLocalePreferencesStore } from '@/store/preferences/locale-preferences.ts';
 import { useThemePreferencesStore } from '@/store/preferences/theme-preferences';
@@ -23,29 +22,26 @@ import { useThemePreferencesStore } from '@/store/preferences/theme-preferences'
 /** 偏好抽屉内容 */
 export function PreferencesPanel() {
   const { t } = useTranslation();
-
-  /** 语言 */
-  const locale = useLocalePreferencesStore((state) => state.locale);
-  const setLocale = useLocalePreferencesStore((state) => state.setLocale);
-
-  /** 文档方向 */
   const { preferences, updatePreferences } = usePreferences();
 
+  /** 语言 */
+  const locale = preferences.locale;
+  const setLocale = useLocalePreferencesStore((state) => state.setLocale);
+
   /** 布局 */
-  const layout = useLayoutPreferencesStore((state) => state.layout);
+  const layout = preferences.layout;
   const setLayout = useLayoutPreferencesStore((state) => state.setLayout);
 
   /** 主题 */
-  const colorScheme = useThemePreferencesStore((state) => state.colorScheme);
+  const colorScheme = preferences.colorScheme;
   const setColorScheme = useThemePreferencesStore((state) => state.setColorScheme);
 
-  /** 灰色与色弱模式 */
-  const grey = useDisplayPreferencesStore((state) => state.grey);
-  const setGrey = useDisplayPreferencesStore((state) => state.setGrey);
+  /** 方向 */
+  const direction = preferences.direction;
 
-  /** 色弱模式 */
-  const weak = useDisplayPreferencesStore((state) => state.weak);
-  const setWeak = useDisplayPreferencesStore((state) => state.setWeak);
+  /** 显示 */
+  const grey = preferences.grey;
+  const weak = preferences.weak;
 
   return (
     <div className="flex flex-col gap-6 pb-4">
@@ -121,7 +117,7 @@ export function PreferencesPanel() {
           className="w-full"
           spacing={0}
           type="single"
-          value={preferences.direction}
+          value={direction}
           variant="outline"
           onValueChange={(value) => {
             if (!value) {
@@ -150,13 +146,13 @@ export function PreferencesPanel() {
           <Label className="font-normal" htmlFor="pref-grey">
             {t('panel.display.grey')}
           </Label>
-          <Switch checked={grey} id="pref-grey" onCheckedChange={setGrey} />
+          <Switch checked={grey} id="pref-grey" onCheckedChange={(grey) => updatePreferences({ grey })} />
         </div>
         <div className="flex items-center justify-between gap-4">
           <Label className="font-normal" htmlFor="pref-weak">
             {t('panel.display.weak')}
           </Label>
-          <Switch checked={weak} id="pref-weak" onCheckedChange={setWeak} />
+          <Switch checked={weak} id="pref-weak" onCheckedChange={(weak) => updatePreferences({ weak })} />
         </div>
       </section>
     </div>
