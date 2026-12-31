@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
 import { deleteAllTasks } from './api';
@@ -26,6 +27,7 @@ const defaultQuery: TaskQuery = {
 };
 
 export default function TaskPage() {
+  const { t } = useTranslation();
   const confirm = useDialog();
 
   const form = useForm({
@@ -46,19 +48,19 @@ export default function TaskPage() {
     mutationFn: deleteAllTasks,
     onSuccess() {
       void queryClient.invalidateQueries({ queryKey: ['tasks', 'page'] });
-      toast.success('清空全部下载记录成功');
+      toast.success(t('task.toast.clearAllOk'));
       form.reset();
       setQuery(defaultQuery);
     },
     onError(error) {
-      toast.error(error instanceof Error ? error.message : '清空全部下载记录失败');
+      toast.error(error instanceof Error ? error.message : t('task.toast.clearAllFailed'));
     },
   });
 
   return (
     <section className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">任务</h1>
+        <h1 className="text-2xl font-bold">{t('routes.task')}</h1>
       </div>
 
       <FormProvider {...form}>
@@ -81,15 +83,15 @@ export default function TaskPage() {
             variant="destructive"
             onClick={() => {
               confirm.warning({
-                title: '清空全部下载记录',
-                content: '清空后无法恢复，确认继续？',
+                title: t('task.clearAll'),
+                content: t('task.clearAllConfirm'),
                 async onOk() {
                   await clearAllTasks.mutateAsync();
                 },
               });
             }}
           >
-            清空全部下载记录
+            {t('task.clearAll')}
           </Button>
         </div>
 

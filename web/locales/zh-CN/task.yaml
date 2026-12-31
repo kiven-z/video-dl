@@ -1,0 +1,6 @@
+task:
+  clearAll: 清空全部下载记录
+  clearAllConfirm: 清空后无法恢复，确认继续？
+  toast:
+    clearAllOk: 清空全部下载记录成功
+    clearAllFailed: 清空全部下载记录失败

@@ -1,0 +1,6 @@
+task:
+  clearAll: Clear all download records
+  clearAllConfirm: This cannot be undone. Continue?
+  toast:
+    clearAllOk: All download records cleared
+    clearAllFailed: Failed to clear download records
