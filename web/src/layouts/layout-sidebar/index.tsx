@@ -14,7 +14,7 @@ import {
   SidebarRail,
 } from '@/components/ui/sidebar';
 import { usePreferencesDrawer } from '@/layouts/_shared/preferences-drawer';
-import { LayoutSidebarNavMain } from '@/layouts/layout-sidebar/components/nav-main';
+import { LayoutSidebarNavMain } from '@/layouts/layout-sidebar/components/nav-main.tsx';
 import { useDirectionPreferencesStore } from '@/store/preferences/direction-preferences';
 import { useLayoutPreferencesStore } from '@/store/preferences/layout-preferences';
 

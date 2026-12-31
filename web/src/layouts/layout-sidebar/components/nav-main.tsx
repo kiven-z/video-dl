@@ -1,4 +1,4 @@
-import type { MenuGroup } from '@/router/access/menu';
+import type { MenuGroup } from '@/router/access/menu.ts';
 
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -7,7 +7,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 import ArrowRightSLine from '~icons/ri/arrow-right-s-line';
 
 import { Icon } from '@/components/icon';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible.tsx';
 import {
   SidebarGroup,
   SidebarMenu,
@@ -17,10 +17,10 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   useSidebar,
-} from '@/components/ui/sidebar';
-import { isNavHrefActive } from '@/layouts/_shared/utils/nav-href';
-import { staticMenu } from '@/router/routes/static';
-import { useDirectionPreferencesStore } from '@/store/preferences/direction-preferences';
+} from '@/components/ui/sidebar.tsx';
+import { isNavHrefActive } from '@/layouts/_shared/utils/nav-href.ts';
+import { staticMenu } from '@/router/routes/static.ts';
+import { useDirectionPreferencesStore } from '@/store/preferences/direction-preferences.ts';
 
 function NavGroup({
   item,
