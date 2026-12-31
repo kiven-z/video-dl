@@ -30,6 +30,42 @@ task:
     PAUSED: Paused
     FAILED: Failed
     SUCCEEDED: Succeeded
+  statusBadge:
+    QUEUED: Queued
+    RUNNING: Downloading...
+    PAUSED: Paused
+    FAILED: Download failed
+    SUCCEEDED: Download succeeded
   toast:
     clearAllOk: All download records cleared
     clearAllFailed: Failed to clear download records
+    pauseOk: Task paused
+    pauseFailed: Failed to pause the task
+    resumeOk: Task resumed
+    resumeFailed: Failed to resume the task
+    deleteOk: Task deleted
+    deleteFailed: Failed to delete the task
+    updateOk: Task updated and requeued
+    updateFailed: Failed to update the task
+  progress:
+    downloading: '{{count}} downloading'
+    unknownSize: Unknown
+  detail:
+    dialogTitle: Task details
+    id: ID
+    title: Title
+    url: URL
+    filename: Filename
+    status: Status
+    downloaded: Downloaded
+    batchId: Batch ID
+    remark: Remark
+    error: Error
+    createdAt: Created at
+    updatedAt: Updated at
+    options: Download options
+  update:
+    dialogTitle: Edit task
+    optionsJson: Options snapshot (optionsJson)
+    remark: Remark
+    optionsJsonInvalid: optionsJson must be a valid JSON object

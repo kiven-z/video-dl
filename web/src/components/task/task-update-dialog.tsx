@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
 import type { TaskDetail } from '@/features/task/types/task';
+import type { ReactNode } from 'react';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -24,21 +24,23 @@ interface TaskUpdateDialogProps {
   onOpenChange: (open: boolean) => void;
 }
 
-const taskUpdateSchema = z.object({
-  id: z.string(),
-  optionsJson: z.string().refine((value: string) => {
-    try {
-      const parsed = JSON.parse(value);
+function createTaskUpdateSchema(messages: { optionsJsonInvalid: string }) {
+  return z.object({
+    id: z.string(),
+    optionsJson: z.string().refine((value: string) => {
+      try {
+        const parsed = JSON.parse(value);
 
-      return Boolean(parsed) && typeof parsed === 'object' && !Array.isArray(parsed);
-    } catch {
-      return false;
-    }
-  }, 'optionsJson 必须是合法的 JSON 对象'),
-  remark: z.string(),
-});
+        return Boolean(parsed) && typeof parsed === 'object' && !Array.isArray(parsed);
+      } catch {
+        return false;
+      }
+    }, messages.optionsJsonInvalid),
+    remark: z.string(),
+  });
+}
 
-type TaskUpdateFormValues = z.infer<typeof taskUpdateSchema>;
+type TaskUpdateFormValues = z.infer<ReturnType<typeof createTaskUpdateSchema>>;
 
 export function TaskUpdateDialog({ open, taskId, onOpenChange }: TaskUpdateDialogProps) {
   const { t } = useTranslation();
@@ -82,8 +84,13 @@ interface TaskUpdateFormProps {
 }
 
 function TaskUpdateForm({ detail, open, onOpenChange }: TaskUpdateFormProps) {
+  const { t } = useTranslation();
   const form = useForm<TaskUpdateFormValues>({
-    resolver: zodResolver(taskUpdateSchema),
+    resolver: zodResolver(
+      createTaskUpdateSchema({
+        optionsJsonInvalid: t('task.update.optionsJsonInvalid'),
+      })
+    ),
     values: {
       id: detail.id,
       optionsJson: detail.optionsJson ? JSON.stringify(JSON.parse(detail.optionsJson), null, 2) : '',
@@ -97,11 +104,11 @@ function TaskUpdateForm({ detail, open, onOpenChange }: TaskUpdateFormProps) {
     onSuccess() {
       void queryClient.invalidateQueries({ queryKey: ['tasks', 'page'] });
       void queryClient.invalidateQueries({ queryKey: ['tasks', 'detail', { id: detail.id }] });
-      toast.success('任务已修改并重新入队');
+      toast.success(t('task.toast.updateOk'));
       onOpenChange(false);
     },
     onError(error) {
-      toast.error(error instanceof Error ? error.message : '修改任务失败');
+      toast.error(error instanceof Error ? error.message : t('task.toast.updateFailed'));
     },
   });
 
@@ -130,7 +137,7 @@ function TaskUpdateForm({ detail, open, onOpenChange }: TaskUpdateFormProps) {
           name="optionsJson"
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid || undefined}>
-              <FieldLabel htmlFor={field.name}>配置快照（optionsJson）</FieldLabel>
+              <FieldLabel htmlFor={field.name}>{t('task.update.optionsJson')}</FieldLabel>
               <Textarea
                 {...field}
                 aria-invalid={fieldState.invalid}
@@ -147,7 +154,7 @@ function TaskUpdateForm({ detail, open, onOpenChange }: TaskUpdateFormProps) {
           name="remark"
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid || undefined}>
-              <FieldLabel htmlFor={field.name}>备注（remark）</FieldLabel>
+              <FieldLabel htmlFor={field.name}>{t('task.update.remark')}</FieldLabel>
               <Textarea {...field} aria-invalid={fieldState.invalid} id={field.name} />
               {fieldState.error && <FieldError>{fieldState.error.message}</FieldError>}
             </Field>
@@ -175,13 +182,15 @@ function TaskUpdateShell({
   onOpenChange,
   children,
 }: TaskUpdateShellProps) {
+  const { t } = useTranslation();
+
   return (
     <Dialog
       confirmLoading={confirmLoading}
       hideFooter={hideFooter}
       open={open}
       size="cover"
-      title="修改任务"
+      title={t('task.update.dialogTitle')}
       onConfirm={onConfirm}
       onOpenChange={onOpenChange}
     >

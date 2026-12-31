@@ -3,6 +3,7 @@ import type { TaskStatus } from './task';
 import { Loader2 } from 'lucide-react';
 import { type ComponentProps } from 'react';
 
+import { i18n } from '@/app/i18n';
 import { Badge } from '@/components/ui/badge.tsx';
 
 interface StatusMeta {
@@ -11,20 +12,22 @@ interface StatusMeta {
   spinning?: boolean;
 }
 
-const STATUS_META: Record<TaskStatus, StatusMeta> = {
-  QUEUED: { label: '排队中', variant: 'outline' },
-  RUNNING: { label: '下载中...', variant: 'secondary', spinning: true },
-  PAUSED: { label: '暂停中', variant: 'secondary' },
-  FAILED: { label: '下载失败', variant: 'destructive' },
-  SUCCEEDED: { label: '下载成功', variant: 'default' },
-};
+function statusMeta(): Record<TaskStatus, StatusMeta> {
+  return {
+    QUEUED: { label: i18n.t('task.statusBadge.QUEUED'), variant: 'outline' },
+    RUNNING: { label: i18n.t('task.statusBadge.RUNNING'), variant: 'secondary', spinning: true },
+    PAUSED: { label: i18n.t('task.statusBadge.PAUSED'), variant: 'secondary' },
+    FAILED: { label: i18n.t('task.statusBadge.FAILED'), variant: 'destructive' },
+    SUCCEEDED: { label: i18n.t('task.statusBadge.SUCCEEDED'), variant: 'default' },
+  };
+}
 
 interface TaskStatusBadgeProps {
   status: TaskStatus;
 }
 
 export function TaskStatusBadge({ status }: TaskStatusBadgeProps) {
-  const meta = STATUS_META[status];
+  const meta = statusMeta()[status];
 
   return (
     <Badge variant={meta.variant}>

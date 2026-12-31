@@ -30,6 +30,42 @@ task:
     PAUSED: 暂停
     FAILED: 失败
     SUCCEEDED: 成功
+  statusBadge:
+    QUEUED: 排队中
+    RUNNING: 下载中...
+    PAUSED: 暂停中
+    FAILED: 下载失败
+    SUCCEEDED: 下载成功
   toast:
     clearAllOk: 清空全部下载记录成功
     clearAllFailed: 清空全部下载记录失败
+    pauseOk: 任务已暂停
+    pauseFailed: 暂停任务失败
+    resumeOk: 任务已恢复
+    resumeFailed: 恢复任务失败
+    deleteOk: 任务已删除
+    deleteFailed: 删除任务失败
+    updateOk: 任务已修改并重新入队
+    updateFailed: 修改任务失败
+  progress:
+    downloading: '{{count}} 个正在下载'
+    unknownSize: 未知
+  detail:
+    dialogTitle: 任务详情
+    id: ID
+    title: 标题
+    url: URL
+    filename: 文件名
+    status: 状态
+    downloaded: 已下载
+    batchId: 批次号
+    remark: 备注
+    error: 错误信息
+    createdAt: 创建时间
+    updatedAt: 更新时间
+    options: 下载参数
+  update:
+    dialogTitle: 修改任务
+    optionsJson: 配置快照（optionsJson）
+    remark: 备注（remark）
+    optionsJsonInvalid: optionsJson 必须是合法的 JSON 对象

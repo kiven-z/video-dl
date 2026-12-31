@@ -62,25 +62,45 @@ export function TaskDetailDialog({ open, taskId, onOpenChange }: TaskDetailDialo
   return (
     <TaskDetailCard open={open} onOpenChange={onOpenChange}>
       <ul className="flex min-w-0 flex-col gap-2 wrap-anywhere">
-        <li>ID：{detail.id}</li>
-        <li>标题：{detail.title || '-'}</li>
-        <li>URL：{detail.url || '-'}</li>
-        <li>文件名：{detail.filename || '-'}</li>
-        <li>状态：{detail.status || '-'}</li>
         <li>
-          已下载：{detail.downloadedBytes != null ? formatBytes(detail.downloadedBytes) : '-'} /
+          {t('task.detail.id')}：{detail.id}
+        </li>
+        <li>
+          {t('task.detail.title')}：{detail.title || '-'}
+        </li>
+        <li>
+          {t('task.detail.url')}：{detail.url || '-'}
+        </li>
+        <li>
+          {t('task.detail.filename')}：{detail.filename || '-'}
+        </li>
+        <li>
+          {t('task.detail.status')}：{t(`task.status.${detail.status}`)}
+        </li>
+        <li>
+          {t('task.detail.downloaded')}：{detail.downloadedBytes != null ? formatBytes(detail.downloadedBytes) : '-'} /
           {detail.totalBytes != null ? formatBytes(detail.totalBytes) : '-'}
         </li>
-        <li>批次号：{detail.batchId || '-'}</li>
-        <li>备注：{detail.remark || '-'}</li>
-        <li>错误信息：{detail.error || '-'}</li>
-        <li>创建时间：{detail.createdAt}</li>
-        <li>更新时间：{detail.updatedAt}</li>
+        <li>
+          {t('task.detail.batchId')}：{detail.batchId || '-'}
+        </li>
+        <li>
+          {t('task.detail.remark')}：{detail.remark || '-'}
+        </li>
+        <li>
+          {t('task.detail.error')}：{detail.error || '-'}
+        </li>
+        <li>
+          {t('task.detail.createdAt')}：{detail.createdAt}
+        </li>
+        <li>
+          {t('task.detail.updatedAt')}：{detail.updatedAt}
+        </li>
 
         <li className="min-w-0">
           <CodeBlock>
             <CodeBlockHeader>
-              <CodeBlockTitle>下载参数</CodeBlockTitle>
+              <CodeBlockTitle>{t('task.detail.options')}</CodeBlockTitle>
               <CodeBlockActions>
                 <CodeBlockCopyButton value={optionsText} />
               </CodeBlockActions>
@@ -101,8 +121,10 @@ interface TaskDetailCardProps {
 }
 
 function TaskDetailCard({ open, onOpenChange, children }: TaskDetailCardProps) {
+  const { t } = useTranslation();
+
   return (
-    <Dialog hideFooter open={open} size="cover" title="任务详情" onOpenChange={onOpenChange}>
+    <Dialog hideFooter open={open} size="cover" title={t('task.detail.dialogTitle')} onOpenChange={onOpenChange}>
       {children}
     </Dialog>
   );

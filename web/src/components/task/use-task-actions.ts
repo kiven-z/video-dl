@@ -1,20 +1,22 @@
 import { useMutation } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
 import { queryClient } from '@/app/tan-query';
 import { deleteTasks, pauseTask, resumeTask } from '@/features/task/api';
 
 export function useTaskActions(taskId: string) {
+  const { t } = useTranslation();
   const invalidateTasks = () => queryClient.invalidateQueries({ queryKey: ['tasks', 'page'] });
 
   const pause = useMutation({
     mutationFn: () => pauseTask(taskId),
     onSuccess() {
       void invalidateTasks();
-      toast.success('任务已暂停');
+      toast.success(t('task.toast.pauseOk'));
     },
     onError(error) {
-      toast.error(error instanceof Error ? error.message : '暂停任务失败');
+      toast.error(error instanceof Error ? error.message : t('task.toast.pauseFailed'));
     },
   });
 
@@ -22,10 +24,10 @@ export function useTaskActions(taskId: string) {
     mutationFn: () => resumeTask(taskId),
     onSuccess() {
       void invalidateTasks();
-      toast.success('任务已恢复');
+      toast.success(t('task.toast.resumeOk'));
     },
     onError(error) {
-      toast.error(error instanceof Error ? error.message : '恢复任务失败');
+      toast.error(error instanceof Error ? error.message : t('task.toast.resumeFailed'));
     },
   });
 
@@ -33,10 +35,10 @@ export function useTaskActions(taskId: string) {
     mutationFn: () => deleteTasks([taskId]),
     onSuccess() {
       void invalidateTasks();
-      toast.success('任务已删除');
+      toast.success(t('task.toast.deleteOk'));
     },
     onError(error) {
-      toast.error(error instanceof Error ? error.message : '删除任务失败');
+      toast.error(error instanceof Error ? error.message : t('task.toast.deleteFailed'));
     },
   });
 

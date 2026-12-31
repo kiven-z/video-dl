@@ -42,7 +42,7 @@ export default function TaskProgressPage() {
     <Card>
       <CardHeader>
         <CardTitle>{t('routes.taskProgress')}</CardTitle>
-        <CardDescription>{list.length}个正在下载</CardDescription>
+        <CardDescription>{t('task.progress.downloading', { count: list.length })}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         {list.map((task) => {
@@ -57,7 +57,7 @@ export default function TaskProgressPage() {
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   {progress !== undefined && <Progress value={progress} />}
                   <span className="text-xs text-muted-foreground">
-                    {formatBytes(downloaded)} / {total ? formatBytes(total) : '未知'}
+                    {formatBytes(downloaded)} / {total ? formatBytes(total) : t('task.progress.unknownSize')}
                   </span>
                 </div>
               }
