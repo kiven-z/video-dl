@@ -3,24 +3,10 @@ import type { CSSProperties } from 'react';
 import { CircleCheckIcon, InfoIcon, Loader2Icon, OctagonXIcon, TriangleAlertIcon } from 'lucide-react';
 import { Toaster as Sonner, type ToasterProps } from 'sonner';
 
-import { useThemePreferencesStore } from '@/store/preferences/theme-preferences';
-
-function resolveToasterTheme(colorScheme: string, osPrefersDark: boolean): NonNullable<ToasterProps['theme']> {
-  if (colorScheme === 'dark') {
-    return 'dark';
-  }
-
-  if (colorScheme === 'light') {
-    return 'light';
-  }
-
-  return osPrefersDark ? 'dark' : 'light';
-}
+import { usePreferences } from '@/config/preferences-provider';
 
 const Toaster = ({ ...props }: ToasterProps) => {
-  const colorScheme = useThemePreferencesStore((state) => state.colorScheme);
-  const osPrefersDark = useThemePreferencesStore((state) => state.osPrefersDark);
-  const theme = resolveToasterTheme(colorScheme, osPrefersDark);
+  const { resolvedTheme } = usePreferences();
 
   return (
     <Sonner
@@ -40,7 +26,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
           '--border-radius': 'var(--radius)',
         } as CSSProperties
       }
-      theme={theme}
+      theme={resolvedTheme}
       toastOptions={{
         classNames: {
           toast: 'cn-toast',

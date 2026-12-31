@@ -16,17 +16,15 @@ import {
 import { usePreferences } from '@/config/preferences-provider';
 import { usePreferencesDrawer } from '@/layouts/_shared/preferences-drawer';
 import { LayoutSidebarNavMain } from '@/layouts/layout-sidebar/components/nav-main.tsx';
-import { useLayoutPreferencesStore } from '@/store/preferences/layout-preferences';
 
 export function LayoutSidebar() {
   const { t } = useTranslation();
   const { setOpen: setPreferencesOpen } = usePreferencesDrawer();
   const { preferences } = usePreferences();
-  const layout = useLayoutPreferencesStore((state) => state.layout);
 
   return (
     <Sidebar
-      collapsible={layout === 'offcanvas' ? 'offcanvas' : 'icon'}
+      collapsible={preferences.layout === 'offcanvas' ? 'offcanvas' : 'icon'}
       dir={preferences.direction}
       side={preferences.direction === 'rtl' ? 'right' : 'left'}
       variant="inset"

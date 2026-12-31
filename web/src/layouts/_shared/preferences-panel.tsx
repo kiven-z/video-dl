@@ -15,9 +15,6 @@ import { Switch } from '@/components/ui/switch';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { APP_CONFIG } from '@/config/app-config';
 import { usePreferences } from '@/config/preferences-provider';
-import { useLayoutPreferencesStore } from '@/store/preferences/layout-preferences';
-import { useLocalePreferencesStore } from '@/store/preferences/locale-preferences.ts';
-import { useThemePreferencesStore } from '@/store/preferences/theme-preferences';
 
 /** 偏好抽屉内容 */
 export function PreferencesPanel() {
@@ -26,15 +23,12 @@ export function PreferencesPanel() {
 
   /** 语言 */
   const locale = preferences.locale;
-  const setLocale = useLocalePreferencesStore((state) => state.setLocale);
 
   /** 布局 */
   const layout = preferences.layout;
-  const setLayout = useLayoutPreferencesStore((state) => state.setLayout);
 
   /** 主题 */
   const colorScheme = preferences.colorScheme;
-  const setColorScheme = useThemePreferencesStore((state) => state.setColorScheme);
 
   /** 方向 */
   const direction = preferences.direction;
@@ -54,7 +48,7 @@ export function PreferencesPanel() {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuRadioGroup value={locale} onValueChange={setLocale}>
+            <DropdownMenuRadioGroup value={locale} onValueChange={(value) => updatePreferences({ locale: value })}>
               {APP_CONFIG.locales.map(({ locale: localeId, label }) => (
                 <DropdownMenuRadioItem key={localeId} value={localeId}>
                   {label}
@@ -74,7 +68,13 @@ export function PreferencesPanel() {
           type="single"
           value={colorScheme}
           variant="outline"
-          onValueChange={setColorScheme}
+          onValueChange={(value) => {
+            if (!value) {
+              return;
+            }
+
+            updatePreferences({ colorScheme: value });
+          }}
         >
           {APP_CONFIG.themes.map(({ id, icon }) => (
             <ToggleGroupItem key={id} className="flex-1" value={id}>
@@ -94,7 +94,13 @@ export function PreferencesPanel() {
           type="single"
           value={layout}
           variant="outline"
-          onValueChange={setLayout}
+          onValueChange={(value) => {
+            if (!value) {
+              return;
+            }
+
+            updatePreferences({ layout: value });
+          }}
         >
           {APP_CONFIG.layouts.map(({ id, icon: LayoutIcon }) => (
             // 未采用的样式：h-auto! flex-1 flex-col gap-1.5 py-2 text-center whitespace-normal!

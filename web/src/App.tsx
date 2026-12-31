@@ -11,23 +11,29 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { PreferencesProvider, usePreferences } from '@/config/preferences-provider';
 import { router } from '@/router';
 
-function App() {
+function AppProviders() {
   const { preferences } = usePreferences();
 
   return (
+    <I18nextProvider i18n={i18n}>
+      <QueryClientProvider client={queryClient}>
+        <DirectionProvider dir={preferences.direction}>
+          <TooltipProvider>
+            <DialogProvider>
+              <RouterProvider future={{ v7_startTransition: true }} router={router} />
+              <Toaster position="top-right" />
+            </DialogProvider>
+          </TooltipProvider>
+        </DirectionProvider>
+      </QueryClientProvider>
+    </I18nextProvider>
+  );
+}
+
+function App() {
+  return (
     <PreferencesProvider>
-      <I18nextProvider i18n={i18n}>
-        <QueryClientProvider client={queryClient}>
-          <DirectionProvider dir={preferences.direction}>
-            <TooltipProvider>
-              <DialogProvider>
-                <RouterProvider future={{ v7_startTransition: true }} router={router} />
-                <Toaster position="top-right" />
-              </DialogProvider>
-            </TooltipProvider>
-          </DirectionProvider>
-        </QueryClientProvider>
-      </I18nextProvider>
+      <AppProviders />
     </PreferencesProvider>
   );
 }
