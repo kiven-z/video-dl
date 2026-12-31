@@ -1,4 +1,3 @@
-import { useDirectionPreferencesStore } from '@/store/preferences/direction-preferences';
 import { useDisplayPreferencesStore } from '@/store/preferences/display-preferences';
 import { useLayoutPreferencesStore } from '@/store/preferences/layout-preferences';
 import { useLocalePreferencesStore } from '@/store/preferences/locale-preferences';
@@ -31,19 +30,16 @@ export async function applyHydratedUiPreferences(): Promise<void> {
   await Promise.all([
     waitHydrated(useThemePreferencesStore),
     waitHydrated(useLocalePreferencesStore),
-    waitHydrated(useDirectionPreferencesStore),
     waitHydrated(useLayoutPreferencesStore),
     waitHydrated(useDisplayPreferencesStore),
   ]);
 
   const theme = useThemePreferencesStore.getState();
   const locale = useLocalePreferencesStore.getState();
-  const direction = useDirectionPreferencesStore.getState();
   const display = useDisplayPreferencesStore.getState();
 
   theme.applyToDom();
   theme.startSystemThemeWatch();
   locale.applyToDom();
-  direction.applyToDom();
   display.applyToDom();
 }

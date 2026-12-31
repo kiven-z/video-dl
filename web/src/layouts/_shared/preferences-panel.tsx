@@ -14,7 +14,7 @@ import { Separator } from '@/components/ui/separator';
 import { Switch } from '@/components/ui/switch';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { APP_CONFIG } from '@/config/app-config';
-import { useDirectionPreferencesStore } from '@/store/preferences/direction-preferences';
+import { usePreferences } from '@/config/preferences-provider';
 import { useDisplayPreferencesStore } from '@/store/preferences/display-preferences';
 import { useLayoutPreferencesStore } from '@/store/preferences/layout-preferences';
 import { useLocalePreferencesStore } from '@/store/preferences/locale-preferences.ts';
@@ -29,8 +29,7 @@ export function PreferencesPanel() {
   const setLocale = useLocalePreferencesStore((state) => state.setLocale);
 
   /** 文档方向 */
-  const direction = useDirectionPreferencesStore((state) => state.direction);
-  const setDirection = useDirectionPreferencesStore((state) => state.setDirection);
+  const { preferences, updatePreferences } = usePreferences();
 
   /** 布局 */
   const layout = useLayoutPreferencesStore((state) => state.layout);
@@ -122,9 +121,17 @@ export function PreferencesPanel() {
           className="w-full"
           spacing={0}
           type="single"
-          value={direction}
+          value={preferences.direction}
           variant="outline"
-          onValueChange={setDirection}
+          onValueChange={(value) => {
+            if (!value) {
+              return;
+            }
+
+            const direction = value as 'ltr' | 'rtl';
+
+            updatePreferences({ direction });
+          }}
         >
           {APP_CONFIG.directionItems.map(({ id, icon }) => (
             <ToggleGroupItem key={id} className="flex-1" value={id}>
