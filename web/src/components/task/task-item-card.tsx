@@ -3,6 +3,7 @@ import type { Task, TaskStatus } from './task';
 
 import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { TaskDetailDialog } from './task-detail-dialog';
 import { TaskStatusBadge } from './task-status-badge';
@@ -28,18 +29,19 @@ interface PrimaryActionMeta {
   variant: ComponentProps<typeof Button>['variant'];
 }
 
-const PRIMARY_ACTION_META: Partial<Record<TaskStatus, PrimaryActionMeta>> = {
-  RUNNING: { key: 'pause', label: '暂停', variant: 'secondary' },
-  PAUSED: { key: 'resume', label: '继续', variant: 'secondary' },
-  FAILED: { key: 'resume', label: '重试', variant: 'secondary' },
-};
-
 interface TaskItemCardProps {
   task: Task;
   footer?: ReactNode;
 }
 
 export function TaskItemCard({ task, footer }: TaskItemCardProps) {
+  const { t } = useTranslation();
+  const PRIMARY_ACTION_META: Partial<Record<TaskStatus, PrimaryActionMeta>> = {
+    RUNNING: { key: 'pause', label: t('task.action.pause'), variant: 'secondary' },
+    PAUSED: { key: 'resume', label: t('task.action.resume'), variant: 'secondary' },
+    FAILED: { key: 'resume', label: t('task.action.retry'), variant: 'secondary' },
+  };
+
   const total = task.totalBytes ?? 0;
   const confirm = useDialog();
   const [detailOpen, setDetailOpen] = useState(false);
@@ -61,7 +63,7 @@ export function TaskItemCard({ task, footer }: TaskItemCardProps) {
 
       <ItemContent>
         <ItemTitle>
-          {task.title || task.url || '未命名任务'}
+          {task.title || task.url || t('task.untitled')}
           <span className="font-normal text-muted-foreground">· {formatBytes(total)}</span>
           <TaskStatusBadge status={task.status} />
         </ItemTitle>
@@ -74,10 +76,10 @@ export function TaskItemCard({ task, footer }: TaskItemCardProps) {
 
       <ItemActions>
         <Button variant="secondary" onClick={() => setDetailOpen(true)}>
-          详情
+          {t('task.action.detail')}
         </Button>
         <Button disabled={busy} variant="secondary" onClick={() => setUpdateOpen(true)}>
-          修改
+          {t('task.action.edit')}
         </Button>
         {primary && (
           <Button disabled={busy} variant={primary.variant} onClick={() => primaryMutation.mutate()}>
@@ -89,15 +91,15 @@ export function TaskItemCard({ task, footer }: TaskItemCardProps) {
           variant="destructive"
           onClick={() => {
             confirm.warning({
-              title: '删除任务',
-              content: '将停止下载并清理未完成的分片文件，确认删除？',
+              title: t('task.deleteTitle'),
+              content: t('task.deleteConfirm'),
               async onOk() {
                 await remove.mutateAsync();
               },
             });
           }}
         >
-          {remove.isPending ? <Loader2 className="animate-spin" /> : '删除'}
+          {remove.isPending ? <Loader2 className="animate-spin" /> : t('task.action.delete')}
         </Button>
       </ItemActions>
 

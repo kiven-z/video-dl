@@ -1,6 +1,7 @@
 import type { TaskStatus } from '@/components/task';
 
 import { Controller, useFormContext } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 
 import { taskStatuses } from '../constants';
 
@@ -33,6 +34,7 @@ interface TaskFormProps {
 }
 
 export default function TaskForm({ onSubmit, onReset }: TaskFormProps) {
+  const { t } = useTranslation();
   const { control } = useFormContext<TaskFormValues>();
 
   return (
@@ -42,8 +44,13 @@ export default function TaskForm({ onSubmit, onReset }: TaskFormProps) {
         name="url"
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid || undefined}>
-            <FieldLabel htmlFor={field.name}>视频地址</FieldLabel>
-            <Input {...field} aria-invalid={fieldState.invalid} id={field.name} placeholder="按地址筛选" />
+            <FieldLabel htmlFor={field.name}>{t('task.filter.url')}</FieldLabel>
+            <Input
+              {...field}
+              aria-invalid={fieldState.invalid}
+              id={field.name}
+              placeholder={t('task.filter.urlPlaceholder')}
+            />
             {fieldState.error && <FieldError>{fieldState.error.message}</FieldError>}
           </Field>
         )}
@@ -56,8 +63,13 @@ export default function TaskForm({ onSubmit, onReset }: TaskFormProps) {
         name="title"
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid || undefined}>
-            <FieldLabel htmlFor={field.name}>标题</FieldLabel>
-            <Input {...field} aria-invalid={fieldState.invalid} id={field.name} placeholder="按标题筛选" />
+            <FieldLabel htmlFor={field.name}>{t('task.filter.title')}</FieldLabel>
+            <Input
+              {...field}
+              aria-invalid={fieldState.invalid}
+              id={field.name}
+              placeholder={t('task.filter.titlePlaceholder')}
+            />
             {fieldState.error && <FieldError>{fieldState.error.message}</FieldError>}
           </Field>
         )}
@@ -68,8 +80,13 @@ export default function TaskForm({ onSubmit, onReset }: TaskFormProps) {
         name="filename"
         render={({ field, fieldState }) => (
           <Field data-invalid={fieldState.invalid || undefined}>
-            <FieldLabel htmlFor={field.name}>文件名</FieldLabel>
-            <Input {...field} aria-invalid={fieldState.invalid} id={field.name} placeholder="按文件名筛选" />
+            <FieldLabel htmlFor={field.name}>{t('task.filter.filename')}</FieldLabel>
+            <Input
+              {...field}
+              aria-invalid={fieldState.invalid}
+              id={field.name}
+              placeholder={t('task.filter.filenamePlaceholder')}
+            />
             {fieldState.error && <FieldError>{fieldState.error.message}</FieldError>}
           </Field>
         )}
@@ -77,12 +94,12 @@ export default function TaskForm({ onSubmit, onReset }: TaskFormProps) {
 
       <Field>
         <FieldLabel aria-hidden className="invisible">
-          操作
+          {t('task.filter.actions')}
         </FieldLabel>
         <div className="flex gap-2">
-          <Button type="submit">查询</Button>
+          <Button type="submit">{t('task.filter.search')}</Button>
           <Button type="button" variant="secondary" onClick={onReset}>
-            重置
+            {t('task.filter.reset')}
           </Button>
         </div>
       </Field>
@@ -91,8 +108,10 @@ export default function TaskForm({ onSubmit, onReset }: TaskFormProps) {
 }
 
 function TaskStatusField() {
+  const { t } = useTranslation();
   const { control } = useFormContext<TaskFormValues>();
   const anchor = useComboboxAnchor();
+  const statuses = taskStatuses();
 
   return (
     <Controller
@@ -100,12 +119,12 @@ function TaskStatusField() {
       name="status"
       render={({ field, fieldState }) => (
         <Field data-invalid={fieldState.invalid || undefined}>
-          <FieldLabel>状态</FieldLabel>
+          <FieldLabel>{t('task.filter.status')}</FieldLabel>
           <Combobox
             multiple
             itemToStringLabel={(item) => item.label}
-            items={taskStatuses}
-            value={taskStatuses.filter((status) => field.value.includes(status.value))}
+            items={statuses}
+            value={statuses.filter((status) => field.value.includes(status.value))}
             onValueChange={(items) => field.onChange(items.map((item) => item.value))}
           >
             <ComboboxChips ref={anchor} aria-invalid={fieldState.invalid}>
@@ -117,7 +136,7 @@ function TaskStatusField() {
                     ))}
                     <ComboboxChipsInput
                       id={field.name}
-                      placeholder={values.length === 0 ? '选择状态' : ''}
+                      placeholder={values.length === 0 ? t('task.filter.statusPlaceholder') : ''}
                       onBlur={field.onBlur}
                     />
                   </>
@@ -125,7 +144,7 @@ function TaskStatusField() {
               </ComboboxValue>
             </ComboboxChips>
             <ComboboxContent anchor={anchor}>
-              <ComboboxEmpty>没有匹配的状态</ComboboxEmpty>
+              <ComboboxEmpty>{t('task.filter.statusEmpty')}</ComboboxEmpty>
               <ComboboxList>
                 {(item) => (
                   <ComboboxItem key={item.value} value={item}>

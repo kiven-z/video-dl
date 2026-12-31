@@ -1,6 +1,35 @@
 task:
   clearAll: Clear all download records
   clearAllConfirm: This cannot be undone. Continue?
+  untitled: Untitled task
+  deleteTitle: Delete task
+  deleteConfirm: This stops the download and removes unfinished fragments. Delete?
+  filter:
+    url: Video URL
+    urlPlaceholder: Filter by URL
+    title: Title
+    titlePlaceholder: Filter by title
+    filename: Filename
+    filenamePlaceholder: Filter by filename
+    status: Status
+    statusPlaceholder: Select status
+    statusEmpty: No matching status
+    actions: Actions
+    search: Search
+    reset: Reset
+  action:
+    pause: Pause
+    resume: Resume
+    retry: Retry
+    detail: Details
+    edit: Edit
+    delete: Delete
+  status:
+    QUEUED: Queued
+    RUNNING: Running
+    PAUSED: Paused
+    FAILED: Failed
+    SUCCEEDED: Succeeded
   toast:
     clearAllOk: All download records cleared
     clearAllFailed: Failed to clear download records

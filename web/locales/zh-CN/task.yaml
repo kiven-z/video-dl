@@ -1,6 +1,35 @@
 task:
   clearAll: 清空全部下载记录
   clearAllConfirm: 清空后无法恢复，确认继续？
+  untitled: 未命名任务
+  deleteTitle: 删除任务
+  deleteConfirm: 将停止下载并清理未完成的分片文件，确认删除？
+  filter:
+    url: 视频地址
+    urlPlaceholder: 按地址筛选
+    title: 标题
+    titlePlaceholder: 按标题筛选
+    filename: 文件名
+    filenamePlaceholder: 按文件名筛选
+    status: 状态
+    statusPlaceholder: 选择状态
+    statusEmpty: 没有匹配的状态
+    actions: 操作
+    search: 查询
+    reset: 重置
+  action:
+    pause: 暂停
+    resume: 继续
+    retry: 重试
+    detail: 详情
+    edit: 修改
+    delete: 删除
+  status:
+    QUEUED: 已排队
+    RUNNING: 运行中
+    PAUSED: 暂停
+    FAILED: 失败
+    SUCCEEDED: 成功
   toast:
     clearAllOk: 清空全部下载记录成功
     clearAllFailed: 清空全部下载记录失败

@@ -1,9 +1,13 @@
-const taskStatuses = [
-  { value: 'QUEUED', label: '已排队' },
-  { value: 'RUNNING', label: '运行中' },
-  { value: 'PAUSED', label: '暂停' },
-  { value: 'FAILED', label: '失败' },
-  { value: 'SUCCEEDED', label: '成功' },
-] as const;
+import { i18n } from '@/app/i18n';
+
+function taskStatuses() {
+  return [
+    { value: 'QUEUED', label: i18n.t('task.status.QUEUED') },
+    { value: 'RUNNING', label: i18n.t('task.status.RUNNING') },
+    { value: 'PAUSED', label: i18n.t('task.status.PAUSED') },
+    { value: 'FAILED', label: i18n.t('task.status.FAILED') },
+    { value: 'SUCCEEDED', label: i18n.t('task.status.SUCCEEDED') },
+  ] as const;
+}
 
 export { taskStatuses };
